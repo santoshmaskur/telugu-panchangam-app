@@ -1,0 +1,11 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#102D58"/>
+  <circle cx="256" cy="256" r="205" fill="none" stroke="#D9B66F" stroke-width="12"/>
+  <path d="M110 350h292v25H110z" fill="#D9B66F"/>
+  <path d="M145 350V225h222v125M125 225h262L256 105z" fill="#D9B66F" stroke="#F5DEAA" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M185 350V250h142v100" fill="#102D58" stroke="#F5DEAA" stroke-width="8"/>
+  <path d="M256 250v100M185 290h142" stroke="#D9B66F" stroke-width="8"/>
+  <circle cx="256" cy="82" r="14" fill="#F5DEAA"/>
+  <text x="256" y="420" text-anchor="middle" font-size="37" font-weight="bold" fill="#F5DEAA">శ్రీ</text>
+</svg>
