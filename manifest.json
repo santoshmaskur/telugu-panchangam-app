@@ -1,0 +1,21 @@
+
+{
+  "name": "Sri Telugu Panchangam",
+  "short_name": "Panchangam",
+  "description": "Sri Telugu Panchangam Royal Edition",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#102D58",
+  "theme_color": "#102D58",
+  "lang": "te",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
