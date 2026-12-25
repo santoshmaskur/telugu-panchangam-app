@@ -137,5 +137,13 @@ function renderFestivals(){let box=document.getElementById("festivalList");if(!f
 function init(){let s=localStorage.getItem("panchang-state"),c=localStorage.getItem("panchang-city");if(s&&CITIES[s])state=s;if(c&&CITIES[state].some(x=>x.id===c))city=c;document.getElementById("stateSelect").value=state;fillCities();updateLocationDisplay();document.getElementById("festivalNote").textContent=t("festivalNote");document.getElementById("weekdays").innerHTML=t("weekdays").map(x=>`<div>${x}</div>`).join("");renderCalendar()}
 init();
 </script>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
+</script>
 </body>
 </html>
