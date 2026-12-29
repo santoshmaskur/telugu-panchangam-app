@@ -1,10 +1,12 @@
 
-const CACHE_NAME = "panchangam-v1";
+const CACHE_NAME = "panchangam-v2-icons";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./app-icon-192.png",
+  "./app-icon-512.png",
   "./icon.svg"
 ];
 
@@ -14,6 +16,7 @@ self.addEventListener("install", event => {
       cache.addAll(APP_FILES)
     )
   );
+
   self.skipWaiting();
 });
 
@@ -27,6 +30,7 @@ self.addEventListener("activate", event => {
       )
     )
   );
+
   self.clients.claim();
 });
 
@@ -52,10 +56,12 @@ self.addEventListener("fetch", event => {
       cached || fetch(event.request).then(response => {
         if (response.ok) {
           const copy = response.clone();
+
           caches.open(CACHE_NAME).then(cache =>
             cache.put(event.request, copy)
           );
         }
+
         return response;
       })
     )
