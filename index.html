@@ -912,83 +912,125 @@ applyLanguage();
 init();
 </script>
 
+
 <script>
-/* Sri Telugu Panchangam – built-in PWA installation support */
-(()=>{
-const button=document.getElementById('panchangamInstallButton');
-const help=document.getElementById('panchangamInstallHelp');
-if(!button||!help)return;
+/* Sri Telugu Panchangam – PWA Install + Silent Automatic Updates */
 
-let deferredPrompt=null;
+(() => {
+  const button = document.getElementById('panchangamInstallButton');
+  const help = document.getElementById('panchangamInstallHelp');
 
-const isInstalled=()=>
-window.matchMedia('(display-mode: standalone)').matches||
-window.navigator.standalone===true;
+  let deferredPrompt = null;
 
-function updateInstallLanguage(){
-const english=document.documentElement.lang==='en';
-button.textContent=english?'⬇ Install Panchangam':'⬇ యాప్‌ను ఇన్‌స్టాల్ చేయండి';
-help.textContent=english
-?'If no install prompt appears, open Chrome menu ⋮ and choose “Install app” or “Add to Home screen”.'
-:'ఇన్‌స్టాల్ ఎంపిక కనిపించకపోతే, Chrome మెనూ ⋮ తెరిచి “Install app” లేదా “Add to Home screen” ఎంచుకోండి.';
-}
+  const isInstalled = () =>
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
 
-updateInstallLanguage();
+  function updateInstallLanguage() {
+    if (!button || !help) return;
 
-new MutationObserver(updateInstallLanguage).observe(document.documentElement,{
-attributes:true,
-attributeFilter:['lang']
-});
+    const english = document.documentElement.lang === 'en';
 
-if(isInstalled())button.hidden=true;
+    button.textContent = english
+      ? '⬇ Install Panchangam'
+      : '⬇ యాప్‌ను ఇన్‌స్టాల్ చేయండి';
 
-window.addEventListener('beforeinstallprompt',event=>{
-event.preventDefault();
-deferredPrompt=event;
-button.hidden=false;
-});
+    help.textContent = english
+      ? 'If no install prompt appears, open Chrome menu ⋮ and choose Install app or Add to Home screen.'
+      : 'ఇన్‌స్టాల్ ఎంపిక కనిపించకపోతే Chrome మెనూలో Install app లేదా Add to Home screen ఎంచుకోండి.';
+  }
 
-window.addEventListener('appinstalled',()=>{
-button.hidden=true;
-help.hidden=true;
-deferredPrompt=null;
-});
+  if (button && help) {
+    updateInstallLanguage();
 
-button.addEventListener('click',async()=>{
-if(isInstalled()){
-button.hidden=true;
-return;
-}
+    new MutationObserver(updateInstallLanguage).observe(
+      document.documentElement,
+      {
+        attributes: true,
+        attributeFilter: ['lang']
+      }
+    );
 
-if(!deferredPrompt){
-help.hidden=false;
-return;
-}
+    if (isInstalled()) {
+      button.hidden = true;
+    }
 
-const promptEvent=deferredPrompt;
-deferredPrompt=null;
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      deferredPrompt = event;
+      button.hidden = false;
+    });
 
-try{
-await promptEvent.prompt();
-const choice=await promptEvent.userChoice;
-if(choice&&choice.outcome==='accepted'){
-button.hidden=true;
-help.hidden=true;
-}
-}catch(error){
-console.warn('Panchangam install prompt:',error);
-help.hidden=false;
-}
-});
+    window.addEventListener('appinstalled', () => {
+      button.hidden = true;
+      help.hidden = true;
+      deferredPrompt = null;
+    });
+
+    button.addEventListener('click', async () => {
+      if (isInstalled()) {
+        button.hidden = true;
+        return;
+      }
+
+      if (!deferredPrompt) {
+        help.hidden = false;
+        return;
+      }
+
+      const promptEvent = deferredPrompt;
+      deferredPrompt = null;
+
+      try {
+        await promptEvent.prompt();
+
+        const choice = await promptEvent.userChoice;
+
+        if (choice && choice.outcome === 'accepted') {
+          button.hidden = true;
+          help.hidden = true;
+        }
+      } catch (error) {
+        console.warn('Install prompt:', error);
+        help.hidden = false;
+      }
+    });
+  }
 })();
 
-if('serviceWorker'in navigator){
-window.addEventListener('load',()=>{
-navigator.serviceWorker.register('./sw.js')
-.catch(error=>console.error('Service Worker registration:',error));
-});
+/* Automatic Service Worker Updates */
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        './service-worker.js',
+        { updateViaCache: 'none' }
+      );
+
+      let refreshing = false;
+      let hadController = !!navigator.serviceWorker.controller;
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (hadController && !refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+
+        hadController = true;
+      });
+
+      await registration.update();
+
+      console.log('Sri Telugu Panchangam automatic updates enabled.');
+
+    } catch (error) {
+      console.error('Service Worker registration:', error);
+    }
+  });
 }
 </script>
+
 
 </body>
 </html>
