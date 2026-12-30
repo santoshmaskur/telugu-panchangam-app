@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "panchangam-v2-icons";
+const CACHE_NAME = "panchangam-auto-v3";
 
 const APP_FILES = [
   "./",
@@ -10,30 +10,34 @@ const APP_FILES = [
   "./icon.svg"
 ];
 
+// Install new version
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache =>
-      cache.addAll(APP_FILES)
-    )
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_FILES))
+      .then(() => self.skipWaiting())
   );
-
-  self.skipWaiting();
 });
 
+// Activate new version and clean old caches
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
+    caches.keys()
+      .then(keys =>
+        Promise.all(
+          keys
+            .filter(key =>
+              key.startsWith("panchangam-") &&
+              key !== CACHE_NAME
+            )
+            .map(key => caches.delete(key))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   );
-
-  self.clients.claim();
 });
 
+// Always check the network first for fresh files
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
@@ -41,29 +45,32 @@ self.addEventListener("fetch", event => {
 
   if (url.origin !== self.location.origin) return;
 
-  if (event.request.mode === "navigate") {
-    event.respondWith(
-      fetch(event.request).catch(async () => {
-        return (await caches.match("./index.html")) ||
-          Response.error();
-      })
-    );
-    return;
-  }
-
   event.respondWith(
-    caches.match(event.request).then(cached =>
-      cached || fetch(event.request).then(response => {
-        if (response.ok) {
+    fetch(event.request, { cache: "no-cache" })
+      .then(response => {
+        if (response.ok && response.type === "basic") {
           const copy = response.clone();
 
-          caches.open(CACHE_NAME).then(cache =>
-            cache.put(event.request, copy)
+          event.waitUntil(
+            caches.open(CACHE_NAME)
+              .then(cache => cache.put(event.request, copy))
           );
         }
 
         return response;
       })
-    )
+      .catch(async () => {
+        const cached = await caches.match(event.request);
+
+        if (cached) return cached;
+
+        if (event.request.mode === "navigate") {
+          return (
+            await caches.match("./index.html")
+          ) || Response.error();
+        }
+
+        return Response.error();
+      })
   );
 });
