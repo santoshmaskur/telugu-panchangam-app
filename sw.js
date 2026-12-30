@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "panchangam-auto-v3";
+const CACHE_NAME = "panchangam-auto-v4";
 
 const APP_FILES = [
   "./",
