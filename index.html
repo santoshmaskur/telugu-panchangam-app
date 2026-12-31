@@ -6,24 +6,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102D58">
 <link rel="manifest" href="./manifest.json">
-<title>Sri Telugu Panchangam | Royal Edition V3.7</title>
+<title>Sri Telugu Panchangam | Royal Edition V7</title>
 
 <style>
 :root{
 --blue:#102D58;
 --deep:#081B38;
 --royal:#214D83;
---ivory:#FFF8E7;
+--white:#fff;
+--ivory:#F7F9FD;
 --gold:#D5AD55;
 --gold-light:#F5DFA5;
 --active-gold:#E8B84A;
+--inactive:#FFF8E7;
 --text:#142C4D;
 --muted:#697B95;
 --border:#DCE4EF;
 --shadow:0 8px 26px rgba(16,45,88,.09)
 }
 *{box-sizing:border-box}
-body{margin:0;background:#F7F9FD;color:var(--text);font-family:"Noto Serif Telugu",Georgia,serif}
+body{margin:0;background:var(--ivory);color:var(--text);font-family:"Noto Serif Telugu",Georgia,serif}
 button,select,input{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
@@ -47,10 +49,9 @@ background:linear-gradient(135deg,#F5DFA5,#D5AD55,#B98B3B);
 color:#102D58;border:1px solid #FFE8AC;border-radius:30px;
 padding:13px 25px;font-weight:bold;box-shadow:0 5px 18px #0003
 }
-.gold-btn:active{transform:scale(.97)}
+.gold-btn:active,.feature-button:active{transform:scale(.97)}
 .refresh-btn{display:block;width:100%;max-width:300px;margin:12px auto 0;background:transparent;border:1px solid var(--gold-light);color:white;border-radius:25px;padding:11px;font-weight:bold}
-
-#app{display:none;padding-bottom:110px}
+#app{display:none;padding-bottom:105px}
 header{
 position:relative;overflow:hidden;text-align:center;padding:22px 15px 24px;
 color:white;background:linear-gradient(120deg,#081B38,#102D58,#214D83);
@@ -60,7 +61,7 @@ header:after{content:"";position:absolute;width:240px;height:240px;border:1px so
 .header-om{color:var(--gold-light);font-size:27px;margin-bottom:5px}
 header h1{font-size:24px;margin:0}
 header p{font-size:12px;color:#DCE6F5;margin:8px 0 0}
-main{max-width:760px;margin:auto;padding:17px 14px;touch-action:pan-y}
+main{max-width:760px;margin:auto;padding:17px 14px}
 .section{display:none}
 .section.active{display:block}
 .card{background:white;border:1px solid var(--border);border-radius:17px;padding:17px;margin-bottom:15px;box-shadow:var(--shadow)}
@@ -81,7 +82,6 @@ main{max-width:760px;margin:auto;padding:17px 14px;touch-action:pan-y}
 .error{color:#B3261E}
 .status button{margin-top:9px;padding:8px 16px;border-radius:20px;background:var(--blue);color:white;border:0}
 .location-strip{display:flex;align-items:center;justify-content:center;gap:7px;color:#E8D49F;font-size:12px;margin-top:15px}
-
 .calendar-toolbar{display:flex;justify-content:flex-end;margin-bottom:13px}
 .language-btn{background:linear-gradient(135deg,#F5DFA5,#D5AD55);color:#102D58;border:1px solid #B98B3B;border-radius:20px;padding:7px 15px;font-size:12px;font-weight:bold}
 .calendar-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px}
@@ -104,6 +104,7 @@ main{max-width:760px;margin:auto;padding:17px 14px;touch-action:pan-y}
 .selected-info strong{color:var(--blue)}
 .selected-info p{font-size:12px;color:var(--muted);line-height:1.8}
 .full-panchang-link{display:block;text-align:center;margin:16px auto 2px;padding:12px 16px;border-radius:12px;border:1px solid var(--gold);background:linear-gradient(135deg,#F8F0DE,#FFF9EB);color:#76551D;font-weight:bold;font-size:13px;text-decoration:none;max-width:360px}
+.full-panchang-link:active{transform:scale(.99)}
 .info{color:var(--muted);font-size:13px;line-height:1.9}
 .feature-note{background:#F7F1E4;border:1px solid #E7D5AB;color:#765D2D;border-radius:11px;padding:13px;font-size:12px;line-height:1.8}
 select,input[type="date"]{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--blue);margin-top:7px}
@@ -114,54 +115,53 @@ select,input[type="date"]{width:100%;padding:12px;border:1px solid var(--border)
 .festival-name{font-weight:bold;color:var(--blue);font-size:14px}
 .festival-meta{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.6}
 
-/* V3.7 Royal navigation */
+/* Royal bottom navigation */
 nav{
 position:fixed;z-index:10;bottom:0;left:0;right:0;
-display:flex;flex-wrap:nowrap;align-items:stretch;gap:7px;
-overflow-x:auto;overflow-y:hidden;
-background:#102D58;
+display:flex;align-items:stretch;justify-content:flex-start;gap:6px;
+overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;
+-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+background:linear-gradient(110deg,#081B38,#102D58);
 border-top:2px solid var(--gold);
-padding:9px 8px calc(9px + env(safe-area-inset-bottom));
-box-shadow:0 -5px 20px #102D5825;
-scrollbar-width:none;
--webkit-overflow-scrolling:touch;
+padding:8px 7px calc(8px + env(safe-area-inset-bottom));
+box-shadow:0 -5px 20px #102D5825
 }
 nav::-webkit-scrollbar{display:none}
 nav button{
-flex:0 0 82px;min-width:82px;
-border:1px solid #D5AD5570;background:#FFF8E7;
-color:#102D58;font-size:10px;font-weight:bold;
-padding:7px 3px;border-radius:12px;min-height:59px;
-transition:background .2s,transform .15s,box-shadow .2s
+flex:0 0 88px;min-width:88px;
+border:1px solid #D5AD5570;background:var(--inactive);
+color:var(--blue);font-size:10px;font-weight:bold;
+padding:7px 3px;border-radius:12px;min-height:59px;white-space:normal;
+transition:background .15s,transform .15s,box-shadow .15s
 }
 nav button.active{
-background:#E8B84A;color:#102D58;
+background:var(--active-gold);color:var(--deep);
 border:1px solid #FFE8AC;
 box-shadow:0 3px 12px #E8B84A65
 }
 nav button:active{transform:scale(.94);filter:brightness(.94)}
-nav .nav-icon{display:block;font-size:20px;margin-bottom:3px}
-nav .nav-label{display:block;white-space:normal;line-height:1.25}
+nav span{display:block;font-size:20px;margin-bottom:3px}
 footer{text-align:center;padding:18px;color:var(--muted);font-size:11px}
+
+/* New feature cards */
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.feature-button{
+min-height:112px;border:1px solid #D5AD5580;border-radius:15px;
+background:linear-gradient(145deg,#fff,#F8F0DE);
+color:var(--blue);padding:15px 10px;text-align:center;
+box-shadow:0 4px 13px #102D5810;transition:transform .15s
+}
+.feature-button .feature-icon{font-size:27px;display:block;margin-bottom:8px}
+.feature-button strong{font-size:13px;line-height:1.5;display:block}
+.feature-button small{font-size:10px;color:#8B713F;display:block;margin-top:5px}
 .result-panel{background:#F3F6FA;border:1px solid var(--border);border-radius:12px;padding:15px;margin-top:14px;line-height:1.8;color:var(--blue)}
 .coming-soon{text-align:center;padding:28px 15px}
 .coming-soon .big-icon{font-size:48px}
 .coming-soon h2{color:var(--blue)}
 .coming-soon p{color:var(--muted);font-size:13px;line-height:1.9}
 .feature-back{background:var(--blue);color:white;border:1px solid var(--gold);padding:10px 18px;border-radius:22px;margin-bottom:14px}
-
-@media(min-width:600px){
-main{padding:22px}
-.grid{gap:13px}
-.item{padding:16px}
-nav{justify-content:center}
-}
-@media(max-width:360px){
-.today-title{font-size:19px}
-.day{min-height:37px;font-size:11px}
-.card{padding:13px}
-nav button{flex-basis:76px;min-width:76px}
-}
+@media(min-width:600px){main{padding:22px}.grid{gap:13px}.item{padding:16px}}
+@media(max-width:360px){.today-title{font-size:19px}.day{min-height:37px;font-size:11px}.card{padding:13px}.feature-button{padding:11px 6px}}
 </style>
 </head>
 
@@ -176,13 +176,18 @@ onerror="this.style.display='none';this.nextElementSibling.hidden=false">
 </div>
 <h1 id="splashTitle">Sri Telugu Panchangam</h1>
 <p id="splashSubtitle">Telugu Tradition – A Guide for Everyday Life</p>
+
 <div class="splash-language">
 <button type="button" id="splashEnglish" class="active" onclick="setLanguage('en')">English</button>
 <button type="button" id="splashTelugu" onclick="setLanguage('te')">తెలుగు</button>
 </div>
+
 <div class="ornament">✦ ❖ ✦</div>
 <button class="gold-btn" id="startButton" onclick="startApp()">Open Panchangam</button>
-<button class="gold-btn" id="panchangamInstallButton" type="button" style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install Panchangam</button>
+
+<button class="gold-btn" id="panchangamInstallButton" type="button"
+style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install Panchangam</button>
+
 <button class="refresh-btn" id="appRefreshButton" type="button" onclick="refreshApp()">↻ Refresh App</button>
 <p id="refreshMessage" hidden style="font-size:12px"></p>
 <p id="panchangamInstallHelp" hidden style="font-size:12px"></p>
@@ -197,46 +202,9 @@ onerror="this.style.display='none';this.nextElementSibling.hidden=false">
 <div class="location-strip" id="locationStrip"></div>
 </header>
 
-<main id="mainContent">
-
-<!-- HOME: Daily Panchangam + Calendar in one page -->
+<main>
 <section id="home" class="section active">
-
-<div class="card today-card">
-<div class="today-label" data-i18n="todayLabel"></div>
-<h2 class="today-title" id="greeting">Good Day</h2>
-<div id="dateDisplay" class="date-line">Loading...</div>
-<div class="date-actions">
-<button onclick="moveDay(-1)">❮</button>
-<button onclick="goToday()" data-i18n="todayButton"></button>
-<button onclick="moveDay(1)">❯</button>
-</div>
-</div>
-
 <div class="card">
-<h3 class="card-heading"><span>✦</span><span data-i18n="panchangDetails"></span></h3>
-<div id="loading" class="status"></div>
-<div id="dailyData" class="grid"></div>
-</div>
-
-<div class="card">
-<h3 class="card-heading"><span>☀</span><span data-i18n="sunTitle"></span></h3>
-<div class="grid" id="sunData"></div>
-</div>
-
-<div class="card">
-<h3 class="card-heading"><span>◈</span><span data-i18n="inauspicious"></span></h3>
-<div class="grid" id="periodData"></div>
-</div>
-
-<div class="card">
-<h3 class="card-heading"><span>✧</span><span data-i18n="otherDetails"></span></h3>
-<div class="grid" id="extraData"></div>
-<a id="fullPanchangLink" class="full-panchang-link" href="https://shastrapanchangam.com/en/panchangam/hyderabad/" target="_blank" rel="noopener">View Full Panchangam ↗</a>
-</div>
-
-<!-- Calendar is now part of Home -->
-<div class="card" id="homeCalendar">
 <div class="calendar-toolbar">
 <button class="language-btn" id="languageToggle" onclick="toggleLanguage()">తెలుగు</button>
 </div>
@@ -259,7 +227,6 @@ onerror="this.style.display='none';this.nextElementSibling.hidden=false">
 <p id="selectedFestivalName" class="festival-meta"></p>
 </div>
 </div>
-
 <div class="card">
 <h3 class="card-heading"><span>✦</span><span data-i18n="selectedPanchang"></span></h3>
 <div id="calendarPanchangam" class="status">Select a date.</div>
@@ -268,7 +235,16 @@ onerror="this.style.display='none';this.nextElementSibling.hidden=false">
 
 </section>
 
-<!-- LOCATION -->
+<section id="festivals" class="section">
+<div class="card">
+<h3 class="card-heading"><span>🪔</span><span data-i18n="festivalTitle"></span></h3>
+<label class="field-label" data-i18n="festivalYearLabel"></label>
+<select id="festivalYear" onchange="renderFestivals()"></select>
+<div class="feature-note" id="festivalNote"></div>
+<div id="festivalList" class="status">Loading festival dates...</div>
+</div>
+</section>
+
 <section id="location" class="section">
 <div class="card">
 <h3 class="card-heading"><span>⌖</span><span data-i18n="locationTitle"></span></h3>
@@ -289,20 +265,10 @@ onerror="this.style.display='none';this.nextElementSibling.hidden=false">
 </div>
 </section>
 
-<!-- FESTIVALS -->
-<section id="festivals" class="section">
-<div class="card">
-<h3 class="card-heading"><span>🪔</span><span data-i18n="festivalTitle"></span></h3>
-<label class="field-label" data-i18n="festivalYearLabel"></label>
-<select id="festivalYear" onchange="renderFestivals()"></select>
-<div class="feature-note" id="festivalNote"></div>
-<div id="festivalList" class="status">Loading festival dates...</div>
-</div>
-</section>
-
-<!-- NUMEROLOGY -->
+<!-- Numerology screen -->
 <section id="numerology" class="section">
 <div class="card">
+<button class="feature-back" onclick="backHome()">← Back to Home</button>
 <h3 class="card-heading">🔢 Live Numerology</h3>
 <p class="info">Enter your date of birth to calculate your Life Path Number and Birthday Number.</p>
 <label class="field-label" for="numerologyDob">Date of Birth</label>
@@ -313,22 +279,10 @@ onerror="this.style.display='none';this.nextElementSibling.hidden=false">
 </div>
 </section>
 
-<!-- ASTROLOGY -->
-<section id="astrology" class="section">
-<div class="card">
-<h3 class="card-heading">♈ Personal Astrology</h3>
-<p class="info">Enter your date of birth to find your Western Sun Sign and a general introductory profile.</p>
-<label class="field-label" for="astrologyDob">Date of Birth</label>
-<input type="date" id="astrologyDob">
-<button class="gold-btn" style="width:100%;margin-top:15px" onclick="calculateAstrology()">View My Profile</button>
-<div id="astrologyResult" class="result-panel" hidden></div>
-<p class="info">This is a basic Sun Sign profile, not a full Vedic horoscope or birth chart. A Vedic chart needs birth time and place.</p>
-</div>
-</section>
-
-<!-- MARRIAGE KUNDALI -->
+<!-- Kundali matching screen -->
 <section id="kundali" class="section">
 <div class="card">
+<button class="feature-back" onclick="backHome()">← Back to Home</button>
 <div class="coming-soon">
 <div class="big-icon">💍</div>
 <h2>Marriage Kundali Matching</h2>
@@ -339,9 +293,24 @@ onerror="this.style.display='none';this.nextElementSibling.hidden=false">
 </div>
 </section>
 
-<!-- AI ASSISTANCE -->
+<!-- DOB Astrology screen -->
+<section id="astrology" class="section">
+<div class="card">
+<button class="feature-back" onclick="backHome()">← Back to Home</button>
+<h3 class="card-heading">♈ Personal Astrology</h3>
+<p class="info">Enter your date of birth to find your Western Sun Sign and a general introductory profile.</p>
+<label class="field-label" for="astrologyDob">Date of Birth</label>
+<input type="date" id="astrologyDob">
+<button class="gold-btn" style="width:100%;margin-top:15px" onclick="calculateAstrology()">View My Profile</button>
+<div id="astrologyResult" class="result-panel" hidden></div>
+<p class="info">This is a basic Sun Sign profile, not a full Vedic horoscope or birth chart. A Vedic chart needs birth time and place.</p>
+</div>
+</section>
+
+<!-- AI screen -->
 <section id="ai" class="section">
 <div class="card">
+<button class="feature-back" onclick="backHome()">← Back to Home</button>
 <div class="coming-soon">
 <div class="big-icon">✨</div>
 <h2>Live AI Assistance</h2>
@@ -351,35 +320,18 @@ onerror="this.style.display='none';this.nextElementSibling.hidden=false">
 </div>
 </div>
 </section>
-
 </main>
 
-<!-- Seven independent navigation destinations -->
-<nav id="bottomNav" aria-label="Main navigation">
-<button class="active" data-section="home" onclick="showSection('home')">
-<span class="nav-icon">⌂</span><span class="nav-label" data-i18n="navHome">Home</span>
-</button>
-<button data-section="location" onclick="showSection('location')">
-<span class="nav-icon">⌖</span><span class="nav-label" data-i18n="navLocation">Location</span>
-</button>
-<button data-section="festivals" onclick="showSection('festivals')">
-<span class="nav-icon">🪔</span><span class="nav-label" data-i18n="navFestivals">Festivals</span>
-</button>
-<button data-section="numerology" onclick="showSection('numerology')">
-<span class="nav-icon">🔢</span><span class="nav-label" data-i18n="navNumerology">Numerology</span>
-</button>
-<button data-section="astrology" onclick="showSection('astrology')">
-<span class="nav-icon">♈</span><span class="nav-label" data-i18n="navAstrology">Astrology</span>
-</button>
-<button data-section="kundali" onclick="showSection('kundali')">
-<span class="nav-icon">💍</span><span class="nav-label" data-i18n="navKundali">Marriage Kundali</span>
-</button>
-<button data-section="ai" onclick="showSection('ai')">
-<span class="nav-icon">✨</span><span class="nav-label" data-i18n="navAI">AI Assistance</span>
-</button>
+<nav aria-label="Main navigation" id="mainNav">
+<button class="active" data-section="home" onclick="showSection('home')"><span>⌂</span><span data-i18n="navHome">Home</span></button>
+<button data-section="location" onclick="showSection('location')"><span>⌖</span><span data-i18n="navLocation">Location</span></button>
+<button data-section="festivals" onclick="showSection('festivals')"><span>🪔</span><span data-i18n="navFestivals">Festivals</span></button>
+<button data-section="numerology" onclick="showSection('numerology')"><span>🔢</span><span data-i18n="navNumerology">Numerology</span></button>
+<button data-section="astrology" onclick="showSection('astrology')"><span>♈</span><span data-i18n="navAstrology">Astrology</span></button>
+<button data-section="kundali" onclick="showSection('kundali')"><span>💍</span><span data-i18n="navKundali">Marriage Kundali</span></button>
+<button data-section="ai" onclick="showSection('ai')"><span>✨</span><span data-i18n="navAI">AI Assistance</span></button>
 </nav>
-
-<footer>✦ Sri Telugu Panchangam · Royal Edition V3.7 ✦</footer>
+<footer>✦ Sri Telugu Panchangam · Royal Edition V7 ✦</footer>
 </div>
 
 <script>
@@ -411,9 +363,7 @@ festivalNote:"ప్రచురిత పంచాంగ పండుగ తే
 locationTitle:"ప్రాంతం & భాషా ప్రాధాన్యత",stateLabel:"రాష్ట్రం",cityLabel:"నగరం",
 locationInfo:"ఎంచుకున్న నగరానికి సంబంధించిన స్థానిక పంచాంగ వివరాలు IST ఆధారంగా పొందబడతాయి.",
 saveLocation:"ప్రాంతాన్ని సేవ్ చేయండి",locationSaved:"ప్రాంతం సేవ్ చేయబడింది.",
-navHome:"Home",navLocation:"Location",navFestivals:"Festivals",
-navNumerology:"Numerology",navAstrology:"Astrology",
-navKundali:"Marriage Kundali",navAI:"AI Assistance",
+navHome:"Home",navFestivals:"పండుగలు",navLocation:"ప్రాంతం",navNumerology:"న్యూమరాలజీ",navAstrology:"జ్యోతిష్యం",navKundali:"వివాహ కుండలి",navAI:"AI సహాయం",
 loading:"పంచాంగం వివరాలు లోడ్ అవుతున్నాయి...",loadingFestivals:"పండుగల వివరాలు లోడ్ అవుతున్నాయి...",
 chooseDate:"తేదీని ఎంచుకోండి.",noTime:"సమయం అందుబాటులో లేదు",
 noStart:"ప్రారంభ సమయం అందుబాటులో లేదు",startTime:"ప్రారంభం: ",endTime:"ముగింపు: ",
@@ -427,7 +377,11 @@ moonrise:"చంద్రోదయం",moonset:"చంద్రాస్తమ�
 festivalSource:"మూలం: పంచాంగ API మరియు అందుబాటులో ఉన్న రాష్ట్ర ప్రభుత్వ సెలవుల జాబితాలు.",
 emptyFestivals:"ఈ సంవత్సరానికి ప్రచురిత పండుగ తేదీలు అందుబాటులో లేవు.",
 weekdays:["ఆది","సోమ","మంగళ","బుధ","గురు","శుక్ర","శని"],
-months:["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"]
+months:["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"],
+newFeatures:"ప్రత్యేక ఫీచర్లు",numerologyTitle:"లైవ్ న్యూమరాలజీ",
+kundaliTitle:"వివాహ కుండలి సరిపోలిక",astrologyTitle:"వ్యక్తిగత జ్యోతిష్యం",
+aiTitle:"లైవ్ AI సహాయం",workingFeature:"తేదీ ఆధారిత గణన",
+comingSoon:"త్వరలో",dobFeature:"పుట్టిన తేదీ ఆధారంగా"
 },
 en:{
 splashSubtitle:"Telugu Tradition – A Guide for Everyday Life",
@@ -445,9 +399,7 @@ festivalNote:"Published Panchangam festival dates and state government general h
 locationTitle:"Region & Language Preference",stateLabel:"State",cityLabel:"City",
 locationInfo:"Panchangam is calculated for the selected city using local sunrise and Indian Standard Time.",
 saveLocation:"Save Location",locationSaved:"Location saved.",
-navHome:"Home",navLocation:"Location",navFestivals:"Festivals",
-navNumerology:"Numerology",navAstrology:"Astrology",
-navKundali:"Marriage Kundali",navAI:"AI Assistance",
+navHome:"Home",navFestivals:"Festivals",navLocation:"Location",navNumerology:"Numerology",navAstrology:"Astrology",navKundali:"Marriage Kundali",navAI:"AI Assistance",
 loading:"Loading Panchangam details...",loadingFestivals:"Loading festival dates...",
 chooseDate:"Select a date.",noTime:"Time unavailable",noStart:"Starting time unavailable",
 startTime:"Starts: ",endTime:"Ends: ",retry:"Try Again",
@@ -461,13 +413,17 @@ moonrise:"Moonrise",moonset:"Moonset",
 festivalSource:"Sources: Panchangam API and available state government holiday lists.",
 emptyFestivals:"No published festival dates are available for this year.",
 weekdays:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
-months:["January","February","March","April","May","June","July","August","September","October","November","December"]
+months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+newFeatures:"Special Features",numerologyTitle:"Live Numerology",
+kundaliTitle:"Marriage Kundali Matching",astrologyTitle:"Personal Astrology",
+aiTitle:"Live AI Assistance",workingFeature:"Date-based calculation",
+comingSoon:"Coming Soon",dobFeature:"Based on date of birth"
 }
 };
 
 let lang=localStorage.getItem("panchang-lang")==="te"?"te":"en";
 let state="telangana",city="hyderabad",festivalData=null,festivalLoad=null;
-let selectedDate=keyOf(new Date()),viewDate=parseKey(selectedDate),cache={},requestNo=0,calendarNo=0;
+let selectedDate=keyOf(new Date()),viewDate=parseKey(selectedDate),cache={},calendarNo=0;
 let swRegistration=null;
 
 const t=k=>words[lang][k]||words.en[k]||words.te[k]||k;
@@ -557,7 +513,6 @@ const timed=[
 ["karana","karana_ends","karana_name"]
 ];
 
-/* Language */
 function applyLanguage(){
 document.documentElement.lang=lang;
 document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
@@ -575,7 +530,6 @@ document.getElementById("weekdays").innerHTML=t("weekdays").map(x=>`<div>${x}</d
 document.getElementById("festivalNote").textContent=t("festivalNote");
 renderCalendar();
 if(document.getElementById("app").style.display==="block"){
-loadPanchangam(selectedDate);
 if(document.getElementById("home").classList.contains("active"))loadCalendarDetails(selectedDate);
 if(document.getElementById("festivals").classList.contains("active"))renderFestivals();
 }
@@ -588,94 +542,37 @@ applyLanguage();
 }
 function toggleLanguage(){setLanguage(lang==="te"?"en":"te")}
 
-/* Navigation */
-const sectionOrder=["home","location","festivals","numerology","astrology","kundali","ai"];
-
+const SECTION_ORDER=["home","location","festivals","numerology","astrology","kundali","ai"];
 function showSection(id){
-if(!sectionOrder.includes(id))return;
-document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-
-document.querySelectorAll("nav button").forEach(x=>{
-x.classList.toggle("active",x.dataset.section===id);
+if(!SECTION_ORDER.includes(id))return;
+document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===id));
+document.querySelectorAll("#mainNav button").forEach(x=>{
+const active=x.dataset.section===id;
+x.classList.toggle("active",active);
+if(active)x.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
 });
-
-const activeButton=document.querySelector(`nav button[data-section="${id}"]`);
-if(activeButton){
-activeButton.scrollIntoView({behavior:"smooth",block:"nearest",inline:"nearest"});
-}
-
-if(id==="home"){
-renderCalendar();
-loadCalendarDetails(selectedDate);
-}
+if(id==="home"){renderCalendar();loadCalendarDetails(selectedDate)}
 if(id==="festivals")loadFestivals();
-
 window.scrollTo({top:0,behavior:"smooth"});
 }
+function openFeature(id){showSection(id)}
+function backHome(){showSection("home")}
 
 function startApp(){
 document.getElementById("splash").style.display="none";
 document.getElementById("app").style.display="block";
 showSection("home");
 applyLanguage();
-loadPanchangam(selectedDate);
 loadFestivalFeed();
 }
-
 function goToday(){
-selectedDate=keyOf(new Date());
-viewDate=parseKey(selectedDate);
-loadPanchangam(selectedDate);
-renderCalendar();
-loadCalendarDetails(selectedDate);
+selectedDate=keyOf(new Date());viewDate=parseKey(selectedDate);
 showSection("home");
 }
-function moveDay(n){
-selectedDate=addDays(selectedDate,n);
-viewDate=parseKey(selectedDate);
-loadPanchangam(selectedDate);
-renderCalendar();
-loadCalendarDetails(selectedDate);
-}
-function changeMonth(n){
-viewDate.setDate(1);
-viewDate.setMonth(viewDate.getMonth()+n);
-renderCalendar();
-}
-function chooseDay(n){
-selectedDate=keyOf(new Date(viewDate.getFullYear(),viewDate.getMonth(),n));
-renderCalendar();
-loadCalendarDetails(selectedDate);
-}
+function moveDay(n){selectedDate=addDays(selectedDate,n);viewDate=parseKey(selectedDate);renderCalendar();loadCalendarDetails(selectedDate)}
+function changeMonth(n){viewDate.setDate(1);viewDate.setMonth(viewDate.getMonth()+n);renderCalendar()}
+function chooseDay(n){selectedDate=keyOf(new Date(viewDate.getFullYear(),viewDate.getMonth(),n));renderCalendar();loadCalendarDetails(selectedDate)}
 
-/* Horizontal swipe between sections */
-(()=>{
-const main=document.getElementById("mainContent");
-let startX=0,startY=0;
-main.addEventListener("touchstart",e=>{
-if(e.touches.length!==1)return;
-const target=e.target;
-if(target.closest("button,input,select,textarea,a,label")){startX=0;return}
-startX=e.touches[0].clientX;
-startY=e.touches[0].clientY;
-},{passive:true});
-
-main.addEventListener("touchend",e=>{
-if(!startX||e.changedTouches.length!==1)return;
-const dx=e.changedTouches[0].clientX-startX;
-const dy=e.changedTouches[0].clientY-startY;
-startX=0;
-if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.3)return;
-const active=document.querySelector(".section.active");
-if(!active)return;
-const index=sectionOrder.indexOf(active.id);
-const next=dx<0?index+1:index-1;
-if(next>=0&&next<sectionOrder.length)showSection(sectionOrder[next]);
-},{passive:true});
-})();
-
-/* Festival dates */
 function festivalEvents(){
 let events=[];
 if(festivalData&&festivalData.festivals){
@@ -688,25 +585,15 @@ if(f.published!==false)events.push({date,name:f.en||id});
 Object.entries(stateHolidays[state]||{}).forEach(([date,name])=>events.push({date,name}));
 return events;
 }
-function festivalsOn(k){
-return [...new Set(festivalEvents().filter(e=>e.date===k).map(e=>e.name))];
-}
+function festivalsOn(k){return [...new Set(festivalEvents().filter(e=>e.date===k).map(e=>e.name))]}
 async function loadFestivalFeed(){
 try{
 if(!festivalLoad)festivalLoad=fetch(BASE+"festivals.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()});
-festivalData=await festivalLoad;
-renderCalendar();
-}catch(e){
-festivalLoad=null;
-console.warn("Festival calendar feed unavailable",e);
+festivalData=await festivalLoad;renderCalendar();
+}catch(e){festivalLoad=null;console.warn("Festival calendar feed unavailable",e)}
 }
-}
-
 function renderCalendar(){
-let y=viewDate.getFullYear(),m=viewDate.getMonth();
-let first=new Date(y,m,1).getDay();
-let total=new Date(y,m+1,0).getDate();
-let today=keyOf(new Date());
+let y=viewDate.getFullYear(),m=viewDate.getMonth(),first=new Date(y,m,1).getDay(),total=new Date(y,m+1,0).getDate(),today=keyOf(new Date());
 document.getElementById("monthLabel").textContent=t("months")[m]+" "+y;
 let h="";
 for(let i=0;i<first;i++)h+='<div class="day empty"></div>';
@@ -718,110 +605,56 @@ h+=`<button class="${c}" title="${esc(festivalsOn(k).join(", "))}" onclick="choo
 document.getElementById("calendarDays").innerHTML=h;
 document.getElementById("selectedCalendarDate").textContent=dateText(selectedDate)+" · "+weekday(selectedDate);
 let names=festivalsOn(selectedDate);
-document.getElementById("selectedFestivalName").textContent=names.length?
-(lang==="te"?names.map(n=>festivalTe[n]||n).join(" · "):names.join(" · ")):"";
+document.getElementById("selectedFestivalName").textContent=names.length?(lang==="te"?names.map(n=>festivalTe[n]||n).join(" · "):names.join(" · ")):"";
 }
-
 async function loadCalendarDetails(k){
 let box=document.getElementById("calendarPanchangam"),token=++calendarNo;
-box.textContent=t("loading");
-box.className="status";
+box.textContent=t("loading");box.className="status";
 try{
-let d=await fetchDay(k);
-let starts=await Promise.all(timed.map(f=>findStart({...d,date:k},f[0],f[1])));
+let d=await fetchDay(k),starts=await Promise.all(timed.map(f=>findStart({...d,date:k},f[0],f[1])));
 if(token!==calendarNo)return;
-box.innerHTML=buildFullDay(d,k,starts);
-box.className="status";
+box.innerHTML=buildFullDay(d,k,starts);box.className="status";
 }catch(e){
 if(token!==calendarNo)return;
 box.innerHTML=esc(t("loadError"))+"<br>"+esc(e.message)+`<br><button onclick="loadCalendarDetails(selectedDate)">${esc(t("retry"))}</button>`;
 box.className="status error";
 }
 }
-
 function buildFullDay(d,k,starts){
 let h='<div class="grid">'+item(t("week"),weekday(k))+item(t("paksha"),pval(d.paksha,"paksha"));
 timed.forEach((f,i)=>h+=item(t(f[0]),pval(d[f[2]],f[0]),timeText(starts[i],d[f[1]],k)));
 h+=item(t("sunrise"),moment(k,d.sunrise))+item(t("sunset"),moment(k,d.sunset));
 let duration=(Number(d.sunset)-Number(d.sunrise))/8;
 for(let [key,label] of [["rahu_kalam","rahu"],["yamagandam","yama"],["gulikai","gulika"]]){
-let s=d[key];
-h+=item(t(label),s==null?"—":moment(k,s)+" – "+moment(k,Number(s)+duration));
+let s=d[key];h+=item(t(label),s==null?"—":moment(k,s)+" – "+moment(k,Number(s)+duration));
 }
 h+=item(t("moonrise"),moment(k,d.moonrise))+item(t("moonset"),moment(k,d.moonset))+"</div>";
 return h;
 }
 
-async function loadPanchangam(k){
-let token=++requestNo;
-selectedDate=k;
-document.getElementById("dateDisplay").textContent=dateText(k)+" · "+weekday(k);
-document.getElementById("loading").textContent=t("loading");
-document.getElementById("loading").className="status";
-["dailyData","sunData","periodData","extraData"].forEach(id=>document.getElementById(id).innerHTML="");
-renderCalendar();
-try{
-let d=await fetchDay(k);
-let starts=await Promise.all(timed.map(f=>findStart({...d,date:k},f[0],f[1])));
-if(token!==requestNo)return;
-document.getElementById("dailyData").innerHTML=
-item(t("week"),weekday(k))+item(t("paksha"),pval(d.paksha,"paksha"))+
-timed.map((f,i)=>item(t(f[0]),pval(d[f[2]],f[0]),timeText(starts[i],d[f[1]],k))).join("");
-document.getElementById("sunData").innerHTML=item(t("sunrise"),moment(k,d.sunrise))+item(t("sunset"),moment(k,d.sunset));
-let dur=(Number(d.sunset)-Number(d.sunrise))/8;
-document.getElementById("periodData").innerHTML=[
-["rahu_kalam","rahu"],["yamagandam","yama"],["gulikai","gulika"]
-].map(([key,label])=>item(t(label),d[key]==null?"—":moment(k,d[key])+" – "+moment(k,Number(d[key])+dur))).join("");
-document.getElementById("extraData").innerHTML=item(t("moonrise"),moment(k,d.moonrise))+item(t("moonset"),moment(k,d.moonset));
-document.getElementById("loading").textContent=t("apiDetails");
-}catch(e){
-if(token!==requestNo)return;
-document.getElementById("loading").innerHTML=
-esc(t("loadError"))+"<br>"+esc(t("networkError"))+
-`<br><small>${esc(e.message)}</small><br><button onclick="loadPanchangam(selectedDate)">${esc(t("retry"))}</button>`;
-document.getElementById("loading").className="status error";
-}
-}
-
-/* Location */
 function stateChanged(){
 state=document.getElementById("stateSelect").value;
-city=CITIES[state][0].id;
-fillCities();
-updateLocationDisplay();
-renderCalendar();
-cache={};
-loadPanchangam(selectedDate);
-loadFestivalFeed();
+fillCities();city=CITIES[state][0].id;updateLocationDisplay();renderCalendar();loadCalendarDetails(selectedDate);
 }
 function fillCities(){
 document.getElementById("citySelect").innerHTML=CITIES[state].map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
 document.getElementById("citySelect").value=city;
 }
 function cityChanged(){
-city=document.getElementById("citySelect").value;
-updateLocationDisplay();
-renderCalendar();
-cache={};
-loadPanchangam(selectedDate);
-loadFestivalFeed();
+city=document.getElementById("citySelect").value;updateLocationDisplay();renderCalendar();loadCalendarDetails(selectedDate);loadFestivalFeed();
 }
 function updateLocationDisplay(){
 let c=cityInfo();
 document.getElementById("latitude").textContent=c.lat;
 document.getElementById("longitude").textContent=c.lon;
-document.getElementById("locationStrip").textContent=
-"✦ "+c.name.toUpperCase()+" · "+(state==="telangana"?"TELANGANA":"ANDHRA PRADESH")+" · IST ✦";
+document.getElementById("locationStrip").textContent="✦ "+c.name.toUpperCase()+" · "+(state==="telangana"?"TELANGANA":"ANDHRA PRADESH")+" · IST ✦";
 updateFullPanchangLinks();
 }
 function updateFullPanchangLinks(){
 let url="https://shastrapanchangam.com/en/panchangam/"+city+"/";
-["fullPanchangLink","calendarFullPanchangLink"].forEach(id=>{
+["calendarFullPanchangLink"].forEach(id=>{
 let a=document.getElementById(id);
-if(a){
-a.href=url;
-a.textContent=lang==="te"?"పూర్తి పంచాంగం చూడండి ↗":"View Full Panchangam ↗";
-}
+if(a){a.href=url;a.textContent=lang==="te"?"పూర్తి పంచాంగం చూడండి ↗":"View Full Panchangam ↗"}
 });
 }
 function saveLocation(){
@@ -829,15 +662,11 @@ localStorage.setItem("panchang-state",state);
 localStorage.setItem("panchang-city",city);
 cache={};
 document.getElementById("locationMessage").textContent=t("locationSaved");
-loadPanchangam(selectedDate);
-loadCalendarDetails(selectedDate);
-loadFestivalFeed();
+if(document.getElementById("home").classList.contains("active"))loadCalendarDetails(selectedDate);
+if(document.getElementById("festivals").classList.contains("active"))renderFestivals();
 }
-
-/* Festivals */
 async function loadFestivals(){
-let box=document.getElementById("festivalList");
-box.textContent=t("loadingFestivals");
+let box=document.getElementById("festivalList");box.textContent=t("loadingFestivals");
 try{
 if(!festivalLoad)festivalLoad=fetch(BASE+"festivals.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()});
 festivalData=await festivalLoad;
@@ -847,13 +676,10 @@ let sel=document.getElementById("festivalYear"),old=sel.value;
 sel.innerHTML=[...years].sort().map(y=>`<option value="${y}">${y}</option>`).join("");
 sel.value=years.has(Number(old))?old:String(new Date().getFullYear());
 renderFestivals();
-}catch(e){
-box.innerHTML=esc(t("loadError"))+"<br>"+esc(e.message);
-box.className="status error";
-}
+}catch(e){box.innerHTML=esc(t("loadError"))+"<br>"+esc(e.message);box.className="status error"}
 }
 
-/* State holiday dates retained from V3.6 */
+/* Existing state holiday dates retained */
 const stateHolidays={
 telangana:{
 "2026-01-01":"New Year","2026-01-03":"Birthday of Hazrath Ali","2026-01-14":"Bhogi","2026-01-15":"Sankranti / Pongal","2026-01-16":"Kanumu","2026-01-17":"Shab-e-Meraj","2026-01-23":"Sri Panchami","2026-01-26":"Republic Day",
@@ -922,7 +748,7 @@ return `<div class="festival-item"><div class="festival-date"><b>${d.getDate()}<
 }).join("")+`<p class="info">${esc(t("festivalSource"))}</p>`;
 }
 
-/* Numerology */
+/* Numerology calculations */
 function reduceNumber(n){
 while(n>9&&![11,22,33].includes(n)){
 n=String(n).split("").reduce((a,b)=>a+Number(b),0);
@@ -934,8 +760,8 @@ const value=document.getElementById("numerologyDob").value;
 const box=document.getElementById("numerologyResult");
 if(!value){alert("Please select your date of birth.");return}
 const [y,m,d]=value.split("-").map(Number);
-const birth=new Date(y,m-1,d);
-if(birth>new Date()||y<1900){alert("Please enter a valid date of birth.");return}
+const now=new Date();const birth=new Date(y,m-1,d);
+if(birth>now||y<1900){alert("Please enter a valid date of birth.");return}
 const digits=value.replaceAll("-","").split("").reduce((a,b)=>a+Number(b),0);
 const life=reduceNumber(digits),birthday=reduceNumber(d);
 const meanings={
@@ -961,7 +787,7 @@ box.innerHTML=`<h3>Your Numerology Profile</h3>
 <p><small>Calculated from your date of birth: ${esc(value)}</small></p>`;
 }
 
-/* Basic Western Sun Sign */
+/* Basic Western Sun Sign by date of birth */
 function calculateAstrology(){
 const value=document.getElementById("astrologyDob").value;
 const box=document.getElementById("astrologyResult");
@@ -989,12 +815,13 @@ if(d>boundaries[index][1])index=(index+1)%12;
 const sign=signs[index];
 box.hidden=false;
 box.innerHTML=`<h3>${sign[1]} ${sign[0]}</h3>
-<p><strong>Your Sun Sign</strong></p><p>${sign[2]}</p>
+<p><strong>Your Sun Sign</strong></p>
+<p>${sign[2]}</p>
 <p><small>Date of birth: ${esc(value)}</small></p>
 <p>This is a general Western Sun Sign profile. It is not a Vedic Rashi, Nakshatra or complete horoscope.</p>`;
 }
 
-/* Refresh app */
+/* Refresh app and check for a new service worker */
 async function refreshApp(){
 const button=document.getElementById("appRefreshButton");
 const message=document.getElementById("refreshMessage");
@@ -1004,10 +831,16 @@ message.hidden=false;
 message.textContent=lang==="en"?"Checking the latest app files. Please wait...":"కొత్త యాప్ ఫైళ్లను పరిశీలిస్తోంది...";
 try{
 if(!("serviceWorker" in navigator))throw Error("Service workers are not supported.");
-if(!swRegistration)swRegistration=await navigator.serviceWorker.getRegistration("./");
-if(!swRegistration)swRegistration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
+if(!swRegistration){
+swRegistration=await navigator.serviceWorker.getRegistration("./");
+}
+if(!swRegistration){
+swRegistration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
+}
 await swRegistration.update();
-if(swRegistration.waiting)swRegistration.waiting.postMessage({type:"SKIP_WAITING"});
+if(swRegistration.waiting){
+swRegistration.waiting.postMessage({type:"SKIP_WAITING"});
+}
 message.textContent=lang==="en"?"Update check complete. Reloading the app...":"అప్‌డేట్ తనిఖీ పూర్తయింది. యాప్ రీలోడ్ అవుతోంది...";
 setTimeout(()=>window.location.reload(),900);
 }catch(error){
@@ -1024,11 +857,8 @@ let c=localStorage.getItem("panchang-city");
 if(s&&CITIES[s])state=s;
 if(c&&CITIES[state].some(x=>x.id===c))city=c;
 document.getElementById("stateSelect").value=state;
-fillCities();
-updateLocationDisplay();
-updateFullPanchangLinks();
+fillCities();updateLocationDisplay();updateFullPanchangLinks();
 applyLanguage();
-showSection("home");
 }
 
 /* PWA installation */
@@ -1046,20 +876,15 @@ updateInstallLanguage();
 new MutationObserver(updateInstallLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 if(isInstalled())button.hidden=true;
 window.addEventListener("beforeinstallprompt",event=>{
-event.preventDefault();
-deferredPrompt=event;
-button.hidden=false;
+event.preventDefault();deferredPrompt=event;button.hidden=false;
 });
 window.addEventListener("appinstalled",()=>{
-button.hidden=true;
-help.hidden=true;
-deferredPrompt=null;
+button.hidden=true;help.hidden=true;deferredPrompt=null;
 });
 button.addEventListener("click",async()=>{
 if(isInstalled()){button.hidden=true;return}
 if(!deferredPrompt){help.hidden=false;return}
-const promptEvent=deferredPrompt;
-deferredPrompt=null;
+const promptEvent=deferredPrompt;deferredPrompt=null;
 try{
 await promptEvent.prompt();
 const choice=await promptEvent.userChoice;
@@ -1079,10 +904,36 @@ if(hadController&&!refreshing){refreshing=true;window.location.reload()}
 hadController=true;
 });
 await swRegistration.update();
-console.log("Sri Telugu Panchangam V3.7 update service ready.");
+console.log("Sri Telugu Panchangam V7 update service ready.");
 }catch(error){console.error("Service Worker registration:",error)}
 });
 }
+
+
+/* Horizontal swipe navigation between the seven main sections. */
+(()=>{
+let startX=0,startY=0,startTarget=null;
+const main=document.querySelector("main");
+if(!main)return;
+main.addEventListener("touchstart",event=>{
+if(event.touches.length!==1)return;
+startTarget=event.target;
+if(startTarget.closest("input,select,textarea,button,a,[contenteditable],.calendar")){startTarget=null;return}
+startX=event.touches[0].clientX;startY=event.touches[0].clientY;
+},{passive:true});
+main.addEventListener("touchend",event=>{
+if(!startTarget||!event.changedTouches.length)return;
+const dx=event.changedTouches[0].clientX-startX;
+const dy=event.changedTouches[0].clientY-startY;
+startTarget=null;
+if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.25)return;
+const current=document.querySelector(".section.active")?.id||"home";
+const index=SECTION_ORDER.indexOf(current);
+const next=index+(dx<0?1:-1);
+if(next>=0&&next<SECTION_ORDER.length)showSection(SECTION_ORDER[next]);
+},{passive:true});
+main.addEventListener("touchcancel",()=>{startTarget=null},{passive:true});
+})();
 
 init();
 </script>
