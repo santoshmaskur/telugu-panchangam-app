@@ -12,19 +12,16 @@ let lastGeoRequest = 0;
 
 const zodiac = [
   "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
-  "Libra", "Scorpio", "Sagittarius", "Capricorn",
-  "Aquarius", "Pisces"
+  "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"
 ];
 
 const nakshatras = [
-  "Ashwini", "Bharani", "Krittika", "Rohini",
-  "Mrigashira", "Ardra", "Punarvasu", "Pushya",
-  "Ashlesha", "Magha", "Purva Phalguni",
-  "Uttara Phalguni", "Hasta", "Chitra", "Swati",
-  "Vishakha", "Anuradha", "Jyeshtha", "Mula",
-  "Purva Ashadha", "Uttara Ashadha", "Shravana",
-  "Dhanishta", "Shatabhisha", "Purva Bhadrapada",
-  "Uttara Bhadrapada", "Revati"
+  "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira",
+  "Ardra", "Punarvasu", "Pushya", "Ashlesha", "Magha",
+  "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra",
+  "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Mula",
+  "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta",
+  "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"
 ];
 
 const nakLords = [
@@ -67,39 +64,51 @@ function escV(v) {
   }[c]));
 }
 
-/* Load astronomy and time-zone libraries */
+/* FIX: Load timezone lookup independently before birthplace selection */
+async function loadTimeZoneLookup() {
+  if (typeof tzLookup === "function") return;
 
+  const t = await import(
+    "https://esm.sh/@photostructure/tz-lookup@11.8.0?bundle"
+  );
+
+  tzLookup = t.default || t.tzLookup || t;
+
+  if (typeof tzLookup !== "function") {
+    tzLookup = null;
+    throw new Error("The time-zone lookup library did not load correctly.");
+  }
+}
+
+/* Load astronomy library only when chart calculation is requested */
 async function loadAstroEngine() {
-  if (eph && tzLookup) return;
+  if (eph) return;
 
-  const [e, t] = await Promise.all([
-    import("https://esm.sh/open-ephemeris@0.1.0?bundle"),
-    import("https://esm.sh/@photostructure/tz-lookup@11.8.0?bundle")
-  ]);
+  await loadTimeZoneLookup();
+
+  const e = await import(
+    "https://esm.sh/open-ephemeris@0.1.0?bundle"
+  );
 
   eph = e.default || e;
-  tzLookup = t.default || t.tzLookup || t;
 
   if (
     typeof eph.calc_ut !== "function" ||
     typeof eph.houses_ex2 !== "function"
   ) {
-    throw new Error(
-      "The astronomy engine did not load correctly."
-    );
+    eph = null;
+    throw new Error("The astronomy engine did not load correctly.");
   }
 }
 
 /* Worldwide birthplace search */
-
 window.searchBirthPlace = async function () {
   const q = byId("astroBirthPlaceQuery").value.trim();
   const status = byId("birthPlaceStatus");
   const results = byId("birthPlaceResults");
 
   if (q.length < 2) {
-    status.textContent =
-      "Enter at least two characters for the birthplace.";
+    status.textContent = "Enter at least two characters for the birthplace.";
     return;
   }
 
@@ -107,22 +116,18 @@ window.searchBirthPlace = async function () {
   results.innerHTML = "";
   selectedBirthPlace = null;
   byId("selectedBirthPlace").hidden = true;
+  byId("birthTimeZoneWrap").hidden = true;
 
   try {
     const cacheKey = "birthplace-v9:" + q.toLowerCase();
     let found = null;
 
     try {
-      found = JSON.parse(
-        localStorage.getItem(cacheKey) || "null"
-      );
+      found = JSON.parse(localStorage.getItem(cacheKey) || "null");
     } catch {}
 
     if (!found || !Array.isArray(found) || !found.length) {
-      const wait = Math.max(
-        0,
-        1100 - (Date.now() - lastGeoRequest)
-      );
+      const wait = Math.max(0, 1100 - (Date.now() - lastGeoRequest));
 
       if (wait) {
         await new Promise(r => setTimeout(r, wait));
@@ -148,10 +153,7 @@ window.searchBirthPlace = async function () {
       found = await response.json();
 
       try {
-        localStorage.setItem(
-          cacheKey,
-          JSON.stringify(found)
-        );
+        localStorage.setItem(cacheKey, JSON.stringify(found));
       } catch {}
     }
 
@@ -161,13 +163,14 @@ window.searchBirthPlace = async function () {
       return;
     }
 
-    status.textContent =
-      "Choose the exact birthplace from the results:";
+    status.textContent = "Choose the exact birthplace from the results:";
 
     results.innerHTML = found.map((p, i) => `
-      <button type="button"
+      <button
+        type="button"
         class="v9-place-option"
-        data-place-index="${i}">
+        data-place-index="${i}"
+      >
         ${escV([
           p.name,
           p.address?.state,
@@ -181,33 +184,37 @@ window.searchBirthPlace = async function () {
       </button>
     `).join("");
 
-    [...results.querySelectorAll("button")].forEach(
-      (b, i) => {
-        b.addEventListener("click", () =>
-          selectBirthPlace(found[i])
-        );
-      }
-    );
+    [...results.querySelectorAll("button")].forEach((b, i) => {
+      b.addEventListener("click", () => selectBirthPlace(found[i]));
+    });
 
   } catch (err) {
     status.textContent =
-      err.message ||
-      "Could not search for that place. Please try again.";
+      err.message || "Could not search for that place. Please try again.";
   }
 };
 
-/* Select birthplace and determine suggested time zone */
+/* FIXED: Wait for timezone lookup before using it */
+async function selectBirthPlace(p) {
+  const status = byId("birthPlaceStatus");
 
-function selectBirthPlace(p) {
   try {
+    status.textContent = "Checking the birthplace time zone…";
+
+    await loadTimeZoneLookup();
+
     const lat = Number(p.lat);
     const lon = Number(p.lon);
 
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
-      throw new Error();
+      throw new Error("Invalid birthplace coordinates.");
     }
 
     const timezone = tzLookup(lat, lon);
+
+    if (typeof timezone !== "string" || !timezone) {
+      throw new Error("No time zone was returned for this location.");
+    }
 
     selectedBirthPlace = {
       name: [
@@ -258,17 +265,25 @@ function selectBirthPlace(p) {
       "Selected: " + selectedBirthPlace.name +
       " · Suggested time zone: " + timezone;
 
-    byId("birthPlaceStatus").textContent =
-      "Birthplace selected. Please verify the suggested time zone, especially for older birth dates or locations near a time-zone border.";
+    status.textContent =
+      "Birthplace selected. Please verify the suggested time zone, " +
+      "especially for older birth dates or locations near a time-zone border.";
 
-  } catch {
-    byId("birthPlaceStatus").textContent =
-      "Could not determine the time zone for this location. Please choose another matching place.";
+  } catch (err) {
+    console.error("Birthplace selection error:", err);
+
+    selectedBirthPlace = null;
+
+    byId("birthTimeZoneWrap").hidden = true;
+    byId("selectedBirthPlace").hidden = true;
+
+    status.textContent =
+      err.message ||
+      "Could not determine the time zone for this location. Please try again.";
   }
 }
 
-/* Convert local birth time to UTC, checking DST gaps and overlaps */
-
+/* Convert local birth date/time into UTC using the selected IANA zone */
 function localBirthToUtc(date, time, zone) {
   const [y, m, d] = date.split("-").map(Number);
   const [hh, mm] = time.split(":").map(Number);
@@ -310,11 +325,7 @@ function localBirthToUtc(date, time, zone) {
 
   const matches = [];
 
-  for (
-    let delta = -3 * 60;
-    delta <= 3 * 60;
-    delta += 15
-  ) {
+  for (let delta = -3 * 60; delta <= 3 * 60; delta += 15) {
     const candidate = guess + delta * 60000;
 
     const parts = Object.fromEntries(
@@ -336,32 +347,28 @@ function localBirthToUtc(date, time, zone) {
 
   if (matches.length === 0) {
     throw new Error(
-      "This local birth time does not exist in the selected time zone because of a daylight-saving clock change. Please verify the time zone and recorded time."
+      "This local birth time does not exist in the selected time zone " +
+      "because of a daylight-saving clock change. Please verify the " +
+      "time zone and recorded time."
     );
   }
 
   if (matches.length > 1) {
     throw new Error(
-      "This local birth time occurred twice because clocks changed. Please verify the recorded time and select the correct time zone before calculating."
+      "This local birth time occurred twice because clocks changed. " +
+      "Please verify the recorded time and select the correct time zone."
     );
   }
 
   return new Date(matches[0]);
 }
 
-/* Zodiac formatting */
-
 function signOf(lon) {
-  return zodiac[
-    Math.floor(
-      (((lon % 360) + 360) % 360) / 30
-    )
-  ];
+  return zodiac[Math.floor(((lon % 360) + 360) % 360 / 30)];
 }
 
 function fmtDeg(lon) {
   let v = ((lon % 360) + 360) % 360;
-
   const deg = Math.floor(v % 30);
   const min = Math.floor((v % 1) * 60);
 
@@ -369,27 +376,18 @@ function fmtDeg(lon) {
 }
 
 function addYears(date, years) {
-  return new Date(
-    date.getTime() + years * 365.2425 * 86400000
-  );
+  return new Date(date.getTime() + years * 365.2425 * 86400000);
 }
 
-/* Vimshottari Dasha */
-
+/* Vimshottari Dasha calculation */
 function buildDasha(moonLon, birthDate) {
   const width = 360 / 27;
   const idx = Math.floor(moonLon / width);
-
-  const fraction =
-    (moonLon - idx * width) / width;
-
+  const fraction = (moonLon - idx * width) / width;
   const lord = nakLords[idx % 9];
 
-  const elapsed =
-    (1 - fraction) * dashaYears[lord];
-
-  const remaining =
-    fraction * dashaYears[lord];
+  const elapsed = (1 - fraction) * dashaYears[lord];
+  const remaining = fraction * dashaYears[lord];
 
   let start = addYears(birthDate, -elapsed);
   let currentStart = start;
@@ -400,18 +398,13 @@ function buildDasha(moonLon, birthDate) {
   while (cursor < 12) {
     const mdLord = nakLords[(idx + cursor) % 9];
     const mdYears = dashaYears[mdLord];
-
     const mdEnd = addYears(currentStart, mdYears);
 
     let adStart = currentStart;
 
     for (let j = 0; j < 9; j++) {
-      const adLord =
-        nakLords[(idx + cursor + j) % 9];
-
-      const adYears =
-        mdYears * dashaYears[adLord] / 120;
-
+      const adLord = nakLords[(idx + cursor + j) % 9];
+      const adYears = mdYears * dashaYears[adLord] / 120;
       const adEnd = addYears(adStart, adYears);
 
       sequence.push({
@@ -429,10 +422,7 @@ function buildDasha(moonLon, birthDate) {
   }
 
   const now = new Date();
-
-  const active = sequence.find(
-    x => now >= x.start && now < x.end
-  );
+  const active = sequence.find(x => now >= x.start && now < x.end);
 
   return {
     nakshatra: nakshatras[idx],
@@ -443,8 +433,7 @@ function buildDasha(moonLon, birthDate) {
   };
 }
 
-/* Main Vedic birth chart calculation */
-
+/* Main Vedic astrology calculation */
 window.calculateVedicAstrology = async function () {
   const date = byId("astroBirthDate").value;
   const time = byId("astroBirthTime").value;
@@ -456,14 +445,11 @@ window.calculateVedicAstrology = async function () {
   }
 
   if (!selectedBirthPlace) {
-    alert(
-      "Please search for and select your exact birthplace first."
-    );
+    alert("Please search for and select your exact birthplace first.");
     return;
   }
 
   const [yy, mm, dd] = date.split("-").map(Number);
-
   const birthCheck = new Date(yy, mm - 1, dd);
 
   if (
@@ -478,7 +464,6 @@ window.calculateVedicAstrology = async function () {
   }
 
   box.hidden = false;
-
   box.innerHTML =
     "<p>Preparing the astronomy engine and calculating your chart…</p>";
 
@@ -505,25 +490,19 @@ window.calculateVedicAstrology = async function () {
 
     const jd = jdResult.data[1];
 
-    /* Lahiri sidereal zodiac */
-
     eph.set_sid_mode(C.SE_SIDM_LAHIRI, 0, 0);
 
-    const flags =
-      C.SEFLG_SIDEREAL | C.SEFLG_SPEED;
+    const flags = C.SEFLG_SIDEREAL | C.SEFLG_SPEED;
 
     const calc = id => {
       const r = eph.calc_ut(jd, C[id], flags);
 
       if (!r || r.error || !r.data) {
-        throw new Error(
-          r?.error || "Planet calculation failed: " + id
-        );
+        throw new Error(r?.error || "Planet calculation failed: " + id);
       }
 
       return {
-        longitude:
-          ((r.data[0] % 360) + 360) % 360,
+        longitude: ((r.data[0] % 360) + 360) % 360,
         speed: r.data[3] || 0
       };
     };
@@ -533,9 +512,7 @@ window.calculateVedicAstrology = async function () {
       ...calc(id)
     }));
 
-    const rahu = positions.find(
-      x => x.name === "Rahu"
-    );
+    const rahu = positions.find(x => x.name === "Rahu");
 
     positions.push({
       name: "Ketu",
@@ -543,24 +520,11 @@ window.calculateVedicAstrology = async function () {
       speed: rahu.speed
     });
 
-    /* Moon Nakshatra and Pada */
-
-    const moon = positions.find(
-      x => x.name === "Moon"
-    );
-
+    const moon = positions.find(x => x.name === "Moon");
     const nakWidth = 360 / 27;
-
-    const nakIndex =
-      Math.floor(moon.longitude / nakWidth);
-
+    const nakIndex = Math.floor(moon.longitude / nakWidth);
     const nakPada =
-      Math.floor(
-        (moon.longitude % nakWidth) /
-        (nakWidth / 4)
-      ) + 1;
-
-    /* Ascendant and Whole Sign houses */
+      Math.floor((moon.longitude % nakWidth) / (nakWidth / 4)) + 1;
 
     const h = eph.houses_ex2(
       jd,
@@ -574,22 +538,15 @@ window.calculateVedicAstrology = async function () {
       throw new Error("Ascendant calculation failed.");
     }
 
-    const asc =
-      ((h.data.points[0] % 360) + 360) % 360;
-
+    const asc = ((h.data.points[0] % 360) + 360) % 360;
     const ascSign = Math.floor(asc / 30);
 
-    const dasha = buildDasha(
-      moon.longitude,
-      utc
-    );
+    const dasha = buildDasha(moon.longitude, utc);
 
     const houseSigns = Array.from(
       { length: 12 },
       (_, i) => zodiac[(ascSign + i) % 12]
     );
-
-    /* South Indian chart layout */
 
     const southLayout = [
       { sign: 11, row: 1, col: 1 },
@@ -608,49 +565,41 @@ window.calculateVedicAstrology = async function () {
 
     const houseCards = southLayout.map(pos => {
       const sign = zodiac[pos.sign];
-
-      const houseNo =
-        (pos.sign - ascSign + 12) % 12 + 1;
+      const houseNo = (pos.sign - ascSign + 12) % 12 + 1;
 
       const residents = positions
-        .filter(
-          p => Math.floor(p.longitude / 30) === pos.sign
-        )
-        .map(
-          p => p.name + (p.speed < 0 ? " ℞" : "")
-        );
+        .filter(p => Math.floor(p.longitude / 30) === pos.sign)
+        .map(p => p.name + (p.speed < 0 ? " ℞" : ""));
 
       return `
-        <div class="v9-house"
-          style="grid-row:${pos.row};grid-column:${pos.col}">
+        <div
+          class="v9-house"
+          style="grid-row:${pos.row};grid-column:${pos.col}"
+        >
           <strong>House ${houseNo}</strong>
           ${sign}
           <small>
-            ${residents.length
-              ? escV(residents.join(", "))
-              : "—"}
+            ${residents.length ? escV(residents.join(", ")) : "—"}
           </small>
         </div>
       `;
     }).join("") + `
-      <div class="v9-chart-center"
-        style="grid-row:2 / 4;grid-column:2 / 4">
+      <div
+        class="v9-chart-center"
+        style="grid-row:2 / 4;grid-column:2 / 4"
+      >
         <strong>RASHI CHART</strong>
         <small>${escV(signOf(asc))} Lagna</small>
         <small>Lahiri · Whole Sign</small>
       </div>
     `;
 
-    /* Planetary table */
-
     const planetRows = positions.map(p => `
       <tr>
         <td>${p.name}</td>
         <td>${fmtDeg(p.longitude)}</td>
         <td>${p.speed < 0 ? "Retrograde" : "Direct"}</td>
-        <td>
-          ${(Math.floor(p.longitude / 30) - ascSign + 12) % 12 + 1}
-        </td>
+        <td>${(Math.floor(p.longitude / 30) - ascSign + 12) % 12 + 1}</td>
       </tr>
     `).join("");
 
@@ -658,33 +607,23 @@ window.calculateVedicAstrology = async function () {
       ? `${dasha.active.md} Mahadasha · ${dasha.active.ad} Antardasha`
       : `Birth Mahadasha: ${dasha.lord} · balance at birth: ${dasha.remaining.toFixed(2)} years`;
 
-    const dateFmt = new Intl.DateTimeFormat(
-      "en-IN",
-      {
-        dateStyle: "medium",
-        timeZone: "UTC"
-      }
-    ).format(utc);
-
-    /* Display results */
+    const dateFmt = new Intl.DateTimeFormat("en-IN", {
+      dateStyle: "medium",
+      timeZone: "UTC"
+    }).format(utc);
 
     box.innerHTML = `
       <h3>Your Vedic Birth Chart</h3>
 
       <p>
-        <strong>${escV(selectedBirthPlace.name)}</strong>
-        <br>
-        Local birth time:
-        ${escV(date)} ${escV(time)}
-        (${escV(selectedBirthPlace.timezone)})
-        <br>
-        UTC used:
-        ${utc.toISOString().replace("T", " ").slice(0, 16)}
+        <strong>${escV(selectedBirthPlace.name)}</strong><br>
+        Local birth time: ${escV(date)} ${escV(time)}
+        (${escV(selectedBirthPlace.timezone)})<br>
+        UTC used: ${utc.toISOString().replace("T", " ").slice(0, 16)}
         · ${dateFmt}
       </p>
 
       <div class="v9-number-grid">
-
         <div class="v9-number">
           <b>${signOf(asc)}</b>
           <span>Lagna / Ascendant</span>
@@ -708,14 +647,10 @@ window.calculateVedicAstrology = async function () {
           <span>Birth Mahadasha</span>
           <p>${dasha.remaining.toFixed(2)} years balance</p>
         </div>
-
       </div>
 
       <h4>South Indian Rashi Chart · Whole Sign</h4>
-
-      <div class="v9-chart">
-        ${houseCards}
-      </div>
+      <div class="v9-chart">${houseCards}</div>
 
       <h4>Planetary Positions · Lahiri Sidereal</h4>
 
@@ -728,34 +663,25 @@ window.calculateVedicAstrology = async function () {
             <th>House</th>
           </tr>
         </thead>
-        <tbody>
-          ${planetRows}
-        </tbody>
+        <tbody>${planetRows}</tbody>
       </table>
 
       <h4>Vimshottari Dasha</h4>
+      <p><strong>${dashaText}</strong></p>
 
-      <p>
-        <strong>${dashaText}</strong>
-      </p>
-
-      ${dasha.active ? `
-        <p>
-          Current period:
-          ${dasha.active.start.toLocaleDateString("en-IN")}
-          –
-          ${dasha.active.end.toLocaleDateString("en-IN")}
-        </p>
-      ` : ""}
+      ${
+        dasha.active
+          ? `<p>Current period: ${dasha.active.start.toLocaleDateString("en-IN")} – ${dasha.active.end.toLocaleDateString("en-IN")}</p>`
+          : ""
+      }
 
       <p class="v9-note">
-        Calculation settings: Lahiri Ayanamsa ·
-        Sidereal zodiac · Whole Sign Houses.
-        Positions are calculated from UTC using the
-        selected birthplace's IANA time zone.
-        Dasha dates use the conventional 365.2425-day year.
-        Verify birth time and place carefully; a few minutes
-        can change the Ascendant near sign boundaries.
+        Calculation settings: Lahiri Ayanamsa · Sidereal zodiac ·
+        Whole Sign Houses. Positions are calculated from UTC using
+        the selected birthplace's IANA time zone. Dasha dates use
+        the conventional 365.2425-day year. Verify birth time and
+        place carefully; a few minutes can change the Ascendant
+        near sign boundaries.
       </p>
     `;
 
