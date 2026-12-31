@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102D58">
 <link rel="manifest" href="./manifest.json">
-<title>Sri Telugu Panchangam | Royal Edition V7</title>
+<title>Sri Telugu Panchangam | Royal Edition V8</title>
 
 <style>
 :root{
@@ -128,10 +128,11 @@ box-shadow:0 -5px 20px #102D5825
 }
 nav::-webkit-scrollbar{display:none}
 nav button{
-flex:0 0 88px;min-width:88px;
+flex:0 0 104px;min-width:104px;width:104px;height:53px;min-height:53px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
 border:1px solid #D5AD5570;background:var(--inactive);
-color:var(--blue);font-size:10px;font-weight:bold;
-padding:7px 3px;border-radius:12px;min-height:59px;white-space:normal;
+color:var(--blue);font-size:9px;font-weight:bold;
+padding:5px 5px;border-radius:12px;white-space:normal;text-align:center;
 transition:background .15s,transform .15s,box-shadow .15s
 }
 nav button.active{
@@ -140,7 +141,7 @@ border:1px solid #FFE8AC;
 box-shadow:0 3px 12px #E8B84A65
 }
 nav button:active{transform:scale(.94);filter:brightness(.94)}
-nav span{display:block;font-size:20px;margin-bottom:3px}
+nav span{display:block;font-size:18px;margin-bottom:2px}
 footer{text-align:center;padding:18px;color:var(--muted);font-size:11px}
 
 /* New feature cards */
@@ -331,7 +332,7 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 <button data-section="kundali" onclick="showSection('kundali')"><span>💍</span><span data-i18n="navKundali">Marriage Kundali</span></button>
 <button data-section="ai" onclick="showSection('ai')"><span>✨</span><span data-i18n="navAI">AI Assistance</span></button>
 </nav>
-<footer>✦ Sri Telugu Panchangam · Royal Edition V7 ✦</footer>
+<footer>✦ Sri Telugu Panchangam · Royal Edition V8 ✦</footer>
 </div>
 
 <script>
@@ -904,7 +905,7 @@ if(hadController&&!refreshing){refreshing=true;window.location.reload()}
 hadController=true;
 });
 await swRegistration.update();
-console.log("Sri Telugu Panchangam V7 update service ready.");
+console.log("Sri Telugu Panchangam V8 update service ready.");
 }catch(error){console.error("Service Worker registration:",error)}
 });
 }
