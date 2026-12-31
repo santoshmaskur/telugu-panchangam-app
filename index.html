@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102D58">
 <link rel="manifest" href="./manifest.json">
-<title>Sri Telugu Panchangam | Royal Edition V8</title>
+<link rel="modulepreload" href="./astro-engine.js">
+<title>Sri Telugu Panchangam | Royal Edition V9</title>
 
 <style>
 :root{
@@ -36,7 +37,7 @@ background:radial-gradient(ellipse at 50% 35%,#28558A 0%,#102D58 48%,#06152C 100
 }
 .splash-inner{max-width:430px;width:100%}
 .temple-art{width:min(100%,340px);margin:auto;filter:drop-shadow(0 8px 22px #D5AD5570)}
-.balaji-logo{width:100%;max-width:340px;height:340px;object-fit:contain;display:block;margin:auto}
+.balaji-logo{width:100%;max-width:270px;height:270px;object-fit:contain;display:block;margin:auto}
 .logo-fallback{color:var(--gold-light);font-size:90px}
 .splash-inner h1{color:white;font-size:29px;margin:12px 0}
 .splash-inner p{color:#E4EBF6;line-height:1.8;font-size:14px}
@@ -142,7 +143,7 @@ box-shadow:0 3px 12px #E8B84A65
 }
 nav button:active{transform:scale(.94);filter:brightness(.94)}
 nav button > span:first-child{display:block;font-size:18px;line-height:1;margin-bottom:2px}
-nav button > span:last-child{display:block;font-size:10px;line-height:1.05;font-weight:700;white-space:normal;overflow-wrap:anywhere;text-align:center}
+nav button > span:last-child{display:block;font-size:8px;line-height:1.05;font-weight:700;white-space:normal;overflow-wrap:anywhere;text-align:center}
 footer{text-align:center;padding:18px;color:var(--muted);font-size:11px}
 
 /* New feature cards */
@@ -162,6 +163,27 @@ box-shadow:0 4px 13px #102D5810;transition:transform .15s
 .coming-soon h2{color:var(--blue)}
 .coming-soon p{color:var(--muted);font-size:13px;line-height:1.9}
 .feature-back{background:var(--blue);color:white;border:1px solid var(--gold);padding:10px 18px;border-radius:22px;margin-bottom:14px}
+
+/* V9 Numerology + Vedic Astrology */
+.v9-intro{background:linear-gradient(135deg,#102D58,#214D83);color:#fff;border:1px solid #D5AD55;border-radius:15px;padding:16px;margin:12px 0 15px}
+.v9-intro h3{margin:0 0 7px;color:#F5DFA5;font-size:17px}.v9-intro p{margin:0;color:#EAF0F8;font-size:12px;line-height:1.8}
+.v9-field{margin:12px 0}.v9-field input,.v9-field select{width:100%;padding:12px;border:1px solid #DCE4EF;border-radius:10px;background:#fff;color:#102D58}
+.v9-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v9-action{width:100%;margin-top:12px}.v9-subtitle{color:#94702F;font-weight:700;font-size:13px;margin:18px 0 8px}
+.v9-number-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.v9-number{background:linear-gradient(145deg,#fff,#F8F0DE);border:1px solid #D5AD5580;border-radius:12px;padding:12px;text-align:center;min-width:0}
+.v9-number b{display:block;color:#102D58;font-size:26px}.v9-number span{display:block;color:#8B713F;font-size:11px;font-weight:700}.v9-number p{font-size:11px;color:#697B95;line-height:1.5;margin:6px 0 0}
+.v9-result{background:#F3F6FA;border:1px solid #DCE4EF;border-radius:12px;padding:14px;margin-top:14px;color:#102D58;line-height:1.7;overflow-wrap:anywhere}
+.v9-result h3{margin:0 0 8px;color:#102D58}.v9-result h4{margin:14px 0 7px;color:#94702F}
+.v9-place-results{display:grid;gap:7px;margin-top:9px}.v9-place-option{border:1px solid #D5AD55;background:#FFFDF7;border-radius:10px;padding:10px;text-align:left;color:#102D58;font-size:12px;line-height:1.5}
+.v9-place-option:active{background:#F8F0DE}.v9-selected-place{background:#F8F0DE;border:1px solid #D5AD55;border-radius:10px;padding:10px;font-size:12px;color:#765D2D;margin-top:9px}
+.v9-chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(72px,auto));gap:4px;margin:12px 0}.v9-chart-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #D5AD5580;background:#F8F0DE;border-radius:7px;color:#765D2D;font-size:10px;gap:5px}.v9-chart-center strong{font-size:11px;color:#102D58}
+.v9-house{min-height:70px;border:1px solid #D5AD55;background:#FFFDF7;border-radius:7px;padding:5px 3px;text-align:center;font-size:9px;color:#102D58;overflow-wrap:anywhere}
+.v9-house strong{display:block;color:#94702F;font-size:10px;margin-bottom:4px}.v9-house small{display:block;line-height:1.4}
+.v9-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}.v9-table th,.v9-table td{padding:7px 5px;border-bottom:1px solid #DCE4EF;text-align:left}.v9-table th{color:#94702F}
+.v9-note{font-size:11px;color:#697B95;line-height:1.7;margin-top:12px}.v9-warn{color:#8B5B16;background:#FFF8E7;border:1px solid #E7D5AB;border-radius:10px;padding:10px;font-size:11px;line-height:1.7}
+@media(max-width:360px){.v9-two{grid-template-columns:1fr}.v9-chart{gap:2px}.v9-house{min-height:62px;font-size:8px;padding:4px 2px}}
+
 @media(min-width:600px){main{padding:22px}.grid{gap:13px}.item{padding:16px}}
 @media(max-width:360px){.today-title{font-size:19px}.day{min-height:37px;font-size:11px}.card{padding:13px}.feature-button{padding:11px 6px}}
 </style>
@@ -267,17 +289,17 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 </div>
 </section>
 
-<!-- Numerology screen -->
+<!-- V9 Advanced Numerology -->
 <section id="numerology" class="section">
 <div class="card">
 <button class="feature-back" onclick="backHome()">← Back to Home</button>
-<h3 class="card-heading">🔢 Live Numerology</h3>
-<p class="info">Enter your date of birth to calculate your Life Path Number and Birthday Number.</p>
-<label class="field-label" for="numerologyDob">Date of Birth</label>
-<input type="date" id="numerologyDob">
-<button class="gold-btn" style="width:100%;margin-top:15px" onclick="calculateNumerology()">Calculate Numerology</button>
-<div id="numerologyResult" class="result-panel" hidden></div>
-<p class="info">Numerology is a traditional belief system and is provided for personal interest, not as a scientific prediction.</p>
+<h3 class="card-heading">🔢 Advanced Numerology</h3>
+<div class="v9-intro"><h3>Your numbers, explained clearly</h3><p>Explore your core birth-date and name numbers using the Pythagorean numerology method. This is a traditional belief system for reflection, not a scientific prediction.</p></div>
+<div class="v9-field"><label class="field-label" for="numerologyName">Full birth name (as commonly written)</label><input id="numerologyName" type="text" maxlength="80" autocomplete="name" placeholder="Enter your full name"></div>
+<div class="v9-field"><label class="field-label" for="numerologyDob">Date of birth</label><input type="date" id="numerologyDob"></div>
+<button class="gold-btn v9-action" onclick="calculateNumerology()">Calculate My Numbers</button>
+<div id="numerologyResult" class="v9-result" hidden></div>
+<p class="v9-note">Method: Pythagorean letter values (A=1 through I=9, repeating), with master numbers 11, 22 and 33 retained where applicable. Name spelling changes name-based results. Numerology interpretations are cultural/spiritual beliefs, not evidence-based forecasts or guarantees.</p>
 </div>
 </section>
 
@@ -295,17 +317,26 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 </div>
 </section>
 
-<!-- DOB Astrology screen -->
+<!-- V9 Vedic Astrology -->
 <section id="astrology" class="section">
 <div class="card">
 <button class="feature-back" onclick="backHome()">← Back to Home</button>
-<h3 class="card-heading">♈ Personal Astrology</h3>
-<p class="info">Enter your date of birth to find your Western Sun Sign and a general introductory profile.</p>
-<label class="field-label" for="astrologyDob">Date of Birth</label>
-<input type="date" id="astrologyDob">
-<button class="gold-btn" style="width:100%;margin-top:15px" onclick="calculateAstrology()">View My Profile</button>
-<div id="astrologyResult" class="result-panel" hidden></div>
-<p class="info">This is a basic Sun Sign profile, not a full Vedic horoscope or birth chart. A Vedic chart needs birth time and place.</p>
+<h3 class="card-heading">✧ Vedic Birth Chart · Jyotish</h3>
+<div class="v9-intro"><h3>Your birth chart, calculated from your birth details</h3><p>Sidereal zodiac · Lahiri Ayanamsa · Whole Sign Houses · South Indian chart layout.</p></div>
+<div class="v9-two">
+<div class="v9-field"><label class="field-label" for="astroBirthDate">Date of birth</label><input type="date" id="astroBirthDate"></div>
+<div class="v9-field"><label class="field-label" for="astroBirthTime">Local birth time</label><input type="time" id="astroBirthTime" step="60"></div>
+</div>
+<div class="v9-field"><label class="field-label" for="astroBirthPlaceQuery">Birthplace (city, town or village)</label><input type="search" id="astroBirthPlaceQuery" maxlength="100" placeholder="e.g. Hyderabad, India" autocomplete="off"></div>
+<button class="gold-btn v9-action" type="button" onclick="searchBirthPlace()">Search Birthplace</button>
+<div id="birthPlaceStatus" class="status" aria-live="polite"></div>
+<div id="birthPlaceResults" class="v9-place-results"></div>
+<div id="selectedBirthPlace" class="v9-selected-place" hidden></div>
+<div class="v9-field" id="birthTimeZoneWrap" hidden><label class="field-label" for="astroTimeZone">Birthplace time zone (verify this)</label><select id="astroTimeZone"></select></div>
+<button class="gold-btn v9-action" type="button" onclick="calculateVedicAstrology()">Calculate Vedic Birth Chart</button>
+<div id="astrologyResult" class="v9-result" hidden></div>
+<p class="v9-note">Birth time and birthplace are essential for Lagna and house calculations. If the birth time is uncertain, the Ascendant, houses and Dasha timing may be unreliable. Results are traditional astrological interpretations, not scientifically established predictions.</p>
+<p class="v9-note">Location search: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>. Planetary calculations use the MIT-licensed open-ephemeris engine; its license notice is included with the app.</p>
 </div>
 </section>
 
@@ -333,7 +364,7 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 <button data-section="kundali" onclick="showSection('kundali')"><span>💍</span><span data-i18n="navKundali">Marriage Kundali</span></button>
 <button data-section="ai" onclick="showSection('ai')"><span>✨</span><span data-i18n="navAI">AI Assistance</span></button>
 </nav>
-<footer>✦ Sri Telugu Panchangam · Royal Edition V8 ✦</footer>
+<footer>✦ Sri Telugu Panchangam · Royal Edition V9 ✦</footer>
 </div>
 
 <script>
@@ -750,77 +781,38 @@ return `<div class="festival-item"><div class="festival-date"><b>${d.getDate()}<
 }).join("")+`<p class="info">${esc(t("festivalSource"))}</p>`;
 }
 
-/* Numerology calculations */
+/* V9 Pythagorean numerology */
 function reduceNumber(n){
-while(n>9&&![11,22,33].includes(n)){
-n=String(n).split("").reduce((a,b)=>a+Number(b),0);
+ n=Math.abs(Math.round(Number(n)||0));
+ while(n>9&&![11,22,33].includes(n)) n=String(n).split("").reduce((a,b)=>a+Number(b),0);
+ return n;
 }
-return n;
+function pythagoreanValue(ch){const c=ch.toUpperCase().charCodeAt(0);return c>=65&&c<=90?((c-65)%9)+1:0}
+function nameNumber(name,kind){
+ const letters=(name.toUpperCase().match(/[A-Z]/g)||[]);
+ const vowels=letters.filter(c=>"AEIOU".includes(c));
+ const chosen=kind==="soul"?vowels:kind==="personality"?letters.filter(c=>!"AEIOU".includes(c)):letters;
+ return reduceNumber(chosen.reduce((sum,c)=>sum+pythagoreanValue(c),0));
 }
 function calculateNumerology(){
-const value=document.getElementById("numerologyDob").value;
-const box=document.getElementById("numerologyResult");
-if(!value){alert("Please select your date of birth.");return}
-const [y,m,d]=value.split("-").map(Number);
-const now=new Date();const birth=new Date(y,m-1,d);
-if(birth>now||y<1900){alert("Please enter a valid date of birth.");return}
-const digits=value.replaceAll("-","").split("").reduce((a,b)=>a+Number(b),0);
-const life=reduceNumber(digits),birthday=reduceNumber(d);
-const meanings={
-1:"Independence, initiative and leadership",
-2:"Cooperation, sensitivity and diplomacy",
-3:"Creativity, communication and expression",
-4:"Practicality, discipline and organisation",
-5:"Adaptability, curiosity and freedom",
-6:"Responsibility, care and harmony",
-7:"Reflection, learning and analysis",
-8:"Ambition, management and achievement",
-9:"Compassion, generosity and idealism",
-11:"Intuition, inspiration and sensitivity",
-22:"Vision, planning and building",
-33:"Service, compassion and encouragement"
-};
-box.hidden=false;
-box.innerHTML=`<h3>Your Numerology Profile</h3>
-<p><strong>Life Path Number: ${life}</strong></p>
-<p>${meanings[life]}</p>
-<p><strong>Birthday Number: ${birthday}</strong></p>
-<p>${meanings[birthday]||"A distinctive personal number."}</p>
-<p><small>Calculated from your date of birth: ${esc(value)}</small></p>`;
-}
-
-/* Basic Western Sun Sign by date of birth */
-function calculateAstrology(){
-const value=document.getElementById("astrologyDob").value;
-const box=document.getElementById("astrologyResult");
-if(!value){alert("Please select your date of birth.");return}
-const [y,m,d]=value.split("-").map(Number),birth=new Date(y,m-1,d);
-if(birth>new Date()||y<1900){alert("Please enter a valid date of birth.");return}
-const signs=[
-["Capricorn","♑","Practical, patient and determined."],
-["Aquarius","♒","Independent, thoughtful and original."],
-["Pisces","♓","Imaginative, empathetic and intuitive."],
-["Aries","♈","Energetic, courageous and action-oriented."],
-["Taurus","♉","Steady, dependable and comfort-loving."],
-["Gemini","♊","Curious, expressive and adaptable."],
-["Cancer","♋","Protective, caring and intuitive."],
-["Leo","♌","Confident, warm and creative."],
-["Virgo","♍","Observant, organised and practical."],
-["Libra","♎","Diplomatic, balanced and relationship-oriented."],
-["Scorpio","♏","Focused, determined and perceptive."],
-["Sagittarius","♐","Adventurous, optimistic and curious."],
-["Capricorn","♑","Practical, patient and determined."]
-];
-const boundaries=[[1,20],[2,19],[3,20],[4,20],[5,21],[6,21],[7,23],[8,23],[9,23],[10,23],[11,22],[12,22]];
-let index=m-1;
-if(d>boundaries[index][1])index=(index+1)%12;
-const sign=signs[index];
-box.hidden=false;
-box.innerHTML=`<h3>${sign[1]} ${sign[0]}</h3>
-<p><strong>Your Sun Sign</strong></p>
-<p>${sign[2]}</p>
-<p><small>Date of birth: ${esc(value)}</small></p>
-<p>This is a general Western Sun Sign profile. It is not a Vedic Rashi, Nakshatra or complete horoscope.</p>`;
+ const value=document.getElementById("numerologyDob").value;
+ const name=document.getElementById("numerologyName").value.trim();
+ const box=document.getElementById("numerologyResult");
+ if(!value){alert("Please select your date of birth.");return}
+ const [y,m,d]=value.split("-").map(Number),birth=new Date(y,m-1,d);
+ if(birth>new Date()||y<1900||birth.getFullYear()!==y||birth.getMonth()!==m-1||birth.getDate()!==d){alert("Please enter a valid date of birth.");return}
+ const life=reduceNumber(reduceNumber(m)+reduceNumber(d)+reduceNumber(y));
+ const birthday=reduceNumber(d);
+ const universalYear=reduceNumber(String(new Date().getFullYear()).split("").reduce((a,b)=>a+Number(b),0));
+ const personalYear=reduceNumber(reduceNumber(m)+reduceNumber(d)+universalYear);
+ const expression=name?nameNumber(name,"expression"):null;
+ const soul=name?nameNumber(name,"soul"):null;
+ const personality=name?nameNumber(name,"personality"):null;
+ const maturity=name?reduceNumber(life+expression):null;
+ const meanings={1:["Initiative and independence","Watch for impatience or acting alone."],2:["Cooperation and diplomacy","Watch for over-sensitivity or hesitation."],3:["Creativity and communication","Watch for scattered focus."],4:["Structure and persistence","Watch for rigidity."],5:["Adaptability and curiosity","Watch for restlessness."],6:["Care and responsibility","Watch for taking on too much."],7:["Reflection and learning","Watch for isolation or over-analysis."],8:["Organisation and ambition","Watch for excessive control or material focus."],9:["Compassion and broad perspective","Watch for over-giving or difficulty letting go."],11:["Inspiration and heightened sensitivity","Ground ideas with practical routines."],22:["Long-range planning and building","Break large goals into manageable steps."],33:["Service and compassionate guidance","Keep healthy boundaries."]};
+ const card=(label,n)=>`<div class="v9-number"><b>${n}</b><span>${label}</span><p>${(meanings[n]||["Personal reflection","Use this as a prompt for self-reflection."])[0]}</p></div>`;
+ box.hidden=false;
+ box.innerHTML=`<h3>Your Pythagorean Numerology Profile</h3><p><strong>Date of birth:</strong> ${esc(value)}</p><div class="v9-number-grid">${card("Life Path",life)}${card("Birthday",birthday)}${card("Personal Year · "+new Date().getFullYear(),personalYear)}${name?card("Expression / Destiny",expression)+card("Soul Urge",soul)+card("Personality",personality)+card("Maturity",maturity):""}</div><h4>Reflection prompts</h4><p><strong>Life Path ${life}:</strong> ${(meanings[life]||[])[0]||"A personal reflection number."} ${(meanings[life]||[])[1]||""}</p>${name?`<p><strong>Expression ${expression}:</strong> ${(meanings[expression]||[])[0]||"A name-based reflection number."}</p><p><strong>Soul Urge ${soul}:</strong> traditionally associated with inner motivations.</p><p><strong>Personality ${personality}:</strong> traditionally associated with outward expression.</p><p><strong>Maturity ${maturity}:</strong> calculated from Life Path + Expression.</p>`:"<p>Add your full birth name to calculate Expression, Soul Urge, Personality and Maturity numbers.</p>"}<p class="v9-note">These interpretations are traditional numerology themes, not fixed personality facts or predictions.</p>`;
 }
 
 /* Refresh app and check for a new service worker */
@@ -906,7 +898,7 @@ if(hadController&&!refreshing){refreshing=true;window.location.reload()}
 hadController=true;
 });
 await swRegistration.update();
-console.log("Sri Telugu Panchangam V8 update service ready.");
+console.log("Sri Telugu Panchangam V9 update service ready.");
 }catch(error){console.error("Service Worker registration:",error)}
 });
 }
@@ -939,5 +931,10 @@ main.addEventListener("touchcancel",()=>{startTarget=null},{passive:true});
 
 init();
 </script>
+
+<script type="module" src="./astro-engine.js"></script>
+
+
+
 </body>
 </html>
