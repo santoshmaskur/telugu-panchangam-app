@@ -311,6 +311,89 @@ body[data-section] main>.section.active{padding:2px 0 8px}
 @media(max-width:420px){main{padding:14px 11px 22px}.section>.card{padding:16px;border-radius:19px}.section>.card:before{margin:-16px -16px 16px}.card-heading{margin-bottom:15px}.calendar-legend{gap:9px;font-size:10px}#home .day{min-height:41px;border-radius:10px}}
 @media(prefers-reduced-motion:reduce){.section{animation:none}button{transition:none}}
 
+/* SHRI VEDA cover controls — lighter, higher and softly animated */
+#splash .splash-inner{
+  transform:translateY(-30px);
+}
+#splash .splash-language button,
+#splash .gold-btn,
+#splash .refresh-btn{
+  font-weight:500;
+  letter-spacing:.015em;
+  box-shadow:0 3px 10px rgba(0,0,0,.16);
+  transition:transform .28s ease, background .28s ease, border-color .28s ease,
+             box-shadow .28s ease, opacity .28s ease;
+  animation:splashButtonEnter .65s ease both;
+}
+#splash .splash-language button{
+  background:rgba(12,38,32,.42);
+  border:1px solid rgba(245,223,165,.72);
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+}
+#splash .splash-language button.active{
+  background:rgba(245,223,165,.92);
+  border-color:rgba(255,245,211,.95);
+  color:#173629;
+  font-weight:600;
+  box-shadow:0 3px 12px rgba(0,0,0,.14);
+}
+#splash .gold-btn{
+  background:linear-gradient(135deg,rgba(255,246,218,.94),rgba(224,190,112,.92));
+  border:1px solid rgba(255,239,192,.88);
+  border-radius:26px;
+  color:#183629;
+  font-weight:600;
+  box-shadow:0 3px 12px rgba(0,0,0,.18);
+  min-height:39px;
+  padding:7px 16px;
+}
+#splash #panchangamInstallButton{
+  min-height:37px;
+  padding:6px 15px!important;
+  margin-top:6px!important;
+  background:rgba(245,223,165,.16);
+  color:#fff;
+  border:1px solid rgba(245,223,165,.78);
+  box-shadow:0 3px 10px rgba(0,0,0,.14);
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+}
+#splash .refresh-btn{
+  min-height:33px;
+  padding:6px 13px;
+  background:rgba(8,31,27,.34);
+  border:1px solid rgba(245,223,165,.62);
+  color:rgba(255,255,255,.96);
+  font-weight:500;
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+}
+#splash .splash-language button:hover,
+#splash .gold-btn:hover,
+#splash .refresh-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 15px rgba(0,0,0,.2);
+}
+#splash .splash-language button:active,
+#splash .gold-btn:active,
+#splash .refresh-btn:active{
+  transform:translateY(0) scale(.98);
+}
+#splash #panchangamInstallButton{animation-delay:.10s}
+#splash .refresh-btn{animation-delay:.18s}
+@keyframes splashButtonEnter{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-height:700px){
+  #splash .splash-inner{transform:translateY(-16px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #splash .splash-language button,
+  #splash .gold-btn,
+  #splash .refresh-btn{animation:none;transition:none}
+}
 </style>
 </head>
 
