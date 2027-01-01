@@ -1,9 +1,8 @@
-
 {
   "id": "./",
-  "name": "Sri Telugu Panchangam",
-  "short_name": "Panchangam",
-  "description": "Sri Telugu Panchangam Royal Edition - Daily Panchangam, Festivals and Telugu Calendar.",
+  "name": "SHRI VEDA - Indian Calendar",
+  "short_name": "SHRI VEDA",
+  "description": "SHRI VEDA - Indian Calendar. India's Timeless Wisdom, Every Day.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
