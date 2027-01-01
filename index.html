@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102D58">
 <link rel="manifest" href="./manifest.json">
-<title>Sri Telugu Panchangam | Royal Edition V10</title>
+<title>Sri Telugu Panchangam | Royal Edition V10.2</title>
 
 <style>
 :root{
@@ -294,6 +294,8 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 </select>
 <label id="locationCityLabel" class="field-label"></label>
 <select id="citySelect" onchange="cityChanged()"></select>
+<button id="detectLocationButton" type="button" class="gold-btn" style="width:100%;margin-top:10px" onclick="detectCurrentLocation()">⌖ Detect My Location</button>
+<p id="locationDetectStatus" class="status" aria-live="polite"></p>
 <div class="grid" style="margin-top:12px">
 <div class="item"><small>Latitude</small><strong id="latitude">17.385</strong></div>
 <div class="item"><small>Longitude</small><strong id="longitude">78.4867</strong></div>
@@ -703,6 +705,45 @@ document.getElementById("citySelect").value=city;
 function cityChanged(){
 city=document.getElementById("citySelect").value;updateLocationDisplay();renderCalendar();loadCalendarDetails(selectedDate);loadFestivalFeed();
 }
+
+// Detect the device location and select the nearest city supported by this Panchangam.
+// Browser geolocation requires HTTPS and the user's permission.
+window.detectCurrentLocation= function(){
+ const status=document.getElementById("locationDetectStatus");
+ const button=document.getElementById("detectLocationButton");
+ const code=sectionCode("location");
+ const messages={
+  en:{working:"Requesting your device location…",unsupported:"Location detection is not available in this browser. Please choose your state and city manually.",denied:"Location permission was denied. Allow location access in your browser settings, then try again.",unavailable:"Your device could not provide a location. Turn on GPS/location services and try again.",timeout:"Location request timed out. Turn on GPS, move to an open area and try again.",outside:"Your location is outside the currently supported Panchangam cities. Please select a city manually.",success:"Detected your location. Selected the nearest supported Panchangam city: ",error:"Could not determine your location. Please select a city manually."},
+  te:{working:"మీ పరికరం స్థానాన్ని గుర్తిస్తోంది…",unsupported:"ఈ బ్రౌజర్‌లో స్థాన గుర్తింపు అందుబాటులో లేదు. రాష్ట్రం మరియు నగరాన్ని చేతితో ఎంచుకోండి.",denied:"స్థాన అనుమతి నిరాకరించబడింది. బ్రౌజర్ సెట్టింగ్‌లలో అనుమతించి మళ్లీ ప్రయత్నించండి.",unavailable:"మీ పరికరం స్థానాన్ని అందించలేకపోయింది. GPS/స్థాన సేవలను ఆన్ చేసి మళ్లీ ప్రయత్నించండి.",timeout:"స్థాన అభ్యర్థన సమయం ముగిసింది. GPS ఆన్ చేసి మళ్లీ ప్రయత్నించండి.",outside:"మీ ప్రదేశానికి సమీపంలో మద్దతు ఉన్న పంచాంగ నగరం లేదు. నగరాన్ని చేతితో ఎంచుకోండి.",success:"మీ స్థానం గుర్తించబడింది. సమీప మద్దతు ఉన్న పంచాంగ నగరం: ",error:"మీ స్థానాన్ని గుర్తించలేకపోయాము. నగరాన్ని చేతితో ఎంచుకోండి."},
+  hi:{working:"आपके डिवाइस का स्थान प्राप्त किया जा रहा है…",unsupported:"इस ब्राउज़र में स्थान सुविधा उपलब्ध नहीं है। राज्य और शहर स्वयं चुनें।",denied:"स्थान अनुमति अस्वीकार की गई। ब्राउज़र सेटिंग में अनुमति देकर फिर प्रयास करें।",unavailable:"डिवाइस स्थान नहीं दे सका। GPS/स्थान सेवाएँ चालू करें।",timeout:"स्थान अनुरोध का समय समाप्त हुआ। GPS चालू करके फिर प्रयास करें।",outside:"आपके पास समर्थित पंचांग शहर उपलब्ध नहीं है। कृपया शहर स्वयं चुनें।",success:"स्थान मिल गया। निकटतम समर्थित पंचांग शहर चुना गया: ",error:"स्थान निर्धारित नहीं हो सका। कृपया शहर स्वयं चुनें."},
+  ta:{working:"சாதனத்தின் இருப்பிடம் பெறப்படுகிறது…",unsupported:"இந்த உலாவியில் இருப்பிட வசதி இல்லை. மாநிலம் மற்றும் நகரத்தை கைமுறையாகத் தேர்ந்தெடுக்கவும்.",denied:"இருப்பிட அனுமதி மறுக்கப்பட்டது. உலாவி அமைப்புகளில் அனுமதித்து மீண்டும் முயற்சிக்கவும்.",unavailable:"சாதனம் இருப்பிடத்தை வழங்கவில்லை. GPS/இருப்பிட சேவைகளை இயக்கவும்.",timeout:"இருப்பிடக் கோரிக்கை நேரம் முடிந்தது. GPS இயக்கி மீண்டும் முயற்சிக்கவும்.",outside:"அருகில் ஆதரிக்கப்படும் பஞ்சாங்க நகரம் இல்லை. நகரத்தை கைமுறையாகத் தேர்ந்தெடுக்கவும்.",success:"இருப்பிடம் கண்டறியப்பட்டது. அருகிலுள்ள ஆதரிக்கப்படும் பஞ்சாங்க நகரம்: ",error:"இருப்பிடத்தைக் கண்டறிய முடியவில்லை. நகரத்தை கைமுறையாகத் தேர்ந்தெடுக்கவும்."},
+  mr:{working:"तुमच्या डिव्हाइसचे स्थान मिळवत आहे…",unsupported:"या ब्राउझरमध्ये स्थान सुविधा उपलब्ध नाही. राज्य आणि शहर स्वतः निवडा.",denied:"स्थान परवानगी नाकारली. ब्राउझर सेटिंग्जमध्ये परवानगी देऊन पुन्हा प्रयत्न करा.",unavailable:"डिव्हाइस स्थान देऊ शकले नाही. GPS/स्थान सेवा सुरू करा.",timeout:"स्थान विनंतीची वेळ संपली. GPS सुरू करून पुन्हा प्रयत्न करा.",outside:"जवळ समर्थित पंचांग शहर उपलब्ध नाही. कृपया शहर स्वतः निवडा.",success:"स्थान मिळाले. जवळचे समर्थित पंचांग शहर निवडले: ",error:"स्थान निश्चित करता आले नाही. कृपया शहर स्वतः निवडा."}
+ };
+ const m=messages[code]||messages.en;
+ if(!navigator.geolocation){status.textContent=m.unsupported;return;}
+ button.disabled=true;status.textContent=m.working;
+ navigator.geolocation.getCurrentPosition(position=>{
+  try{
+   const lat=Number(position.coords.latitude),lon=Number(position.coords.longitude);
+   if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error("invalid-position");
+   const all=Object.entries(CITIES).flatMap(([stateId,list])=>list.map(item=>({...item,stateId})));
+   const distance=(a,b)=>{const rad=x=>x*Math.PI/180;const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));};
+   const nearest=all.map(item=>({...item,km:distance({lat,lon},item)})).sort((a,b)=>a.km-b.km)[0];
+   if(!nearest||nearest.km>180){status.textContent=m.outside;return;}
+   state=nearest.stateId;city=nearest.id;
+   document.getElementById("stateSelect").value=state;fillCities();
+   document.getElementById("citySelect").value=city;
+   updateLocationDisplay();renderCalendar();loadCalendarDetails(selectedDate);loadFestivalFeed();saveLocation();
+   status.textContent=m.success+nearest.name+" ("+Math.round(nearest.km)+" km)";
+  }catch(error){console.warn("Location selection failed:",error);status.textContent=m.error;}
+  finally{button.disabled=false;}
+ },error=>{
+  console.warn("Device geolocation error:",error);
+  status.textContent=error.code===1?m.denied:error.code===2?m.unavailable:error.code===3?m.timeout:m.error;
+  button.disabled=false;
+ },{enableHighAccuracy:true,timeout:20000,maximumAge:60000});
+};
+
 function updateLocationDisplay(){
 let c=cityInfo();
 document.getElementById("latitude").textContent=c.lat;
@@ -887,7 +928,7 @@ function applySectionLanguage(section){const code=sectionCode(section),d=SECTION
  const sel=document.getElementById(section+"Language");if(sel)sel.value=code;
  if(section==="home"){set("homeCalendarTitle",d.calendarTitle);set("homeSelectedHelp",d.selectedHelp);set("homeSelectedPanchangTitle",d.selectedPanchang);document.querySelectorAll('#home [data-i18n="selectedDateLegend"]').forEach(e=>e.textContent=homeWord("selectedDateLegend"));document.querySelectorAll('#home [data-i18n="festivalLegend"]').forEach(e=>e.textContent=homeWord("festivalLegend"));document.querySelectorAll('#home [data-i18n="todayLegend"]').forEach(e=>e.textContent=homeWord("todayLegend"));}
  if(section==="festivals"){set("festivalHeading",d.heading);set("festivalYearLabel",festivalWord("year"));set("festivalNote",HOME_WORDS[code].festivalNote);}
- if(section==="location"){set("locationHeading",d.heading);set("locationStateLabel",d.state);set("locationCityLabel",d.city);set("locationInfo",d.info);set("saveLocationButton",d.save);updateLocationLanguage();}
+ if(section==="location"){set("locationHeading",d.heading);set("locationStateLabel",d.state);set("locationCityLabel",d.city);set("locationInfo",d.info);set("saveLocationButton",d.save);const detect=document.getElementById("detectLocationButton");if(detect)detect.textContent=({en:"⌖ Detect My Location",te:"⌖ నా స్థానాన్ని గుర్తించండి",hi:"⌖ मेरा स्थान पहचानें",ta:"⌖ எனது இருப்பிடத்தைக் கண்டறி",mr:"⌖ माझे स्थान शोधा"})[code];updateLocationLanguage();}
  if(section==="kundali"){set("kundaliHeading",d.heading);set("kundaliIntro",d.intro);set("kundaliComing",d.coming);set("kundaliNote",d.note);document.querySelector('#kundali .feature-back').textContent=FESTIVAL_WORDS[code].back;}
  if(section==="astrology"){set("astrologyHeading",d.heading);set("astrologyIntro",d.intro);set("astrologyMethod",d.method);set("astroDateLabel",d.date);set("astroTimeLabel",d.time);set("astroPlaceLabel",d.place);set("searchBirthPlaceButton",d.search);set("astroZoneLabel",d.zone);set("calculateAstrologyButton",d.calculate);set("astrologyCaution",d.caution);document.getElementById("astroBirthPlaceQuery").placeholder=astroWord("placePh");document.querySelector('#astrology .feature-back').textContent=astroWord("back");const credit=document.querySelector("#astrology .v9-note:last-child");if(credit)credit.textContent=code==="en"?"Location search: © OpenStreetMap contributors. Planetary calculations use the MIT-licensed open-ephemeris engine; its license notice is included with the app.":code==="te"?"ప్రదేశ శోధన: © OpenStreetMap సహకారులు. గ్రహ గణనకు MIT లైసెన్స్ గల open-ephemeris ఇంజిన్ ఉపయోగించబడుతుంది; లైసెన్స్ సమాచారం యాప్‌లో ఉంది.":code==="hi"?"स्थान खोज: © OpenStreetMap योगदानकर्ता। ग्रहों की गणना के लिए MIT लाइसेंस वाला open-ephemeris इंजन उपयोग होता है; लाइसेंस सूचना ऐप में शामिल है।":code==="ta"?"இடத் தேடல்: © OpenStreetMap பங்களிப்பாளர்கள். கிரகக் கணக்கீட்டிற்கு MIT உரிமம் கொண்ட open-ephemeris இயந்திரம் பயன்படுத்தப்படுகிறது; உரிமக் குறிப்பு பயன்பாட்டில் உள்ளது.":"स्थान शोध: © OpenStreetMap योगदानकर्ते. ग्रहांच्या गणनेसाठी MIT परवानाधारक open-ephemeris इंजिन वापरले जाते; परवाना सूचना अॅपमध्ये आहे.";}
  if(section==="ai"){set("aiHeading",d.heading);set("aiIntro",d.intro);set("aiComing",d.coming);set("aiNote",d.note);document.querySelector('#ai .feature-back').textContent=FESTIVAL_WORDS[code].back;}
