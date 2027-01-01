@@ -29,28 +29,28 @@ body{margin:0;background:var(--ivory);color:var(--text);font-family:"Noto Serif 
 button,select,input{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
+/* SHRI VEDA cover — full-bleed artwork with controls in the lower safe area */
 #splash{
-min-height:100vh;display:flex;align-items:center;justify-content:center;
-padding:24px;text-align:center;
-background:radial-gradient(ellipse at 50% 35%,#28558A 0%,#102D58 48%,#06152C 100%)
+ min-height:100vh;min-height:100svh;width:100%;display:flex;align-items:flex-end;justify-content:center;
+ padding:16px 20px max(22px,env(safe-area-inset-bottom));text-align:center;overflow:hidden;
+ background-image:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(0,0,0,.16) 61%,rgba(0,0,0,.64) 100%),url('./shri-veda-cover.png');
+ background-position:center center;background-size:cover;background-repeat:no-repeat;
 }
-.splash-inner{max-width:430px;width:100%}
-.temple-art{width:min(100%,340px);margin:auto;filter:drop-shadow(0 8px 22px #D5AD5570)}
-.balaji-logo{width:100%;max-width:270px;height:270px;object-fit:contain;display:block;margin:auto}
-.logo-fallback{color:var(--gold-light);font-size:90px}
-.splash-inner h1{color:white;font-size:29px;margin:12px 0}
-.splash-inner p{color:#E4EBF6;line-height:1.8;font-size:14px}
-.ornament{color:var(--gold-light);font-size:25px;letter-spacing:9px;margin:20px 0}
-.splash-language{display:flex;justify-content:center;gap:12px;margin:18px 0}
-.splash-language button{background:transparent;border:1px solid var(--gold);color:white;border-radius:22px;padding:9px 22px}
-.splash-language button.active{background:var(--gold);color:var(--deep);font-weight:bold}
+.splash-inner{max-width:430px;width:100%;margin:auto auto 0;position:relative;z-index:1}
+.splash-language{display:flex;justify-content:center;gap:12px;margin:0 auto 15px}
+.splash-language button{background:rgba(7,35,25,.62);border:1px solid #F5DFA5;color:#fff;border-radius:22px;padding:9px 22px;min-height:40px;text-shadow:0 1px 3px #000}
+.splash-language button.active{background:linear-gradient(135deg,#F5DFA5,#D5AD55);color:#102D28;font-weight:bold;text-shadow:none}
 .gold-btn{
-background:linear-gradient(135deg,#F5DFA5,#D5AD55,#B98B3B);
-color:#102D58;border:1px solid #FFE8AC;border-radius:30px;
-padding:13px 25px;font-weight:bold;box-shadow:0 5px 18px #0003
+ display:block;width:100%;max-width:300px;margin:0 auto;
+ background:linear-gradient(135deg,#F5DFA5,#D5AD55,#B98B3B);
+ color:#102D28;border:1px solid #FFE8AC;border-radius:30px;
+ padding:13px 25px;min-height:48px;font-weight:bold;box-shadow:0 5px 18px #0006
 }
 .gold-btn:active,.feature-button:active{transform:scale(.97)}
-.refresh-btn{display:block;width:100%;max-width:300px;margin:12px auto 0;background:transparent;border:1px solid var(--gold-light);color:white;border-radius:25px;padding:11px;font-weight:bold}
+#panchangamInstallButton{margin:12px auto 0!important}
+.refresh-btn{display:block;width:100%;max-width:300px;margin:11px auto 0;background:rgba(7,35,25,.58);border:1px solid #F5DFA5;color:white;border-radius:25px;padding:10px;font-weight:bold;min-height:42px}
+#refreshMessage,#panchangamInstallHelp{color:#fff;text-shadow:0 1px 4px #000;max-width:340px;margin:8px auto 0;line-height:1.5}
+@media(max-height:700px){#splash{padding-top:10px;padding-bottom:max(14px,env(safe-area-inset-bottom))}.splash-language{margin-bottom:9px}.gold-btn{min-height:43px;padding:10px 20px}#panchangamInstallButton{margin-top:8px!important}.refresh-btn{margin-top:7px;padding:8px}}
 #app{display:none;padding-bottom:105px}
 header{
 position:relative;overflow:hidden;text-align:center;padding:22px 15px 24px;
@@ -158,7 +158,7 @@ box-shadow:0 3px 12px #E8B84A65
 }
 nav button:active{transform:scale(.94);filter:brightness(.94)}
 nav button > span:first-child{display:block;font-size:18px;line-height:1;margin-bottom:2px}
-nav button > span:last-child{display:block;font-size:10px;line-height:1.05;font-weight:700;white-space:normal;overflow-wrap:anywhere;text-align:center}
+nav button > span:last-child{display:block;font-size:8px;line-height:1.05;font-weight:700;white-space:normal;overflow-wrap:anywhere;text-align:center}
 footer{text-align:center;padding:18px;color:var(--muted);font-size:11px}
 
 /* New feature cards */
@@ -314,22 +314,13 @@ body[data-section] main>.section.active{padding:2px 0 8px}
 
 <body>
 
-<div id="splash">
+<div id="splash" aria-label="SHRI VEDA Indian Calendar cover">
 <div class="splash-inner">
-<div class="temple-art">
-<img src="./balaji-logo.png" alt="Lord Balaji" class="balaji-logo"
-onerror="this.style.display='none';this.nextElementSibling.hidden=false">
-<div class="logo-fallback" hidden>ॐ</div>
-</div>
-<h1 id="splashTitle">Sri Telugu Panchangam</h1>
-<p id="splashSubtitle">Telugu Tradition – A Guide for Everyday Life</p>
-
-<div class="splash-language">
+<div class="splash-language" aria-label="Choose app language">
 <button type="button" id="splashEnglish" class="active" onclick="setLanguage('en')">English</button>
 <button type="button" id="splashTelugu" onclick="setLanguage('te')">తెలుగు</button>
 </div>
 
-<div class="ornament">✦ ❖ ✦</div>
 <button class="gold-btn" id="startButton" onclick="startApp()">Open Panchangam</button>
 
 <button class="gold-btn" id="panchangamInstallButton" type="button"
@@ -685,9 +676,7 @@ const timed=[
 function applyLanguage(){
 document.documentElement.lang=lang;
 document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
-document.getElementById("splashTitle").textContent=lang==="en"?"Sri Telugu Panchangam":"శ్రీ తెలుగు పంచాంగం";
 document.getElementById("headerTitle").textContent=lang==="en"?"Sri Telugu Panchangam":"శ్రీ తెలుగు పంచాంగం";
-document.getElementById("splashSubtitle").textContent=t("splashSubtitle");
 document.getElementById("headerSubtitle").textContent=t("headerSubtitle");
 document.getElementById("startButton").textContent=t("start");
 const oldLanguageToggle=document.getElementById("languageToggle");if(oldLanguageToggle)oldLanguageToggle.textContent=lang==="te"?"ENGLISH":"తెలుగు";
