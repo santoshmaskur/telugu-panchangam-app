@@ -240,10 +240,8 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 <main>
 <section id="home" class="section active">
 <div class="card">
-<div class="calendar-toolbar">
-<button class="language-btn" id="languageToggle" onclick="toggleLanguage()">తెలుగు</button>
-</div>
-<h3 class="card-heading"><span>▦</span><span data-i18n="calendarTitle"></span></h3>
+<div class="section-toolbar"><label for="homeLanguage" class="field-label" style="margin:0">🌐</label><select id="homeLanguage" class="section-language" aria-label="Home and calendar language" onchange="setSectionLanguage('home',this.value)"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select></div>
+<h3 class="card-heading"><span>▦</span><span id="homeCalendarTitle"></span></h3>
 <div class="calendar-head">
 <button onclick="changeMonth(-1)">❮</button>
 <strong id="monthLabel"></strong>
@@ -258,12 +256,12 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 </div>
 <div class="selected-info">
 <strong id="selectedCalendarDate"></strong>
-<p data-i18n="selectedHelp"></p>
+<p id="homeSelectedHelp"></p>
 <p id="selectedFestivalName" class="festival-meta"></p>
 </div>
 </div>
 <div class="card">
-<h3 class="card-heading"><span>✦</span><span data-i18n="selectedPanchang"></span></h3>
+<h3 class="card-heading"><span>✦</span><span id="homeSelectedPanchangTitle"></span></h3>
 <div id="calendarPanchangam" class="status">Select a date.</div>
 <a id="calendarFullPanchangLink" class="full-panchang-link" href="https://shastrapanchangam.com/en/panchangam/hyderabad/" target="_blank" rel="noopener">View Full Panchangam ↗</a>
 </div>
@@ -272,8 +270,9 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 
 <section id="festivals" class="section">
 <div class="card">
-<h3 class="card-heading"><span>🪔</span><span data-i18n="festivalTitle"></span></h3>
-<label class="field-label" data-i18n="festivalYearLabel"></label>
+<div class="section-toolbar"><label for="festivalsLanguage" class="field-label" style="margin:0">🌐</label><select id="festivalsLanguage" class="section-language" aria-label="Festivals language" onchange="setSectionLanguage('festivals',this.value)"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select></div>
+<h3 class="card-heading"><span>🪔</span><span id="festivalHeading"></span></h3>
+<label id="festivalYearLabel" class="field-label"></label>
 <select id="festivalYear" onchange="renderFestivals()"></select>
 <div class="feature-note" id="festivalNote"></div>
 <div id="festivalList" class="status">Loading festival dates...</div>
@@ -282,20 +281,21 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 
 <section id="location" class="section">
 <div class="card">
-<h3 class="card-heading"><span>⌖</span><span data-i18n="locationTitle"></span></h3>
-<label class="field-label" data-i18n="stateLabel"></label>
+<div class="section-toolbar"><label for="locationLanguage" class="field-label" style="margin:0">🌐</label><select id="locationLanguage" class="section-language" aria-label="Location language" onchange="setSectionLanguage('location',this.value)"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select></div>
+<h3 class="card-heading"><span>⌖</span><span id="locationHeading"></span></h3>
+<label id="locationStateLabel" class="field-label"></label>
 <select id="stateSelect" onchange="stateChanged()">
 <option value="telangana">Telangana</option>
 <option value="andhra-pradesh">Andhra Pradesh</option>
 </select>
-<label class="field-label" data-i18n="cityLabel"></label>
+<label id="locationCityLabel" class="field-label"></label>
 <select id="citySelect" onchange="cityChanged()"></select>
 <div class="grid" style="margin-top:12px">
 <div class="item"><small>Latitude</small><strong id="latitude">17.385</strong></div>
 <div class="item"><small>Longitude</small><strong id="longitude">78.4867</strong></div>
 </div>
-<p class="info" data-i18n="locationInfo"></p>
-<button class="gold-btn" style="width:100%;margin-top:8px" onclick="saveLocation()" data-i18n="saveLocation"></button>
+<p id="locationInfo" class="info"></p>
+<button id="saveLocationButton" class="gold-btn" style="width:100%;margin-top:8px" onclick="saveLocation()"></button>
 <div id="locationMessage" class="status"></div>
 </div>
 </section>
@@ -318,13 +318,14 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 <!-- Kundali matching screen -->
 <section id="kundali" class="section">
 <div class="card">
+<div class="section-toolbar"><label for="kundaliLanguage" class="field-label" style="margin:0">🌐</label><select id="kundaliLanguage" class="section-language" aria-label="Marriage Kundali language" onchange="setSectionLanguage('kundali',this.value)"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select></div>
 <button class="feature-back" onclick="backHome()">← Back to Home</button>
 <div class="coming-soon">
 <div class="big-icon">💍</div>
-<h2>Marriage Kundali Matching</h2>
-<p>Detailed marriage compatibility requires accurate birth date, birth time, birthplace and a reliable Vedic astrology calculation engine.</p>
-<p><strong>Coming Soon</strong></p>
-<p>We are preparing this feature. We will not display invented Guna Milan scores or compatibility results.</p>
+<h2 id="kundaliHeading">Marriage Kundali Matching</h2>
+<p id="kundaliIntro">Detailed marriage compatibility requires accurate birth date, birth time, birthplace and a reliable Vedic astrology calculation engine.</p>
+<p><strong id="kundaliComing">Coming Soon</strong></p>
+<p id="kundaliNote">We are preparing this feature. We will not display invented Guna Milan scores or compatibility results.</p>
 </div>
 </div>
 </section>
@@ -332,22 +333,23 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 <!-- V9 Vedic Astrology -->
 <section id="astrology" class="section">
 <div class="card">
+<div class="section-toolbar"><label for="astrologyLanguage" class="field-label" style="margin:0">🌐</label><select id="astrologyLanguage" class="section-language" aria-label="Astrology language" onchange="setSectionLanguage('astrology',this.value)"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select></div>
 <button class="feature-back" onclick="backHome()">← Back to Home</button>
-<h3 class="card-heading">✧ Vedic Birth Chart · Jyotish</h3>
-<div class="v9-intro"><h3>Your birth chart, calculated from your birth details</h3><p>Sidereal zodiac · Lahiri Ayanamsa · Whole Sign Houses · South Indian chart layout.</p></div>
+<h3 class="card-heading" id="astrologyHeading">✧ Vedic Birth Chart · Jyotish</h3>
+<div class="v9-intro"><h3 id="astrologyIntro">Your birth chart, calculated from your birth details</h3><p id="astrologyMethod">Sidereal zodiac · Lahiri Ayanamsa · Whole Sign Houses · South Indian chart layout.</p></div>
 <div class="v9-two">
-<div class="v9-field"><label class="field-label" for="astroBirthDate">Date of birth</label><input type="date" id="astroBirthDate"></div>
-<div class="v9-field"><label class="field-label" for="astroBirthTime">Local birth time</label><input type="time" id="astroBirthTime" step="60"></div>
+<div class="v9-field"><label class="field-label" id="astroDateLabel" for="astroBirthDate">Date of birth</label><input type="date" id="astroBirthDate"></div>
+<div class="v9-field"><label class="field-label" id="astroTimeLabel" for="astroBirthTime">Local birth time</label><input type="time" id="astroBirthTime" step="60"></div>
 </div>
-<div class="v9-field"><label class="field-label" for="astroBirthPlaceQuery">Birthplace (city, town or village)</label><input type="search" id="astroBirthPlaceQuery" maxlength="100" placeholder="e.g. Hyderabad, India" autocomplete="off"></div>
-<button class="gold-btn v9-action" type="button" onclick="searchBirthPlace()">Search Birthplace</button>
+<div class="v9-field"><label class="field-label" id="astroPlaceLabel" for="astroBirthPlaceQuery">Birthplace (city, town or village)</label><input type="search" id="astroBirthPlaceQuery" maxlength="100" placeholder="e.g. Hyderabad, India" autocomplete="off"></div>
+<button class="gold-btn v9-action" type="button" onclick="searchBirthPlace()" id="searchBirthPlaceButton">Search Birthplace</button>
 <div id="birthPlaceStatus" class="status" aria-live="polite"></div>
 <div id="birthPlaceResults" class="v9-place-results"></div>
 <div id="selectedBirthPlace" class="v9-selected-place" hidden></div>
-<div class="v9-field" id="birthTimeZoneWrap" hidden><label class="field-label" for="astroTimeZone">Birthplace time zone (verify this)</label><select id="astroTimeZone"></select></div>
-<button class="gold-btn v9-action" type="button" onclick="calculateVedicAstrology()">Calculate Vedic Birth Chart</button>
+<div class="v9-field" id="birthTimeZoneWrap" hidden><label class="field-label" id="astroZoneLabel" for="astroTimeZone">Birthplace time zone (verify this)</label><select id="astroTimeZone"></select></div>
+<button class="gold-btn v9-action" type="button" onclick="calculateVedicAstrology()" id="calculateAstrologyButton">Calculate Vedic Birth Chart</button>
 <div id="astrologyResult" class="v9-result" hidden></div>
-<p class="v9-note">Birth time and birthplace are essential for Lagna and house calculations. If the birth time is uncertain, the Ascendant, houses and Dasha timing may be unreliable. Results are traditional astrological interpretations, not scientifically established predictions.</p>
+<p class="v9-note" id="astrologyCaution">Birth time and birthplace are essential for Lagna and house calculations. If the birth time is uncertain, the Ascendant, houses and Dasha timing may be unreliable. Results are traditional astrological interpretations, not scientifically established predictions.</p>
 <p class="v9-note">Location search: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>. Planetary calculations use the MIT-licensed open-ephemeris engine; its license notice is included with the app.</p>
 </div>
 </section>
@@ -355,13 +357,14 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 <!-- AI screen -->
 <section id="ai" class="section">
 <div class="card">
+<div class="section-toolbar"><label for="aiLanguage" class="field-label" style="margin:0">🌐</label><select id="aiLanguage" class="section-language" aria-label="AI Assistance language" onchange="setSectionLanguage('ai',this.value)"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select></div>
 <button class="feature-back" onclick="backHome()">← Back to Home</button>
 <div class="coming-soon">
 <div class="big-icon">✨</div>
-<h2>Live AI Assistance</h2>
-<p>Your Panchangam assistant is planned to help answer questions about dates, festivals, traditions and astrology.</p>
-<p><strong>Coming Soon</strong></p>
-<p>A secure AI service will be connected before this feature becomes active. No fake AI responses.</p>
+<h2 id="aiHeading">Live AI Assistance</h2>
+<p id="aiIntro">Your Panchangam assistant is planned to help answer questions about dates, festivals, traditions and astrology.</p>
+<p><strong id="aiComing">Coming Soon</strong></p>
+<p id="aiNote">A secure AI service will be connected before this feature becomes active. No fake AI responses.</p>
 </div>
 </div>
 </section>
@@ -376,7 +379,7 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 <button data-section="kundali" onclick="showSection('kundali')"><span>💍</span><span data-i18n="navKundali">Marriage Kundali</span></button>
 <button data-section="ai" onclick="showSection('ai')"><span>✨</span><span data-i18n="navAI">AI Assistance</span></button>
 </nav>
-<footer>✦ Sri Telugu Panchangam · Royal Edition V10 ✦</footer>
+<footer>✦ Sri Telugu Panchangam · Royal Edition V10.1 ✦</footer>
 </div>
 
 <script>
@@ -566,7 +569,7 @@ document.getElementById("headerTitle").textContent=lang==="en"?"Sri Telugu Panch
 document.getElementById("splashSubtitle").textContent=t("splashSubtitle");
 document.getElementById("headerSubtitle").textContent=t("headerSubtitle");
 document.getElementById("startButton").textContent=t("start");
-document.getElementById("languageToggle").textContent=lang==="te"?"ENGLISH":"తెలుగు";
+const oldLanguageToggle=document.getElementById("languageToggle");if(oldLanguageToggle)oldLanguageToggle.textContent=lang==="te"?"ENGLISH":"తెలుగు";
 document.getElementById("splashEnglish").classList.toggle("active",lang==="en");
 document.getElementById("splashTelugu").classList.toggle("active",lang==="te");
 document.getElementById("appRefreshButton").textContent=lang==="en"?"↻ Refresh App":"↻ యాప్ రిఫ్రెష్";
@@ -814,6 +817,28 @@ const GEM_GUIDE={
  8:{stone:"Blue Sapphire (Neelam)",planet:"Saturn",alt:"Iolite or a blue-coloured accessory as a symbolic option, not an equivalent",day:"Saturday",metal:"Silver, white gold or steel (customs vary)",finger:"Middle finger (traditional) or pendant",colours:"Navy blue, indigo, charcoal",theme:"Discipline, patience and responsibility",wear:"Blue sapphire is traditionally treated with particular caution. Do not self-prescribe or spend heavily based on a number."},
  9:{stone:"Red Coral (Moonga)",planet:"Mars",alt:"Carnelian or red jasper as a symbolic colour alternative",day:"Tuesday",metal:"Gold or copper (traditions vary)",finger:"Ring finger (traditional) or pendant",colours:"Red, coral, rust",theme:"Courage, energy and decisive action",wear:"Traditionally described as a ring or pendant; avoid assuming it changes health, conflict or success."}
 };
+
+/* Independent five-language selectors for every main section (V10.1). */
+const SECTION_TEXT={
+ en:{home:{calendarTitle:"Telugu Panchangam Calendar",selectedHelp:"Panchangam details for the selected date appear below.",selectedPanchang:"Complete Panchangam for Selected Date"},festivals:{heading:"Indian Festivals & Observances",year:"Year"},location:{heading:"Region & Language Preference",state:"State",city:"City",info:"Panchangam is calculated for the selected city using local sunrise and Indian Standard Time.",save:"Save Location"},kundali:{heading:"Marriage Kundali Matching",intro:"Detailed marriage compatibility requires accurate birth date, birth time, birthplace and a reliable Vedic astrology calculation engine.",coming:"Coming Soon",note:"We are preparing this feature. We will not display invented Guna Milan scores or compatibility results."},astrology:{heading:"✧ Vedic Birth Chart · Jyotish",intro:"Your birth chart, calculated from your birth details",method:"Sidereal zodiac · Lahiri Ayanamsa · Whole Sign Houses · South Indian chart layout.",date:"Date of birth",time:"Local birth time",place:"Birthplace (city, town or village)",search:"Search Birthplace",zone:"Birthplace time zone (verify this)",calculate:"Calculate Vedic Birth Chart",caution:"Birth time and birthplace are essential for Lagna and house calculations. If the birth time is uncertain, the Ascendant, houses and Dasha timing may be unreliable. Results are traditional astrological interpretations, not scientifically established predictions."},ai:{heading:"Live AI Assistance",intro:"Your Panchangam assistant is planned to help answer questions about dates, festivals, traditions and astrology.",coming:"Coming Soon",note:"A secure AI service will be connected before this feature becomes active. No fake AI responses."}},
+ te:{home:{calendarTitle:"తెలుగు పంచాంగ క్యాలెండర్",selectedHelp:"ఎంచుకున్న తేదీకి సంబంధించిన పంచాంగ వివరాలు క్రింద కనిపిస్తాయి.",selectedPanchang:"ఎంచుకున్న తేదీ పంచాంగం"},festivals:{heading:"భారతీయ పండుగలు & పర్వదినాలు",year:"సంవత్సరం"},location:{heading:"ప్రాంతం & భాషా ప్రాధాన్యత",state:"రాష్ట్రం",city:"నగరం",info:"ఎంచుకున్న నగరానికి సంబంధించిన స్థానిక పంచాంగ వివరాలు IST ఆధారంగా పొందబడతాయి.",save:"ప్రాంతాన్ని సేవ్ చేయండి"},kundali:{heading:"వివాహ కుండలి సరిపోలిక",intro:"వివాహ అనుకూలత కోసం ఖచ్చితమైన పుట్టిన తేదీ, సమయం, జన్మస్థలం మరియు విశ్వసనీయ వేద జ్యోతిష్య గణన అవసరం.",coming:"త్వరలో",note:"ఈ ఫీచర్‌ను సిద్ధం చేస్తున్నాము. కల్పిత గుణ మేళనం స్కోర్లు లేదా ఫలితాలను చూపించము."},astrology:{heading:"✧ వేద జన్మకుండలి · జ్యోతిష్యం",intro:"మీ జన్మ వివరాల ఆధారంగా రూపొందించిన జన్మకుండలి",method:"నిరయణ రాశిచక్రం · లాహిరి అయనాంశం · సంపూర్ణ రాశి భావాలు · దక్షిణ భారత చార్ట్.",date:"పుట్టిన తేదీ",time:"స్థానిక పుట్టిన సమయం",place:"జన్మస్థలం (నగరం, పట్టణం లేదా గ్రామం)",search:"జన్మస్థలాన్ని వెతకండి",zone:"జన్మస్థల సమయ మండలం (ధృవీకరించండి)",calculate:"వేద జన్మకుండలిని లెక్కించండి",caution:"లగ్నం మరియు భావాల గణనకు పుట్టిన సమయం, జన్మస్థలం అవసరం. సమయం ఖచ్చితంగా తెలియకపోతే ఫలితాలు మారవచ్చు. ఇవి సంప్రదాయ జ్యోతిష్య వ్యాఖ్యానాలు మాత్రమే; శాస్త్రీయంగా నిర్ధారిత అంచనాలు కావు."},ai:{heading:"లైవ్ AI సహాయం",intro:"తేదీలు, పండుగలు, సంప్రదాయాలు మరియు జ్యోతిష్యం గురించి ప్రశ్నలకు సమాధానమిచ్చే పంచాంగ సహాయకుడిని రూపొందిస్తున్నాము.",coming:"త్వరలో",note:"ఈ ఫీచర్ ప్రారంభించే ముందు సురక్షిత AI సేవను అనుసంధానిస్తాము. కల్పిత AI సమాధానాలు ఉండవు."}},
+ hi:{home:{calendarTitle:"तेलुगु पंचांग कैलेंडर",selectedHelp:"चुनी गई तारीख का पंचांग विवरण नीचे दिखाई देगा।",selectedPanchang:"चुनी गई तारीख का पूरा पंचांग"},festivals:{heading:"भारतीय त्योहार और पर्व",year:"वर्ष"},location:{heading:"क्षेत्र और भाषा प्राथमिकता",state:"राज्य",city:"शहर",info:"चुने गए शहर के स्थानीय सूर्योदय और भारतीय मानक समय के आधार पर पंचांग की गणना होती है।",save:"स्थान सहेजें"},kundali:{heading:"विवाह कुंडली मिलान",intro:"विवाह अनुकूलता के लिए सही जन्मतिथि, जन्मसमय, जन्मस्थान और विश्वसनीय वैदिक ज्योतिष गणना आवश्यक है।",coming:"जल्द आ रहा है",note:"यह सुविधा तैयार की जा रही है। हम काल्पनिक गुण मिलान अंक या परिणाम नहीं दिखाएंगे।"},astrology:{heading:"✧ वैदिक जन्म कुंडली · ज्योतिष",intro:"आपके जन्म विवरण के आधार पर तैयार जन्म कुंडली",method:"निरयन राशि चक्र · लाहिड़ी अयनांश · पूर्ण राशि भाव · दक्षिण भारतीय चार्ट।",date:"जन्म तिथि",time:"स्थानीय जन्म समय",place:"जन्मस्थान (शहर, कस्बा या गाँव)",search:"जन्मस्थान खोजें",zone:"जन्मस्थान समय क्षेत्र (जाँचें)",calculate:"वैदिक जन्म कुंडली की गणना करें",caution:"लग्न और भावों की गणना के लिए जन्म समय और स्थान आवश्यक हैं। समय अनिश्चित होने पर लग्न, भाव और दशा का समय गलत हो सकता है। ये पारंपरिक ज्योतिषीय व्याख्याएँ हैं, वैज्ञानिक रूप से सिद्ध भविष्यवाणियाँ नहीं।"},ai:{heading:"लाइव AI सहायता",intro:"आपका पंचांग सहायक तारीखों, त्योहारों, परंपराओं और ज्योतिष से जुड़े प्रश्नों में मदद करेगा।",coming:"जल्द आ रहा है",note:"इस सुविधा को सक्रिय करने से पहले सुरक्षित AI सेवा जोड़ी जाएगी। कोई नकली AI उत्तर नहीं।"}},
+ ta:{home:{calendarTitle:"தெலுங்கு பஞ்சாங்க நாட்காட்டி",selectedHelp:"தேர்ந்தெடுத்த தேதிக்கான பஞ்சாங்க விவரங்கள் கீழே தோன்றும்.",selectedPanchang:"தேர்ந்தெடுத்த தேதிக்கான முழு பஞ்சாங்கம்"},festivals:{heading:"இந்திய திருவிழாக்கள் மற்றும் விசேஷ நாட்கள்",year:"ஆண்டு"},location:{heading:"பகுதி மற்றும் மொழி விருப்பம்",state:"மாநிலம்",city:"நகரம்",info:"தேர்ந்தெடுத்த நகரத்தின் உள்ளூர் சூரிய உதயம் மற்றும் இந்திய நேரத்தின் அடிப்படையில் பஞ்சாங்கம் கணக்கிடப்படுகிறது.",save:"இடத்தைச் சேமி"},kundali:{heading:"திருமண ஜாதகப் பொருத்தம்",intro:"திருமணப் பொருத்தத்திற்கு சரியான பிறந்த தேதி, நேரம், பிறந்த இடம் மற்றும் நம்பகமான வேத ஜோதிடக் கணக்கீடு தேவை.",coming:"விரைவில்",note:"இந்த அம்சத்தைத் தயாரித்து வருகிறோம். கற்பனையான குண மிலான் மதிப்பெண்கள் அல்லது முடிவுகள் காட்டப்படாது."},astrology:{heading:"✧ வேத பிறப்பு ஜாதகம் · ஜோதிடம்",intro:"உங்கள் பிறப்பு விவரங்களின் அடிப்படையில் கணிக்கப்பட்ட ஜாதகம்",method:"நிராயண ராசி முறை · லஹிரி அயனாம்சம் · முழு ராசி வீடுகள் · தென்னிந்திய ஜாதக வடிவம்.",date:"பிறந்த தேதி",time:"உள்ளூர் பிறந்த நேரம்",place:"பிறந்த இடம் (நகரம் அல்லது கிராமம்)",search:"பிறந்த இடத்தைத் தேடு",zone:"பிறந்த இடத்தின் நேர மண்டலம் (சரிபார்க்கவும்)",calculate:"வேத ஜாதகத்தைக் கணக்கிடு",caution:"லக்னம் மற்றும் வீடுகளைக் கணக்கிட பிறந்த நேரமும் இடமும் அவசியம். நேரம் உறுதியில்லையெனில் லக்னம், வீடுகள் மற்றும் தசை நேரம் தவறாகலாம். இவை பாரம்பரிய ஜோதிட விளக்கங்கள் மட்டுமே; அறிவியல் ரீதியாக நிரூபிக்கப்பட்ட கணிப்புகள் அல்ல."},ai:{heading:"நேரடி AI உதவி",intro:"தேதிகள், திருவிழாக்கள், மரபுகள் மற்றும் ஜோதிடம் குறித்த கேள்விகளுக்கு உங்கள் பஞ்சாங்க உதவியாளர் பதிலளிக்க வடிவமைக்கப்படுகிறது.",coming:"விரைவில்",note:"இந்த அம்சம் செயல்படுவதற்கு முன் பாதுகாப்பான AI சேவை இணைக்கப்படும். போலியான AI பதில்கள் இருக்காது."}},
+ mr:{home:{calendarTitle:"तेलुगू पंचांग दिनदर्शिका",selectedHelp:"निवडलेल्या तारखेचे पंचांग तपशील खाली दिसतील.",selectedPanchang:"निवडलेल्या तारखेचे संपूर्ण पंचांग"},festivals:{heading:"भारतीय सण आणि उत्सव",year:"वर्ष"},location:{heading:"प्रदेश आणि भाषा प्राधान्य",state:"राज्य",city:"शहर",info:"निवडलेल्या शहराच्या स्थानिक सूर्योदय आणि भारतीय प्रमाणवेळेनुसार पंचांग मोजले जाते.",save:"स्थान जतन करा"},kundali:{heading:"विवाह कुंडली जुळवणी",intro:"विवाह सुसंगततेसाठी अचूक जन्मतारीख, जन्मवेळ, जन्मस्थान आणि विश्वसनीय वैदिक ज्योतिष गणना आवश्यक आहे.",coming:"लवकरच",note:"हे वैशिष्ट्य तयार केले जात आहे. बनावट गुणमिलान गुण किंवा निष्कर्ष दाखवले जाणार नाहीत."},astrology:{heading:"✧ वैदिक जन्मकुंडली · ज्योतिष",intro:"तुमच्या जन्मतपशीलांवर आधारित जन्मकुंडली",method:"निरयन राशिचक्र · लाहिरी अयनांश · पूर्ण राशी भाव · दक्षिण भारतीय कुंडली मांडणी.",date:"जन्मतारीख",time:"स्थानिक जन्मवेळ",place:"जन्मस्थान (शहर, गाव किंवा खेडे)",search:"जन्मस्थान शोधा",zone:"जन्मस्थानाचा वेळ विभाग (तपासा)",calculate:"वैदिक जन्मकुंडली मोजा",caution:"लग्न आणि भाव मोजण्यासाठी जन्मवेळ व जन्मस्थान आवश्यक आहे. वेळ अनिश्चित असल्यास लग्न, भाव आणि दशेची वेळ अविश्वसनीय असू शकते. हे पारंपरिक ज्योतिषीय अर्थ आहेत; वैज्ञानिकदृष्ट्या सिद्ध भविष्यवाणी नाहीत."},ai:{heading:"लाईव्ह AI सहाय्य",intro:"तारखा, सण, परंपरा आणि ज्योतिषविषयक प्रश्नांसाठी पंचांग सहाय्यक तयार केला जात आहे.",coming:"लवकरच",note:"हे वैशिष्ट्य सुरू करण्यापूर्वी सुरक्षित AI सेवा जोडली जाईल. बनावट AI उत्तरे दिली जाणार नाहीत."}}
+};
+const sectionIds={home:"home",festivals:"festivals",location:"location",kundali:"kundali",astrology:"astrology",ai:"ai"};
+function setSectionLanguage(section,code){if(!SECTION_TEXT[code])code="en";localStorage.setItem("panchang-section-"+section,code);applySectionLanguage(section)}
+function applySectionLanguage(section){const code=localStorage.getItem("panchang-section-"+section)||"en",d=SECTION_TEXT[code][section];const set=(id,value)=>{const el=document.getElementById(id);if(el&&value!==undefined)el.textContent=value};
+ const sel=document.getElementById(section+"Language")||document.getElementById("homeLanguage");if(sel)sel.value=code;
+ if(section==="home"){set("homeCalendarTitle",d.calendarTitle);set("homeSelectedHelp",d.selectedHelp);set("homeSelectedPanchangTitle",d.selectedPanchang)}
+ if(section==="festivals"){set("festivalHeading",d.heading);set("festivalYearLabel",d.year)}
+ if(section==="location"){set("locationHeading",d.heading);set("locationStateLabel",d.state);set("locationCityLabel",d.city);set("locationInfo",d.info);set("saveLocationButton",d.save)}
+ if(section==="kundali"){set("kundaliHeading",d.heading);set("kundaliIntro",d.intro);set("kundaliComing",d.coming);set("kundaliNote",d.note)}
+ if(section==="astrology"){set("astrologyHeading",d.heading);set("astrologyIntro",d.intro);set("astrologyMethod",d.method);set("astroDateLabel",d.date);set("astroTimeLabel",d.time);set("astroPlaceLabel",d.place);set("searchBirthPlaceButton",d.search);set("astroZoneLabel",d.zone);set("calculateAstrologyButton",d.calculate);set("astrologyCaution",d.caution)}
+ if(section==="ai"){set("aiHeading",d.heading);set("aiIntro",d.intro);set("aiComing",d.coming);set("aiNote",d.note)}
+}
+function initSectionLanguages(){Object.keys(sectionIds).forEach(applySectionLanguage)}
+
 let numerologyLanguage=localStorage.getItem("panchang-num-lang")||"en";
 function nT(key){return (NUM_LANGS[numerologyLanguage]||NUM_LANGS.en)[key]||NUM_LANGS.en[key]||key}
 function setNumerologyLanguage(code){if(!NUM_LANGS[code])code="en";numerologyLanguage=code;localStorage.setItem("panchang-num-lang",code);applyNumerologyLanguage();if(!document.getElementById("numerologyResult").hidden)calculateNumerology(true)}
@@ -835,6 +860,7 @@ function calculateNumerology(repaint=false){
  box.hidden=false;box.innerHTML=`<div class="num-result-head"><h3>${esc(d.profile)}</h3><span class="today-label">${esc(value)}</span></div><div class="num-number-grid">${card(d.life,life)}${card(d.birthday,birthday)}${card(d.personal+" · "+new Date().getFullYear(),personalYear)}${name?card(d.expression,expression)+card(d.soul,soul)+card(d.personality,personality)+card(d.maturity,maturity):""}</div><h4>${esc(d.strength)} · ${life}</h4><p>${esc((d.meanings[life]||d.meanings[root])[0])}</p><h4>${esc(d.challenge)}</h4><p>${esc((d.meanings[life]||d.meanings[root])[1])}</p>${gem}${name?"":`<p class="info">${esc(d.addName)}</p>`}<p class="num-disclaimer">${esc(d.gemDisclaimer)}</p>`;
 }
 applyNumerologyLanguage();
+initSectionLanguages();
 
 /* Refresh app and check for a new service worker */
 async function refreshApp(){
