@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102D58">
 <link rel="manifest" href="./manifest.json">
-<title>Sri Telugu Panchangam | Royal Edition V11.0</title>
+<title>Sri Telugu Panchangam | Royal Edition V11.0 · Section Redesign</title>
 
 <style>
 :root{
@@ -202,53 +202,92 @@ box-shadow:0 4px 13px #102D5810;transition:transform .15s
 @media(min-width:600px){main{padding:22px}.grid{gap:13px}.item{padding:16px}}
 @media(max-width:360px){.today-title{font-size:19px}.day{min-height:37px;font-size:11px}.card{padding:13px}.feature-button{padding:11px 6px}}
 
-/* V11 Premium responsive redesign — presentation layer; existing feature logic retained */
-:root{--section-accent:#D5AD55;--section-wash:#F4F1E9;--section-ink:#142C4D;--surface:#FFFFFF;--nav-bg:rgba(9,25,48,.97)}
-body{background:linear-gradient(180deg,#F8F7F3 0%,#EEF1F6 100%);color:#23334B;font-family:Inter,"Noto Sans Telugu",system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .25s ease}
-#app{padding-bottom:98px;min-height:100vh}
-header{background:radial-gradient(circle at 85% 0%,#29466A 0,transparent 34%),linear-gradient(120deg,#07172D,#102D58 62%,#1C3D62);border-bottom:1px solid #D5AD55;padding:20px 16px 18px}
-header h1{font-size:clamp(21px,4vw,27px);letter-spacing:.2px}
-header p{font-size:13px;letter-spacing:.15px}
-.header-om{font-size:24px}
-main{max-width:820px;padding:18px 14px 26px}
-.card{background:var(--surface);border:1px solid rgba(24,44,72,.08);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 7px 24px rgba(22,39,64,.065);transition:transform .2s ease,box-shadow .2s ease}
-.card-heading{font-size:17px;letter-spacing:.1px;color:var(--section-ink)}
-.section{animation:sectionIn .24s ease both}
-@keyframes sectionIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.section-toolbar{margin-bottom:15px}
-.section-language{border-color:color-mix(in srgb,var(--section-accent) 65%,white);background:#fff;border-radius:22px;min-height:36px}
-.today-card,.num-intro,.v9-intro{border-radius:17px}
-.item{border-radius:14px}
-.calendar-head button{background:var(--section-ink);border:1px solid var(--section-accent);border-radius:11px;min-width:42px}
-.day{border-radius:10px;min-height:45px}
-.gold-btn{border-radius:14px;box-shadow:0 5px 14px rgba(18,37,62,.12);min-height:44px}
-.feature-back{border-radius:20px!important}
-#mainNav{position:fixed;z-index:50;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,calc(100% - 22px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.13);border-radius:22px;background:var(--nav-bg);box-shadow:0 12px 34px rgba(4,15,30,.32);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-#mainNav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:53px;padding:5px 2px;border:0;border-radius:15px;background:transparent;color:#C5D0E0;font-size:10px;font-weight:650;line-height:1.15;white-space:nowrap;transition:background .2s ease,color .2s ease}
-#mainNav button>span:first-child{font-size:20px;line-height:1.1}
-#mainNav button.active{background:rgba(213,173,85,.13);color:#F5DFA5}
-#mainNav button.active:before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:22px;height:3px;border-radius:5px;background:#E8B84A;box-shadow:0 0 10px #E8B84A88}
-#mainNav button:active{transform:scale(.96)}
-footer{padding:10px 12px 24px;color:#7C8798;font-size:11px;text-align:center}
-/* Distinct section palettes */
-body[data-section="home"]{--section-accent:#D5AD55;--section-wash:#F2F0E9;--section-ink:#142C4D}
-body[data-section="calendar"]{--section-accent:#78A9DF;--section-wash:#EAF2FC;--section-ink:#174477}
-body[data-section="festivals"]{--section-accent:#B89A50;--section-wash:#EAF3EC;--section-ink:#14543D}
-body[data-section="astrology"]{--section-accent:#B7A0F0;--section-wash:#F0ECFA;--section-ink:#493477}
-body[data-section="more"]{--section-accent:#C18A54;--section-wash:#F5EDE2;--section-ink:#694629}
-body[data-section="calendar"] .card:first-child{background:linear-gradient(145deg,#fff,#F1F6FD)}
-body[data-section="festivals"] .card:first-child{background:linear-gradient(145deg,#fff,#F1F7F1)}
-body[data-section="astrology"] .card:first-child{background:linear-gradient(145deg,#fff,#F5F1FC)}
-body[data-section="more"] .card:first-child{background:linear-gradient(145deg,#fff,#FBF5ED)}
-.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.more-tile{display:flex;align-items:center;gap:12px;min-width:0;min-height:82px;padding:14px;border:1px solid #E7D9C8;border-radius:16px;background:rgba(255,255,255,.88);color:#694629;text-align:left;box-shadow:0 4px 14px rgba(75,51,29,.05)}
-.more-tile .tile-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#F4E8D8;font-size:21px}
-.more-tile strong{display:block;font-size:13px;line-height:1.35}
-.more-tile small{display:block;color:#8B7967;font-size:10px;margin-top:4px;line-height:1.35}
-.more-tile:active{transform:scale(.98)}
-@media(min-width:700px){#mainNav{bottom:16px}#mainNav button{font-size:11px}main{padding-top:24px}.card{padding:22px}}
-@media(max-width:380px){#mainNav{width:calc(100% - 12px);gap:1px;padding-left:4px;padding-right:4px}#mainNav button{font-size:9px}.more-grid{gap:9px}.more-tile{padding:11px;gap:8px}.more-tile .tile-icon{flex-basis:36px;width:36px;height:36px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* V11.0 — premium section interiors only. Original navigation and swipe logic intentionally preserved. */
+:root{
+ --surface:#ffffff;--surface-soft:#f6f8fc;--ink:#172b49;--muted-ink:#71809a;
+ --section-accent:#c6a15a;--section-accent-soft:#f4ead4;--section-deep:#102d58;
+ --section-glow:rgba(16,45,88,.10)
+}
+body{background:linear-gradient(180deg,#f3f6fb 0%,#f8f9fc 45%,#f1f4f9 100%);font-family:Inter,"Noto Sans Telugu",Arial,sans-serif;color:var(--ink)}
+main{max-width:790px;padding:20px 15px 26px}
+.section{animation:sectionReveal .32s ease both;min-height:55vh}
+@keyframes sectionReveal{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section>.card{position:relative;overflow:hidden;background:var(--surface);border:1px solid rgba(31,55,88,.09);border-radius:23px;padding:20px;margin:0 0 18px;box-shadow:0 12px 34px rgba(23,43,73,.075)}
+.section>.card:before{content:"";display:block;height:5px;border-radius:20px;margin:-20px -20px 19px;background:linear-gradient(90deg,var(--section-accent),rgba(255,255,255,.5),var(--section-accent))}
+.section-toolbar{margin:0 0 17px}
+.section-language{border-radius:13px;min-height:38px;background:#fffdf8;border-color:color-mix(in srgb,var(--section-accent) 55%,#fff);box-shadow:0 3px 10px rgba(20,40,70,.04)}
+.card-heading{font-size:clamp(19px,4vw,23px);line-height:1.35;letter-spacing:-.35px;margin:0 0 19px;color:var(--section-deep)}
+.card-heading span:first-child{width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border-radius:13px;background:var(--section-accent-soft);color:var(--section-accent);font-size:19px}
+.field-label,.num-field label{font-size:13px;font-weight:650;color:#62728b}
+select,input[type=date],.num-field input,.v9-field input,.v9-field select{min-height:46px;border:1px solid #dce4ef;border-radius:13px;background:#fbfcff;padding:11px 13px;color:#183456}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:active{transform:scale(.985)}
+.gold-btn{border-radius:14px;min-height:47px;box-shadow:0 7px 17px rgba(160,119,47,.18);letter-spacing:.1px}
+.feature-back{border-radius:13px;padding:10px 15px;font-weight:650;background:#f4f6fa;color:#314968;border:1px solid #e1e7ef}
+/* Home / calendar: editorial calendar panel and distinct daily-details surface */
+#home .card:first-child{background:linear-gradient(155deg,#fff 0%,#f8faff 100%)}
+#home .calendar-head{padding:12px 13px;border-radius:16px;background:#f1f5fb;border:1px solid #e5ebf4}
+#home .calendar-head button{width:39px;height:39px;padding:0;border-radius:12px;background:#173a68;border:0;font-size:15px}
+#home .calendar-head strong{font-size:16px;letter-spacing:.2px}
+#home .weekdays div{font-weight:700;color:#72829b;font-size:11px}
+#home .day{min-height:46px;border-radius:12px;background:#f7f9fc;border-color:#e5eaf2;font-weight:650}
+#home .day.selected{background:linear-gradient(145deg,#183d6c,#10294e);box-shadow:0 5px 12px rgba(16,45,88,.2)}
+#home .day.festival{background:#fbf1d9;color:#805f25;border-color:#ead6a7}
+#home .selected-info{border-radius:17px;background:linear-gradient(135deg,#f6f8fc,#fffaf0);border:1px solid #e8dfca;padding:16px}
+#home .card:nth-child(2){background:linear-gradient(155deg,#102d58,#183f70);border:0;color:#fff}
+#home .card:nth-child(2) .card-heading{color:#fff}
+#home .card:nth-child(2) .card-heading span:first-child{background:rgba(245,223,165,.15);color:#f5dfa5}
+#home #calendarPanchangam{color:#eaf0f8}
+#home .full-panchang-link{background:linear-gradient(135deg,#f7e8bd,#d7b66d);border:0;color:#172f50;border-radius:14px}
+/* Festivals: refined year selector and centered festival timeline */
+#festivals .card{background:linear-gradient(155deg,#fff 0%,#f6fbf7 100%)}
+#festivals .card:before{background:linear-gradient(90deg,#1f7655,#8fc7a5,#c9a45e)}
+#festivals .card-heading span:first-child{background:#e6f3eb;color:#247454}
+#festivals #festivalYear{max-width:230px;background:#f8fcf9;border-color:#d7e9de}
+#festivals .feature-note{border-radius:14px;background:#f0f8f2;border-color:#d9eadf;color:#496b58;margin:13px 0;padding:13px 15px}
+#festivals .festival-item{padding:15px 5px;align-items:center;border-bottom:1px solid #e7eee8}
+#festivals .festival-date{background:#edf7f0;border-color:#d7e9dc;border-radius:13px;color:#287251}
+#festivals .festival-date b{color:#1d6348}
+#festivals .festival-name{font-size:14px;color:#1d6348}
+/* Location: warm heritage controls and prominent location coordinates */
+#location .card{background:linear-gradient(155deg,#fff 0%,#fffaf2 100%)}
+#location .card:before{background:linear-gradient(90deg,#9a6739,#d4ad70,#f0dfbd)}
+#location .card-heading span:first-child{background:#f6eadb;color:#98683e}
+#location .grid{gap:12px}
+#location .item{background:#fffaf2;border-color:#efe1cd;border-radius:15px;padding:15px}
+#location .item strong{font-size:17px;color:#785331}
+#location .gold-btn{background:linear-gradient(135deg,#d9b77d,#b9854d);color:#fff;border-color:#e6c995}
+/* Numerology: dark indigo hero and bright calculation form */
+#numerology .card{background:linear-gradient(155deg,#fff 0%,#f7f6ff 100%)}
+#numerology .card:before{background:linear-gradient(90deg,#4b438b,#8e83cb,#d4b56e)}
+#numerology .card-heading span:first-child{background:#eeecfb;color:#6259a4}
+#numerology .num-intro{border:0;border-radius:17px;background:linear-gradient(135deg,#292b61,#554d91);padding:18px;color:#fff;box-shadow:0 9px 22px rgba(49,43,104,.14)}
+#numerology .num-intro h3{color:#f5dfa5;font-size:18px}
+#numerology .num-intro p{color:#e7e5f6}
+#numerology .num-field{padding:13px;border:1px solid #e8e6f5;border-radius:15px;background:#fff;margin:12px 0}
+#numerology .num-field input{margin-top:7px}
+#numerology .gold-btn.v9-action{background:linear-gradient(135deg,#655ca7,#39356f);color:#fff;border:0}
+/* Astrology: celestial indigo presentation */
+#astrology .card{background:linear-gradient(155deg,#fff 0%,#f7f6ff 100%)}
+#astrology .card:before{background:linear-gradient(90deg,#35336f,#7772b8,#d7b86d)}
+#astrology .card-heading span:first-child{background:#eeecfb;color:#514b98}
+#astrology .v9-intro{border:0;border-radius:18px;background:radial-gradient(circle at 90% 10%,#625a9b 0%,#28264f 48%,#171d3b 100%);padding:19px;box-shadow:0 10px 24px rgba(35,32,80,.18)}
+#astrology .v9-field{padding:11px;border-radius:14px;background:#fff;border:1px solid #e9e7f4}
+#astrology .gold-btn.v9-action{background:linear-gradient(135deg,#5b559c,#302e68);color:#fff;border:0}
+#astrology .v9-result{border-radius:16px;background:#f5f4fc;border-color:#e1def2}
+/* Marriage and AI: calm editorial coming-soon layouts */
+#kundali .card,#ai .card{background:linear-gradient(155deg,#fff 0%,#fbf8f2 100%)}
+#kundali .card:before{background:linear-gradient(90deg,#9b6a56,#d7a58d,#e6d0a2)}
+#ai .card:before{background:linear-gradient(90deg,#4a6691,#8ca8c8,#cbb57a)}
+#kundali .coming-soon,#ai .coming-soon{padding:34px 20px;border-radius:20px;background:linear-gradient(145deg,#f8f5ef,#fff);border:1px solid #eee6d8}
+#kundali .big-icon,#ai .big-icon{width:78px;height:78px;display:grid;place-items:center;margin:0 auto 17px;border-radius:24px;background:#f2e8dc;font-size:38px}
+#ai .big-icon{background:#eaf0f8}
+#kundali .coming-soon h2,#ai .coming-soon h2{font-size:22px;line-height:1.35;color:#243c5d}
+#kundali .coming-soon p,#ai .coming-soon p{max-width:490px;margin:10px auto;color:#687991;line-height:1.85}
+#kundali .coming-soon p strong,#ai .coming-soon p strong{display:inline-block;padding:7px 15px;border-radius:20px;background:#f3ead8;color:#87672f}
+@media(max-width:420px){main{padding:14px 11px 22px}.section>.card{padding:16px;border-radius:19px}.section>.card:before{margin:-16px -16px 16px}.card-heading{margin-bottom:15px}.calendar-legend{gap:9px;font-size:10px}#home .day{min-height:41px;border-radius:10px}}
+@media(prefers-reduced-motion:reduce){.section{animation:none}button{transition:none}}
 
 </style>
 </head>
@@ -423,31 +462,18 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 </div>
 </div>
 </section>
-
-<!-- V11 More hub: secondary tools remain their own sections and retain their original logic -->
-<section id="more" class="section">
-<div class="card">
-<div class="section-toolbar"><label for="moreLanguage" class="field-label" style="margin:0">🌐</label><select id="moreLanguage" class="section-language" aria-label="More section language" onchange="setSectionLanguage('more',this.value)"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select></div>
-<h3 class="card-heading"><span>✦</span><span>More tools & settings</span></h3>
-<p class="info">Explore additional features and manage your Panchangam preferences.</p>
-<div class="more-grid">
-<button class="more-tile" onclick="showSection('numerology')"><span class="tile-icon">🔢</span><span><strong>Numerology</strong><small>Numbers & traditional guidance</small></span></button>
-<button class="more-tile" onclick="showSection('kundali')"><span class="tile-icon">💍</span><span><strong>Marriage Kundali</strong><small>Compatibility feature</small></span></button>
-<button class="more-tile" onclick="showSection('ai')"><span class="tile-icon">✨</span><span><strong>AI Assistance</strong><small>Spiritual companion</small></span></button>
-<button class="more-tile" onclick="showSection('location')"><span class="tile-icon">⌖</span><span><strong>Location</strong><small>Choose or detect your city</small></span></button>
-</div>
-</div>
-</section>
 </main>
 
 <nav aria-label="Main navigation" id="mainNav">
-<button class="active" data-section="home" onclick="showSection('home')"><span>⌂</span><span>Home</span></button>
-<button data-section="calendar" onclick="showSection('calendar')"><span>▦</span><span>Calendar</span></button>
-<button data-section="festivals" onclick="showSection('festivals')"><span>🪔</span><span>Festivals</span></button>
-<button data-section="astrology" onclick="showSection('astrology')"><span>✧</span><span>Astrology</span></button>
-<button data-section="more" onclick="showSection('more')"><span>☰</span><span>More</span></button>
+<button class="active" data-section="home" onclick="showSection('home')"><span>⌂</span><span data-i18n="navHome">Home</span></button>
+<button data-section="location" onclick="showSection('location')"><span>⌖</span><span data-i18n="navLocation">Location</span></button>
+<button data-section="festivals" onclick="showSection('festivals')"><span>🪔</span><span data-i18n="navFestivals">Festivals</span></button>
+<button data-section="numerology" onclick="showSection('numerology')"><span>🔢</span><span data-i18n="navNumerology">Numerology</span></button>
+<button data-section="astrology" onclick="showSection('astrology')"><span>♈</span><span data-i18n="navAstrology">Astrology</span></button>
+<button data-section="kundali" onclick="showSection('kundali')"><span>💍</span><span data-i18n="navKundali">Marriage Kundali</span></button>
+<button data-section="ai" onclick="showSection('ai')"><span>✨</span><span data-i18n="navAI">AI Assistance</span></button>
 </nav>
-<footer>✦ Sri Telugu Panchangam · Royal Edition V11.0 ✦</footer>
+<footer>✦ Sri Telugu Panchangam · Royal Edition V11.0 · Section Redesign ✦</footer>
 </div>
 
 <script>
@@ -666,22 +692,18 @@ applyLanguage();
 }
 function toggleLanguage(){setLanguage(lang==="te"?"en":"te")}
 
-const SECTION_ORDER=["home","calendar","location","festivals","numerology","astrology","kundali","ai","more"];
+const SECTION_ORDER=["home","location","festivals","numerology","astrology","kundali","ai"];
 function showSection(id){
 if(!SECTION_ORDER.includes(id))return;
-const panelId=id==="calendar"?"home":id;
-document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===panelId));
-const navId=["location","numerology","kundali","ai"].includes(id)?"more":id;
-document.body.dataset.section=navId;
+document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===id));
 document.querySelectorAll("#mainNav button").forEach(x=>{
-const active=x.dataset.section===navId;
+const active=x.dataset.section===id;
 x.classList.toggle("active",active);
 if(active)x.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
 });
-if(id==="home"||id==="calendar"){renderCalendar();loadCalendarDetails(selectedDate)}
+if(id==="home"){renderCalendar();loadCalendarDetails(selectedDate)}
 if(id==="festivals")loadFestivals();
 window.scrollTo({top:0,behavior:"smooth"});
-if(id==="calendar")requestAnimationFrame(()=>document.getElementById("homeCalendarTitle")?.scrollIntoView({behavior:"smooth",block:"start"}));
 }
 function openFeature(id){showSection(id)}
 function backHome(){showSection("home")}
