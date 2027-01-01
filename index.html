@@ -1089,11 +1089,34 @@ const dashaYears={Ketu:7,Venus:20,Sun:6,Moon:10,Mars:7,Rahu:18,Jupiter:16,Saturn
 const planets=[ ["Sun","SE_SUN"],["Moon","SE_MOON"],["Mars","SE_MARS"],["Mercury","SE_MERCURY"],["Jupiter","SE_JUPITER"],["Venus","SE_VENUS"],["Saturn","SE_SATURN"],["Rahu","SE_TRUE_NODE"] ];
 const byId=id=>document.getElementById(id);
 function escV(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadTimezoneLookup(){
+ if(typeof tzLookup==="function") return tzLookup;
+ try{
+  const mod=await import("https://esm.sh/@photostructure/tz-lookup@11.8.0?bundle");
+  const candidates=[mod.default,mod.tzLookup,mod.tzlookup,mod.default?.default,mod.default?.tzLookup,mod.default?.tzlookup,mod];
+  tzLookup=candidates.find(candidate=>typeof candidate==="function")||null;
+ }catch(error){console.warn("Timezone module import failed:",error);}
+ if(typeof tzLookup!=="function" && typeof window.tzlookup!=="function"){
+  await new Promise((resolve,reject)=>{
+   const script=document.createElement("script");
+   script.src="https://cdn.jsdelivr.net/npm/@photostructure/tz-lookup@11.8.0/tz.js";
+   script.async=true;script.onload=resolve;
+   script.onerror=()=>reject(new Error("Timezone lookup script could not be loaded."));
+   document.head.appendChild(script);
+  }).catch(error=>console.warn("Timezone script fallback failed:",error));
+ }
+ if(typeof tzLookup!=="function" && typeof window.tzlookup==="function") tzLookup=window.tzlookup;
+ return tzLookup;
+}
 async function loadAstroEngine(){
- if(eph&&tzLookup)return;
- const [e,t]=await Promise.all([import("https://esm.sh/open-ephemeris@0.1.0?bundle"),import("https://esm.sh/@photostructure/tz-lookup@11.8.0?bundle")]);
- eph=e.default||e;tzLookup=t.default||t.tzLookup||t;
- if(typeof eph.calc_ut!=="function"||typeof eph.houses_ex2!=="function")throw new Error("The astronomy engine did not load correctly.");
+ if(eph && typeof eph.calc_ut==="function" && typeof eph.houses_ex2==="function" && typeof tzLookup==="function") return;
+ // Load the astronomy engine independently so a timezone CDN hiccup cannot block it.
+ if(!eph || typeof eph.calc_ut!=="function" || typeof eph.houses_ex2!=="function"){
+  const e=await import("https://esm.sh/open-ephemeris@0.1.0?bundle");
+  eph=e.default||e;
+  if(typeof eph.calc_ut!=="function" || typeof eph.houses_ex2!=="function") throw new Error("The astronomy engine did not load correctly.");
+ }
+ await loadTimezoneLookup();
 }
 window.searchBirthPlace=async function(){
  const q=byId("astroBirthPlaceQuery").value.trim(),status=byId("birthPlaceStatus"),results=byId("birthPlaceResults");
@@ -1121,17 +1144,42 @@ window.searchBirthPlace=async function(){
   [...results.querySelectorAll("button")].forEach((b,i)=>b.addEventListener("click",()=>selectBirthPlace(found[i])));
  }catch(err){console.warn("Birthplace lookup failed:",err);status.textContent=astroWord("searchError")}
 };
-function selectBirthPlace(p){
- try{const lat=Number(p.lat),lon=Number(p.lon);if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error();
- const timezone=tzLookup(lat,lon);selectedBirthPlace={name:[p.name,p.address?.state,p.address?.country].filter(Boolean).join(", "),lat,lon,timezone};
- const zoneSelect=byId("astroTimeZone");const zones=typeof Intl.supportedValuesOf==="function"?Intl.supportedValuesOf("timeZone"):[];zoneSelect.innerHTML="";
- if(!zones.includes(timezone))zones.unshift(timezone);if(!zones.includes("UTC"))zones.unshift("UTC");
- zoneSelect.innerHTML=zones.map(z=>`<option value="${escV(z)}">${escV(z)}</option>`).join("");zoneSelect.value=timezone;
- zoneSelect.onchange=()=>{selectedBirthPlace.timezone=zoneSelect.value;byId("selectedBirthPlace").textContent=astroWord("selected")+": "+selectedBirthPlace.name+" · "+astroWord("zone")+": "+selectedBirthPlace.timezone;};
- byId("birthTimeZoneWrap").hidden=false;
- byId("selectedBirthPlace").hidden=false;byId("selectedBirthPlace").textContent=astroWord("selected")+": "+selectedBirthPlace.name+" · "+astroWord("suggested")+": "+timezone;
- byId("birthPlaceStatus").textContent=astroWord("verify");
- }catch{byId("birthPlaceStatus").textContent=astroWord("zoneError")}
+async function selectBirthPlace(p){
+ try{
+  const lat=Number(p.lat),lon=Number(p.lon);
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat < -90||lat > 90||lon < -180||lon > 180) throw new Error("Invalid birthplace coordinates.");
+  let timezone="";
+  // India has one civil time zone nationwide. This also provides a safe fallback
+  // when a mobile browser cannot load the optional geographic timezone library.
+  const country=String(p.address?.country||"").trim().toLowerCase();
+  if(country==="india" || country==="भारत" || country==="இந்தியா" || country==="भारत देश") timezone="Asia/Kolkata";
+  if(!timezone){
+   await loadTimezoneLookup();
+   if(typeof tzLookup==="function") timezone=tzLookup(lat,lon);
+   else if(typeof window.tzlookup==="function") timezone=window.tzlookup(lat,lon);
+  }
+  if(!timezone || typeof timezone!=="string" || !timezone.includes("/")) throw new Error("No IANA timezone was returned for these coordinates.");
+  // Confirm that the browser recognizes the returned IANA timezone.
+  new Intl.DateTimeFormat("en",{timeZone:timezone}).format(new Date());
+  selectedBirthPlace={name:[p.name,p.address?.state,p.address?.country].filter(Boolean).join(", "),lat,lon,timezone};
+  const zoneSelect=byId("astroTimeZone");
+  const zones=typeof Intl.supportedValuesOf==="function"?Intl.supportedValuesOf("timeZone"):[];
+  if(!zones.includes(timezone))zones.unshift(timezone);
+  if(!zones.includes("UTC"))zones.unshift("UTC");
+  zoneSelect.innerHTML=zones.map(z=>`<option value="${escV(z)}">${escV(z)}</option>`).join("");
+  zoneSelect.value=timezone;
+  zoneSelect.onchange=()=>{selectedBirthPlace.timezone=zoneSelect.value;byId("selectedBirthPlace").textContent=astroWord("selected")+": "+selectedBirthPlace.name+" · "+astroWord("zone")+": "+selectedBirthPlace.timezone;};
+  byId("birthTimeZoneWrap").hidden=false;
+  byId("selectedBirthPlace").hidden=false;
+  byId("selectedBirthPlace").textContent=astroWord("selected")+": "+selectedBirthPlace.name+" · "+astroWord("suggested")+": "+timezone;
+  byId("birthPlaceStatus").textContent=astroWord("verify");
+ }catch(error){
+  console.error("Birthplace timezone selection failed:",error,p);
+  selectedBirthPlace=null;
+  byId("birthTimeZoneWrap").hidden=true;
+  byId("selectedBirthPlace").hidden=true;
+  byId("birthPlaceStatus").textContent=astroWord("zoneError");
+ }
 }
 function localBirthToUtc(date,time,zone){
  const [y,m,d]=date.split("-").map(Number),[hh,mm]=time.split(":").map(Number);const target=Date.UTC(y,m-1,d,hh,mm);let guess=target;
