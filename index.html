@@ -394,6 +394,16 @@ body[data-section] main>.section.active{padding:2px 0 8px}
   #splash .gold-btn,
   #splash .refresh-btn{animation:none;transition:none}
 }
+
+/* SHRI VEDA cover language selector and final button labels */
+#splash .splash-language{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:nowrap;margin:0 auto 12px}
+#splash .splash-language-current{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 13px;border:1px solid rgba(245,223,165,.72);border-radius:22px;background:rgba(7,35,25,.48);color:#fff;font-size:12px;font-weight:500;letter-spacing:.2px;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#splash .splash-language-current span{color:#F5DFA5;font-size:11px}
+#splash #splashLanguageSelect{width:auto;min-width:142px;max-width:190px;min-height:34px;padding:6px 28px 6px 12px;border:1px solid rgba(245,223,165,.72);border-radius:22px;background:rgba(7,35,25,.55);color:#fff;font-size:12px;font-weight:500;letter-spacing:.1px;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:0 3px 10px rgba(0,0,0,.12);transition:background .25s ease,border-color .25s ease,transform .25s ease}
+#splash #splashLanguageSelect option{background:#102D28;color:#fff}
+#splash #splashLanguageSelect:hover{background:rgba(7,35,25,.72);border-color:#F5DFA5;transform:translateY(-1px)}
+#splash .gold-btn{letter-spacing:.15px}
+@media(max-width:360px){#splash .splash-language{gap:6px}#splash .splash-language-current{padding:6px 10px}#splash #splashLanguageSelect{min-width:132px;padding-left:9px}}
 </style>
 </head>
 
@@ -402,14 +412,21 @@ body[data-section] main>.section.active{padding:2px 0 8px}
 <div id="splash" aria-label="SHRI VEDA Indian Calendar cover">
 <div class="splash-inner">
 <div class="splash-language" aria-label="Choose app language">
-<button type="button" id="splashEnglish" class="active" onclick="setLanguage('en')">English</button>
-<button type="button" id="splashTelugu" onclick="setLanguage('te')">తెలుగు</button>
+<span class="splash-language-current" id="splashEnglishLabel">English <span aria-hidden="true">✓</span></span>
+<select id="splashLanguageSelect" aria-label="Other languages" onchange="setCoverLanguage(this.value)">
+<option value="" selected disabled>Other languages ▾</option>
+<option value="te">తెలుగు · Telugu</option>
+<option value="hi">हिन्दी · Hindi</option>
+<option value="ta">தமிழ் · Tamil</option>
+<option value="mr">मराठी · Marathi</option>
+<option value="en">English · Default</option>
+</select>
 </div>
 
-<button class="gold-btn" id="startButton" onclick="startApp()">Open Panchangam</button>
+<button class="gold-btn" id="startButton" onclick="startApp()">Open Indian Calendar</button>
 
 <button class="gold-btn" id="panchangamInstallButton" type="button"
-style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install Panchangam</button>
+style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install SHRI VEDA</button>
 
 <button class="refresh-btn" id="appRefreshButton" type="button" onclick="refreshApp()">↻ Refresh App</button>
 <p id="refreshMessage" hidden style="font-size:12px"></p>
@@ -586,12 +603,12 @@ telangana:[{id:"hyderabad",name:"Hyderabad",lat:17.385,lon:78.4867}],
 const words={
 te:{
 splashSubtitle:"తెలుగు సంప్రదాయం – నిత్య జీవితానికి మార్గదర్శకం",
-start:"పంచాంగం ప్రారంభించండి",
+start:"భారతీయ క్యాలెండర్ తెరవండి",
 headerSubtitle:"తెలుగు సంప్రదాయం · నిత్య జీవితానికి మార్గదర్శకం",
 todayLabel:"✦ నేటి పంచాంగం ✦",todayButton:"ఈ రోజు",
 panchangDetails:"పంచాంగ వివరాలు",sunTitle:"సూర్యోదయం & సూర్యాస్తమయం",
 inauspicious:"అశుభ కాలాలు",otherDetails:"ఇతర వివరాలు",
-calendarTitle:"తెలుగు పంచాంగ క్యాలెండర్",
+calendarTitle:"భారతీయ క్యాలెండర్",
 selectedDateLegend:"ఎంచుకున్న తేదీ",festivalLegend:"పండుగ తేదీ",
 todayLegend:"ఈ రోజు",selectedHelp:"ఎంచుకున్న తేదీకి సంబంధించిన పంచాంగ వివరాలు క్రింద కనిపిస్తాయి.",
 selectedPanchang:"ఎంచుకున్న తేదీ పంచాంగం",
@@ -623,7 +640,7 @@ comingSoon:"త్వరలో",dobFeature:"పుట్టిన తేదీ �
 },
 en:{
 splashSubtitle:"India's Timeless Wisdom, Every Day",
-start:"Open Panchangam",
+start:"Open Indian Calendar",
 headerSubtitle:"INDIAN CALENDAR · India's Timeless Wisdom, Every Day",
 todayLabel:"✦ TODAY'S PANCHANGAM ✦",todayButton:"Today",
 panchangDetails:"Complete Daily Panchangam",sunTitle:"Sunrise & Sunset",
@@ -765,8 +782,7 @@ document.getElementById("headerTitle").textContent="SHRI VEDA";
 document.getElementById("headerSubtitle").textContent=t("headerSubtitle");
 document.getElementById("startButton").textContent=t("start");
 const oldLanguageToggle=document.getElementById("languageToggle");if(oldLanguageToggle)oldLanguageToggle.textContent=lang==="te"?"ENGLISH":"తెలుగు";
-document.getElementById("splashEnglish").classList.toggle("active",lang==="en");
-document.getElementById("splashTelugu").classList.toggle("active",lang==="te");
+
 document.getElementById("appRefreshButton").textContent=lang==="en"?"↻ Refresh App":"↻ యాప్ రిఫ్రెష్";
 updateFullPanchangLinks();
 document.getElementById("weekdays").innerHTML=homeWord("weekdays").map(x=>`<div>${x}</div>`).join("");
@@ -803,9 +819,27 @@ window.scrollTo({top:0,behavior:"smooth"});
 function openFeature(id){showSection(id)}
 function backHome(){showSection("home")}
 
+function setCoverLanguage(code){
+const allowed=["en","te","hi","ta","mr"];
+if(!allowed.includes(code))code="en";
+localStorage.setItem("panchang-cover-language",code);
+const select=document.getElementById("splashLanguageSelect");if(select)select.value="";
+const label=document.getElementById("splashEnglishLabel");
+if(label)label.innerHTML=code==="en"?"English <span aria-hidden=\"true\">✓</span>":({te:"తెలుగు",hi:"हिन्दी",ta:"தமிழ்",mr:"मराठी"}[code])+" <span aria-hidden=\"true\">✓</span>";
+// The core interface has full English/Telugu wording; the other three languages
+// use the app's existing per-section translation layer where available.
+setLanguage(code==="te"?"te":"en");
+if(document.getElementById("app").style.display==="block"){
+const sections=["home","festivals","location","kundali","astrology","ai"];
+sections.forEach(section=>setSectionLanguage(section,code));
+setNumerologyLanguage(code);
+}
+}
+
 function startApp(){
 document.getElementById("splash").style.display="none";
 document.getElementById("app").style.display="block";
+const savedCoverLanguage=localStorage.getItem("panchang-cover-language")||"en";setCoverLanguage(savedCoverLanguage);
 showSection("home");
 applyLanguage();
 loadFestivalFeed();
@@ -1065,10 +1099,10 @@ const GEM_GUIDE={
 /* Independent five-language selectors for every main section (V10.1). */
 const SECTION_TEXT={
  en:{home:{calendarTitle:"Indian Calendar",selectedHelp:"Panchangam details for the selected date appear below.",selectedPanchang:"Complete Panchangam for Selected Date"},festivals:{heading:"Indian Festivals & Observances",year:"Year"},location:{heading:"Region & Language Preference",state:"State",city:"City",info:"Panchangam is calculated for the selected city using local sunrise and Indian Standard Time.",save:"Save Location"},kundali:{heading:"Marriage Kundali Matching",intro:"Detailed marriage compatibility requires accurate birth date, birth time, birthplace and a reliable Vedic astrology calculation engine.",coming:"Coming Soon",note:"We are preparing this feature. We will not display invented Guna Milan scores or compatibility results."},astrology:{heading:"✧ Vedic Birth Chart · Jyotish",intro:"Your birth chart, calculated from your birth details",method:"Sidereal zodiac · Lahiri Ayanamsa · Whole Sign Houses · South Indian chart layout.",date:"Date of birth",time:"Local birth time",place:"Birthplace (city, town or village)",search:"Search Birthplace",zone:"Birthplace time zone (verify this)",calculate:"Calculate Vedic Birth Chart",caution:"Birth time and birthplace are essential for Lagna and house calculations. If the birth time is uncertain, the Ascendant, houses and Dasha timing may be unreliable. Results are traditional astrological interpretations, not scientifically established predictions."},ai:{heading:"Live AI Assistance",intro:"Your Panchangam assistant is planned to help answer questions about dates, festivals, traditions and astrology.",coming:"Coming Soon",note:"A secure AI service will be connected before this feature becomes active. No fake AI responses."}},
- te:{home:{calendarTitle:"తెలుగు పంచాంగ క్యాలెండర్",selectedHelp:"ఎంచుకున్న తేదీకి సంబంధించిన పంచాంగ వివరాలు క్రింద కనిపిస్తాయి.",selectedPanchang:"ఎంచుకున్న తేదీ పంచాంగం"},festivals:{heading:"భారతీయ పండుగలు & పర్వదినాలు",year:"సంవత్సరం"},location:{heading:"ప్రాంతం & భాషా ప్రాధాన్యత",state:"రాష్ట్రం",city:"నగరం",info:"ఎంచుకున్న నగరానికి సంబంధించిన స్థానిక పంచాంగ వివరాలు IST ఆధారంగా పొందబడతాయి.",save:"ప్రాంతాన్ని సేవ్ చేయండి"},kundali:{heading:"వివాహ కుండలి సరిపోలిక",intro:"వివాహ అనుకూలత కోసం ఖచ్చితమైన పుట్టిన తేదీ, సమయం, జన్మస్థలం మరియు విశ్వసనీయ వేద జ్యోతిష్య గణన అవసరం.",coming:"త్వరలో",note:"ఈ ఫీచర్‌ను సిద్ధం చేస్తున్నాము. కల్పిత గుణ మేళనం స్కోర్లు లేదా ఫలితాలను చూపించము."},astrology:{heading:"✧ వేద జన్మకుండలి · జ్యోతిష్యం",intro:"మీ జన్మ వివరాల ఆధారంగా రూపొందించిన జన్మకుండలి",method:"నిరయణ రాశిచక్రం · లాహిరి అయనాంశం · సంపూర్ణ రాశి భావాలు · దక్షిణ భారత చార్ట్.",date:"పుట్టిన తేదీ",time:"స్థానిక పుట్టిన సమయం",place:"జన్మస్థలం (నగరం, పట్టణం లేదా గ్రామం)",search:"జన్మస్థలాన్ని వెతకండి",zone:"జన్మస్థల సమయ మండలం (ధృవీకరించండి)",calculate:"వేద జన్మకుండలిని లెక్కించండి",caution:"లగ్నం మరియు భావాల గణనకు పుట్టిన సమయం, జన్మస్థలం అవసరం. సమయం ఖచ్చితంగా తెలియకపోతే ఫలితాలు మారవచ్చు. ఇవి సంప్రదాయ జ్యోతిష్య వ్యాఖ్యానాలు మాత్రమే; శాస్త్రీయంగా నిర్ధారిత అంచనాలు కావు."},ai:{heading:"లైవ్ AI సహాయం",intro:"తేదీలు, పండుగలు, సంప్రదాయాలు మరియు జ్యోతిష్యం గురించి ప్రశ్నలకు సమాధానమిచ్చే పంచాంగ సహాయకుడిని రూపొందిస్తున్నాము.",coming:"త్వరలో",note:"ఈ ఫీచర్ ప్రారంభించే ముందు సురక్షిత AI సేవను అనుసంధానిస్తాము. కల్పిత AI సమాధానాలు ఉండవు."}},
- hi:{home:{calendarTitle:"तेलुगु पंचांग कैलेंडर",selectedHelp:"चुनी गई तारीख का पंचांग विवरण नीचे दिखाई देगा।",selectedPanchang:"चुनी गई तारीख का पूरा पंचांग"},festivals:{heading:"भारतीय त्योहार और पर्व",year:"वर्ष"},location:{heading:"क्षेत्र और भाषा प्राथमिकता",state:"राज्य",city:"शहर",info:"चुने गए शहर के स्थानीय सूर्योदय और भारतीय मानक समय के आधार पर पंचांग की गणना होती है।",save:"स्थान सहेजें"},kundali:{heading:"विवाह कुंडली मिलान",intro:"विवाह अनुकूलता के लिए सही जन्मतिथि, जन्मसमय, जन्मस्थान और विश्वसनीय वैदिक ज्योतिष गणना आवश्यक है।",coming:"जल्द आ रहा है",note:"यह सुविधा तैयार की जा रही है। हम काल्पनिक गुण मिलान अंक या परिणाम नहीं दिखाएंगे।"},astrology:{heading:"✧ वैदिक जन्म कुंडली · ज्योतिष",intro:"आपके जन्म विवरण के आधार पर तैयार जन्म कुंडली",method:"निरयन राशि चक्र · लाहिड़ी अयनांश · पूर्ण राशि भाव · दक्षिण भारतीय चार्ट।",date:"जन्म तिथि",time:"स्थानीय जन्म समय",place:"जन्मस्थान (शहर, कस्बा या गाँव)",search:"जन्मस्थान खोजें",zone:"जन्मस्थान समय क्षेत्र (जाँचें)",calculate:"वैदिक जन्म कुंडली की गणना करें",caution:"लग्न और भावों की गणना के लिए जन्म समय और स्थान आवश्यक हैं। समय अनिश्चित होने पर लग्न, भाव और दशा का समय गलत हो सकता है। ये पारंपरिक ज्योतिषीय व्याख्याएँ हैं, वैज्ञानिक रूप से सिद्ध भविष्यवाणियाँ नहीं।"},ai:{heading:"लाइव AI सहायता",intro:"आपका पंचांग सहायक तारीखों, त्योहारों, परंपराओं और ज्योतिष से जुड़े प्रश्नों में मदद करेगा।",coming:"जल्द आ रहा है",note:"इस सुविधा को सक्रिय करने से पहले सुरक्षित AI सेवा जोड़ी जाएगी। कोई नकली AI उत्तर नहीं।"}},
- ta:{home:{calendarTitle:"தெலுங்கு பஞ்சாங்க நாட்காட்டி",selectedHelp:"தேர்ந்தெடுத்த தேதிக்கான பஞ்சாங்க விவரங்கள் கீழே தோன்றும்.",selectedPanchang:"தேர்ந்தெடுத்த தேதிக்கான முழு பஞ்சாங்கம்"},festivals:{heading:"இந்திய திருவிழாக்கள் மற்றும் விசேஷ நாட்கள்",year:"ஆண்டு"},location:{heading:"பகுதி மற்றும் மொழி விருப்பம்",state:"மாநிலம்",city:"நகரம்",info:"தேர்ந்தெடுத்த நகரத்தின் உள்ளூர் சூரிய உதயம் மற்றும் இந்திய நேரத்தின் அடிப்படையில் பஞ்சாங்கம் கணக்கிடப்படுகிறது.",save:"இடத்தைச் சேமி"},kundali:{heading:"திருமண ஜாதகப் பொருத்தம்",intro:"திருமணப் பொருத்தத்திற்கு சரியான பிறந்த தேதி, நேரம், பிறந்த இடம் மற்றும் நம்பகமான வேத ஜோதிடக் கணக்கீடு தேவை.",coming:"விரைவில்",note:"இந்த அம்சத்தைத் தயாரித்து வருகிறோம். கற்பனையான குண மிலான் மதிப்பெண்கள் அல்லது முடிவுகள் காட்டப்படாது."},astrology:{heading:"✧ வேத பிறப்பு ஜாதகம் · ஜோதிடம்",intro:"உங்கள் பிறப்பு விவரங்களின் அடிப்படையில் கணிக்கப்பட்ட ஜாதகம்",method:"நிராயண ராசி முறை · லஹிரி அயனாம்சம் · முழு ராசி வீடுகள் · தென்னிந்திய ஜாதக வடிவம்.",date:"பிறந்த தேதி",time:"உள்ளூர் பிறந்த நேரம்",place:"பிறந்த இடம் (நகரம் அல்லது கிராமம்)",search:"பிறந்த இடத்தைத் தேடு",zone:"பிறந்த இடத்தின் நேர மண்டலம் (சரிபார்க்கவும்)",calculate:"வேத ஜாதகத்தைக் கணக்கிடு",caution:"லக்னம் மற்றும் வீடுகளைக் கணக்கிட பிறந்த நேரமும் இடமும் அவசியம். நேரம் உறுதியில்லையெனில் லக்னம், வீடுகள் மற்றும் தசை நேரம் தவறாகலாம். இவை பாரம்பரிய ஜோதிட விளக்கங்கள் மட்டுமே; அறிவியல் ரீதியாக நிரூபிக்கப்பட்ட கணிப்புகள் அல்ல."},ai:{heading:"நேரடி AI உதவி",intro:"தேதிகள், திருவிழாக்கள், மரபுகள் மற்றும் ஜோதிடம் குறித்த கேள்விகளுக்கு உங்கள் பஞ்சாங்க உதவியாளர் பதிலளிக்க வடிவமைக்கப்படுகிறது.",coming:"விரைவில்",note:"இந்த அம்சம் செயல்படுவதற்கு முன் பாதுகாப்பான AI சேவை இணைக்கப்படும். போலியான AI பதில்கள் இருக்காது."}},
- mr:{home:{calendarTitle:"तेलुगू पंचांग दिनदर्शिका",selectedHelp:"निवडलेल्या तारखेचे पंचांग तपशील खाली दिसतील.",selectedPanchang:"निवडलेल्या तारखेचे संपूर्ण पंचांग"},festivals:{heading:"भारतीय सण आणि उत्सव",year:"वर्ष"},location:{heading:"प्रदेश आणि भाषा प्राधान्य",state:"राज्य",city:"शहर",info:"निवडलेल्या शहराच्या स्थानिक सूर्योदय आणि भारतीय प्रमाणवेळेनुसार पंचांग मोजले जाते.",save:"स्थान जतन करा"},kundali:{heading:"विवाह कुंडली जुळवणी",intro:"विवाह सुसंगततेसाठी अचूक जन्मतारीख, जन्मवेळ, जन्मस्थान आणि विश्वसनीय वैदिक ज्योतिष गणना आवश्यक आहे.",coming:"लवकरच",note:"हे वैशिष्ट्य तयार केले जात आहे. बनावट गुणमिलान गुण किंवा निष्कर्ष दाखवले जाणार नाहीत."},astrology:{heading:"✧ वैदिक जन्मकुंडली · ज्योतिष",intro:"तुमच्या जन्मतपशीलांवर आधारित जन्मकुंडली",method:"निरयन राशिचक्र · लाहिरी अयनांश · पूर्ण राशी भाव · दक्षिण भारतीय कुंडली मांडणी.",date:"जन्मतारीख",time:"स्थानिक जन्मवेळ",place:"जन्मस्थान (शहर, गाव किंवा खेडे)",search:"जन्मस्थान शोधा",zone:"जन्मस्थानाचा वेळ विभाग (तपासा)",calculate:"वैदिक जन्मकुंडली मोजा",caution:"लग्न आणि भाव मोजण्यासाठी जन्मवेळ व जन्मस्थान आवश्यक आहे. वेळ अनिश्चित असल्यास लग्न, भाव आणि दशेची वेळ अविश्वसनीय असू शकते. हे पारंपरिक ज्योतिषीय अर्थ आहेत; वैज्ञानिकदृष्ट्या सिद्ध भविष्यवाणी नाहीत."},ai:{heading:"लाईव्ह AI सहाय्य",intro:"तारखा, सण, परंपरा आणि ज्योतिषविषयक प्रश्नांसाठी पंचांग सहाय्यक तयार केला जात आहे.",coming:"लवकरच",note:"हे वैशिष्ट्य सुरू करण्यापूर्वी सुरक्षित AI सेवा जोडली जाईल. बनावट AI उत्तरे दिली जाणार नाहीत."}}
+ te:{home:{calendarTitle:"భారతీయ క్యాలెండర్",selectedHelp:"ఎంచుకున్న తేదీకి సంబంధించిన పంచాంగ వివరాలు క్రింద కనిపిస్తాయి.",selectedPanchang:"ఎంచుకున్న తేదీ పంచాంగం"},festivals:{heading:"భారతీయ పండుగలు & పర్వదినాలు",year:"సంవత్సరం"},location:{heading:"ప్రాంతం & భాషా ప్రాధాన్యత",state:"రాష్ట్రం",city:"నగరం",info:"ఎంచుకున్న నగరానికి సంబంధించిన స్థానిక పంచాంగ వివరాలు IST ఆధారంగా పొందబడతాయి.",save:"ప్రాంతాన్ని సేవ్ చేయండి"},kundali:{heading:"వివాహ కుండలి సరిపోలిక",intro:"వివాహ అనుకూలత కోసం ఖచ్చితమైన పుట్టిన తేదీ, సమయం, జన్మస్థలం మరియు విశ్వసనీయ వేద జ్యోతిష్య గణన అవసరం.",coming:"త్వరలో",note:"ఈ ఫీచర్‌ను సిద్ధం చేస్తున్నాము. కల్పిత గుణ మేళనం స్కోర్లు లేదా ఫలితాలను చూపించము."},astrology:{heading:"✧ వేద జన్మకుండలి · జ్యోతిష్యం",intro:"మీ జన్మ వివరాల ఆధారంగా రూపొందించిన జన్మకుండలి",method:"నిరయణ రాశిచక్రం · లాహిరి అయనాంశం · సంపూర్ణ రాశి భావాలు · దక్షిణ భారత చార్ట్.",date:"పుట్టిన తేదీ",time:"స్థానిక పుట్టిన సమయం",place:"జన్మస్థలం (నగరం, పట్టణం లేదా గ్రామం)",search:"జన్మస్థలాన్ని వెతకండి",zone:"జన్మస్థల సమయ మండలం (ధృవీకరించండి)",calculate:"వేద జన్మకుండలిని లెక్కించండి",caution:"లగ్నం మరియు భావాల గణనకు పుట్టిన సమయం, జన్మస్థలం అవసరం. సమయం ఖచ్చితంగా తెలియకపోతే ఫలితాలు మారవచ్చు. ఇవి సంప్రదాయ జ్యోతిష్య వ్యాఖ్యానాలు మాత్రమే; శాస్త్రీయంగా నిర్ధారిత అంచనాలు కావు."},ai:{heading:"లైవ్ AI సహాయం",intro:"తేదీలు, పండుగలు, సంప్రదాయాలు మరియు జ్యోతిష్యం గురించి ప్రశ్నలకు సమాధానమిచ్చే పంచాంగ సహాయకుడిని రూపొందిస్తున్నాము.",coming:"త్వరలో",note:"ఈ ఫీచర్ ప్రారంభించే ముందు సురక్షిత AI సేవను అనుసంధానిస్తాము. కల్పిత AI సమాధానాలు ఉండవు."}},
+ hi:{home:{calendarTitle:"भारतीय कैलेंडर",selectedHelp:"चुनी गई तारीख का पंचांग विवरण नीचे दिखाई देगा।",selectedPanchang:"चुनी गई तारीख का पूरा पंचांग"},festivals:{heading:"भारतीय त्योहार और पर्व",year:"वर्ष"},location:{heading:"क्षेत्र और भाषा प्राथमिकता",state:"राज्य",city:"शहर",info:"चुने गए शहर के स्थानीय सूर्योदय और भारतीय मानक समय के आधार पर पंचांग की गणना होती है।",save:"स्थान सहेजें"},kundali:{heading:"विवाह कुंडली मिलान",intro:"विवाह अनुकूलता के लिए सही जन्मतिथि, जन्मसमय, जन्मस्थान और विश्वसनीय वैदिक ज्योतिष गणना आवश्यक है।",coming:"जल्द आ रहा है",note:"यह सुविधा तैयार की जा रही है। हम काल्पनिक गुण मिलान अंक या परिणाम नहीं दिखाएंगे।"},astrology:{heading:"✧ वैदिक जन्म कुंडली · ज्योतिष",intro:"आपके जन्म विवरण के आधार पर तैयार जन्म कुंडली",method:"निरयन राशि चक्र · लाहिड़ी अयनांश · पूर्ण राशि भाव · दक्षिण भारतीय चार्ट।",date:"जन्म तिथि",time:"स्थानीय जन्म समय",place:"जन्मस्थान (शहर, कस्बा या गाँव)",search:"जन्मस्थान खोजें",zone:"जन्मस्थान समय क्षेत्र (जाँचें)",calculate:"वैदिक जन्म कुंडली की गणना करें",caution:"लग्न और भावों की गणना के लिए जन्म समय और स्थान आवश्यक हैं। समय अनिश्चित होने पर लग्न, भाव और दशा का समय गलत हो सकता है। ये पारंपरिक ज्योतिषीय व्याख्याएँ हैं, वैज्ञानिक रूप से सिद्ध भविष्यवाणियाँ नहीं।"},ai:{heading:"लाइव AI सहायता",intro:"आपका पंचांग सहायक तारीखों, त्योहारों, परंपराओं और ज्योतिष से जुड़े प्रश्नों में मदद करेगा।",coming:"जल्द आ रहा है",note:"इस सुविधा को सक्रिय करने से पहले सुरक्षित AI सेवा जोड़ी जाएगी। कोई नकली AI उत्तर नहीं।"}},
+ ta:{home:{calendarTitle:"இந்திய நாட்காட்டி",selectedHelp:"தேர்ந்தெடுத்த தேதிக்கான பஞ்சாங்க விவரங்கள் கீழே தோன்றும்.",selectedPanchang:"தேர்ந்தெடுத்த தேதிக்கான முழு பஞ்சாங்கம்"},festivals:{heading:"இந்திய திருவிழாக்கள் மற்றும் விசேஷ நாட்கள்",year:"ஆண்டு"},location:{heading:"பகுதி மற்றும் மொழி விருப்பம்",state:"மாநிலம்",city:"நகரம்",info:"தேர்ந்தெடுத்த நகரத்தின் உள்ளூர் சூரிய உதயம் மற்றும் இந்திய நேரத்தின் அடிப்படையில் பஞ்சாங்கம் கணக்கிடப்படுகிறது.",save:"இடத்தைச் சேமி"},kundali:{heading:"திருமண ஜாதகப் பொருத்தம்",intro:"திருமணப் பொருத்தத்திற்கு சரியான பிறந்த தேதி, நேரம், பிறந்த இடம் மற்றும் நம்பகமான வேத ஜோதிடக் கணக்கீடு தேவை.",coming:"விரைவில்",note:"இந்த அம்சத்தைத் தயாரித்து வருகிறோம். கற்பனையான குண மிலான் மதிப்பெண்கள் அல்லது முடிவுகள் காட்டப்படாது."},astrology:{heading:"✧ வேத பிறப்பு ஜாதகம் · ஜோதிடம்",intro:"உங்கள் பிறப்பு விவரங்களின் அடிப்படையில் கணிக்கப்பட்ட ஜாதகம்",method:"நிராயண ராசி முறை · லஹிரி அயனாம்சம் · முழு ராசி வீடுகள் · தென்னிந்திய ஜாதக வடிவம்.",date:"பிறந்த தேதி",time:"உள்ளூர் பிறந்த நேரம்",place:"பிறந்த இடம் (நகரம் அல்லது கிராமம்)",search:"பிறந்த இடத்தைத் தேடு",zone:"பிறந்த இடத்தின் நேர மண்டலம் (சரிபார்க்கவும்)",calculate:"வேத ஜாதகத்தைக் கணக்கிடு",caution:"லக்னம் மற்றும் வீடுகளைக் கணக்கிட பிறந்த நேரமும் இடமும் அவசியம். நேரம் உறுதியில்லையெனில் லக்னம், வீடுகள் மற்றும் தசை நேரம் தவறாகலாம். இவை பாரம்பரிய ஜோதிட விளக்கங்கள் மட்டுமே; அறிவியல் ரீதியாக நிரூபிக்கப்பட்ட கணிப்புகள் அல்ல."},ai:{heading:"நேரடி AI உதவி",intro:"தேதிகள், திருவிழாக்கள், மரபுகள் மற்றும் ஜோதிடம் குறித்த கேள்விகளுக்கு உங்கள் பஞ்சாங்க உதவியாளர் பதிலளிக்க வடிவமைக்கப்படுகிறது.",coming:"விரைவில்",note:"இந்த அம்சம் செயல்படுவதற்கு முன் பாதுகாப்பான AI சேவை இணைக்கப்படும். போலியான AI பதில்கள் இருக்காது."}},
+ mr:{home:{calendarTitle:"भारतीय दिनदर्शिका",selectedHelp:"निवडलेल्या तारखेचे पंचांग तपशील खाली दिसतील.",selectedPanchang:"निवडलेल्या तारखेचे संपूर्ण पंचांग"},festivals:{heading:"भारतीय सण आणि उत्सव",year:"वर्ष"},location:{heading:"प्रदेश आणि भाषा प्राधान्य",state:"राज्य",city:"शहर",info:"निवडलेल्या शहराच्या स्थानिक सूर्योदय आणि भारतीय प्रमाणवेळेनुसार पंचांग मोजले जाते.",save:"स्थान जतन करा"},kundali:{heading:"विवाह कुंडली जुळवणी",intro:"विवाह सुसंगततेसाठी अचूक जन्मतारीख, जन्मवेळ, जन्मस्थान आणि विश्वसनीय वैदिक ज्योतिष गणना आवश्यक आहे.",coming:"लवकरच",note:"हे वैशिष्ट्य तयार केले जात आहे. बनावट गुणमिलान गुण किंवा निष्कर्ष दाखवले जाणार नाहीत."},astrology:{heading:"✧ वैदिक जन्मकुंडली · ज्योतिष",intro:"तुमच्या जन्मतपशीलांवर आधारित जन्मकुंडली",method:"निरयन राशिचक्र · लाहिरी अयनांश · पूर्ण राशी भाव · दक्षिण भारतीय कुंडली मांडणी.",date:"जन्मतारीख",time:"स्थानिक जन्मवेळ",place:"जन्मस्थान (शहर, गाव किंवा खेडे)",search:"जन्मस्थान शोधा",zone:"जन्मस्थानाचा वेळ विभाग (तपासा)",calculate:"वैदिक जन्मकुंडली मोजा",caution:"लग्न आणि भाव मोजण्यासाठी जन्मवेळ व जन्मस्थान आवश्यक आहे. वेळ अनिश्चित असल्यास लग्न, भाव आणि दशेची वेळ अविश्वसनीय असू शकते. हे पारंपरिक ज्योतिषीय अर्थ आहेत; वैज्ञानिकदृष्ट्या सिद्ध भविष्यवाणी नाहीत."},ai:{heading:"लाईव्ह AI सहाय्य",intro:"तारखा, सण, परंपरा आणि ज्योतिषविषयक प्रश्नांसाठी पंचांग सहाय्यक तयार केला जात आहे.",coming:"लवकरच",note:"हे वैशिष्ट्य सुरू करण्यापूर्वी सुरक्षित AI सेवा जोडली जाईल. बनावट AI उत्तरे दिली जाणार नाहीत."}}
 };
 /* V10.2 complete per-section language layer. Every generated string reads its own section selector. */
 const HOME_WORDS={
@@ -1193,7 +1227,7 @@ let deferredPrompt=null;
 const isInstalled=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
 function updateInstallLanguage(){
 const english=document.documentElement.lang==="en";
-button.textContent=english?"⬇ Install Panchangam":"⬇ యాప్‌ను ఇన్‌స్టాల్ చేయండి";
+button.textContent=english?"⬇ Install SHRI VEDA":"⬇ SHRI VEDA యాప్‌ను ఇన్‌స్టాల్ చేయండి";
 help.textContent=english?"If no install prompt appears, open Chrome menu ⋮ and choose Install app or Add to Home screen.":"ఇన్‌స్టాల్ ఎంపిక కనిపించకపోతే Chrome మెనూలో Install app లేదా Add to Home screen ఎంచుకోండి.";
 }
 updateInstallLanguage();
