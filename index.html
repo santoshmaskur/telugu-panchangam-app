@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102D58">
 <link rel="manifest" href="./manifest.json">
-<title>Sri Telugu Panchangam | Royal Edition V11.1 · Section Colour Edition</title>
+<title>Sri Telugu Panchangam | Royal Edition V11.2 · Language Fallback Fix</title>
 
 <style>
 :root{
@@ -626,7 +626,7 @@ const PANCHANG_EXTRA={
  ta:{Vishkambha:"விஷ்கம்பம்",Priti:"ப்ரீதி",Ayushman:"ஆயுஷ்மான்",Saubhagya:"சௌபாக்கியம்",Shobhana:"சோபனம்",Atiganda:"அதிகண்டம்",Sukarma:"சுகர்மம்",Dhriti:"திருதி",Shula:"சூலம்",Ganda:"கண்டம்",Vriddhi:"விருத்தி",Dhruva:"துருவம்",Vyaghata:"வியாகாதம்",Harshana:"ஹர்ஷணம்",Vajra:"வஜ்ரம்",Siddhi:"சித்தி",Vyatipata:"வியதீபாதம்",Variyan:"வரீயான்",Parigha:"பரிகம்",Shiva:"சிவம்",Siddha:"சித்தம்",Sadhya:"சாத்தியம்",Shubha:"சுபம்",Brahma:"பிரம்மம்",Indra:"இந்திரன்",Vaidhriti:"வைதிருதி",Bava:"பவம்",Balava:"பாலவம்",Kaulava:"கௌலவம்",Taitila:"தைதுலம்",Garaja:"கரஜம்",Vanija:"வணிஜம்",Vishti:"விஷ்டி",Shakuni:"சகுனி",Chatushpada:"சதுஷ்பாதம்",Naga:"நாகம்",Kimstughna:"கிம்ஸ்துக்னம்"},
  mr:{Vishkambha:"विष्कंभ",Priti:"प्रीती",Ayushman:"आयुष्मान",Saubhagya:"सौभाग्य",Shobhana:"शोभन",Atiganda:"अतिगंड",Sukarma:"सुकर्मा",Dhriti:"धृती",Shula:"शूल",Ganda:"गंड",Vriddhi:"वृद्धी",Dhruva:"ध्रुव",Vyaghata:"व्याघात",Harshana:"हर्षण",Vajra:"वज्र",Siddhi:"सिद्धी",Vyatipata:"व्यतीपात",Variyan:"वरीयान",Parigha:"परिघ",Shiva:"शिव",Siddha:"सिद्ध",Sadhya:"साध्य",Shubha:"शुभ",Brahma:"ब्रह्म",Indra:"इंद्र",Vaidhriti:"वैधृती",Bava:"बव",Balava:"बालव",Kaulava:"कौलव",Taitila:"तैतिल",Garaja:"गरज",Vanija:"वणिज",Vishti:"विष्टि",Shakuni:"शकुनी",Chatushpada:"चतुष्पद",Naga:"नाग",Kimstughna:"किंस्तुघ्न"}
 };
-function pval(v,type){if(v==null||v==="")return "—";const code=sectionCode("home");if(code==="en")return v;return PANCHANG_NAMES[code]?.[v]||PANCHANG_EXTRA[code]?.[v]||({te:"స్థానిక పేరు అందుబాటులో లేదు",hi:"स्थानीय नाम उपलब्ध नहीं",ta:"உள்ளூர் பெயர் கிடைக்கவில்லை",mr:"स्थानिक नाव उपलब्ध नाही"}[code]||v);}
+function pval(v,type){if(v==null||v==="")return "—";const code=sectionCode("home");if(code==="en")return v;return PANCHANG_NAMES[code]?.[v]||PANCHANG_EXTRA[code]?.[v]||v;}
 function esc(v){
 return String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
