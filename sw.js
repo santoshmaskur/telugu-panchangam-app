@@ -1,6 +1,6 @@
-/* Sri Telugu Panchangam – Service Worker V10 */
+/* Sri Telugu Panchangam – Service Worker V10.1 */
 
-const CACHE_NAME = "sri-telugu-panchangam-v10";
+const CACHE_NAME = "sri-telugu-panchangam-v10-1";
 
 const APP_SHELL = [
   "./",
@@ -10,78 +10,73 @@ const APP_SHELL = [
   "./balaji-logo.png"
 ];
 
-// Install and cache essential app files
-self.addEventListener("install", (event) => {
+// Install and cache app files
+self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then(cache => cache.addAll(APP_SHELL))
       .then(() => self.skipWaiting())
   );
 });
 
-// Activate and remove older app caches
-self.addEventListener("activate", (event) => {
+// Activate and remove old caches
+self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames
-          .filter((cacheName) => cacheName !== CACHE_NAME)
-          .map((cacheName) => caches.delete(cacheName))
-      );
-    }).then(() => self.clients.claim())
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
-// Network-first for app shell, cache-first for other assets
-self.addEventListener("fetch", (event) => {
+// Network-first for app shell; cache-first for other same-origin assets
+self.addEventListener("fetch", event => {
   const request = event.request;
 
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
 
-  // Ignore requests to external websites and APIs
   if (url.origin !== self.location.origin) return;
 
   const isAppShell =
     url.pathname.endsWith("/") ||
-    url.pathname.endsWith("/index.html");
+    url.pathname.endsWith("/index.html") ||
+    url.pathname.endsWith("/astro-engine.js") ||
+    url.pathname.endsWith("/manifest.json");
 
   if (isAppShell) {
     event.respondWith(
       fetch(request)
-        .then((response) => {
+        .then(response => {
           if (response && response.ok) {
-            const responseCopy = response.clone();
-
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(request, responseCopy);
-            });
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache =>
+              cache.put(request, copy)
+            );
           }
-
           return response;
         })
         .catch(() => caches.match(request))
     );
+  } else {
+    event.respondWith(
+      caches.match(request).then(cached => {
+        if (cached) return cached;
 
-    return;
+        return fetch(request).then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache =>
+              cache.put(request, copy)
+            );
+          }
+          return response;
+        });
+      })
+    );
   }
-
-  event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      if (cachedResponse) return cachedResponse;
-
-      return fetch(request).then((response) => {
-        if (response && response.ok) {
-          const responseCopy = response.clone();
-
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(request, responseCopy);
-          });
-        }
-
-        return response;
-      });
-    })
-  );
 });
