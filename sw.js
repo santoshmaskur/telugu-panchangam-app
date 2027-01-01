@@ -1,6 +1,6 @@
-/* Sri Telugu Panchangam – Service Worker V10.1 */
+/* Sri Telugu Panchangam – Royal Edition V10.2 */
 
-const CACHE_NAME = "sri-telugu-panchangam-v10-1";
+const CACHE_NAME = "sri-telugu-panchangam-v10-2";
 
 const APP_SHELL = [
   "./",
@@ -10,7 +10,7 @@ const APP_SHELL = [
   "./balaji-logo.png"
 ];
 
-// Install and cache app files
+// Install and cache essential app files
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -19,20 +19,30 @@ self.addEventListener("install", event => {
   );
 });
 
-// Activate and remove old caches
+// Activate new version and remove old caches
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
+    caches.keys()
+      .then(keys =>
+        Promise.all(
+          keys
+            .filter(key => key !== CACHE_NAME)
+            .map(key => caches.delete(key))
+        )
       )
-    ).then(() => self.clients.claim())
+      .then(() => self.clients.claim())
   );
 });
 
-// Network-first for app shell; cache-first for other same-origin assets
+// Handle app updates
+self.addEventListener("message", event => {
+  if (event.data?.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
+
+// Network-first for app shell
+// Cache-first for other same-origin assets
 self.addEventListener("fetch", event => {
   const request = event.request;
 
@@ -43,6 +53,7 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin) return;
 
   const isAppShell =
+    request.mode === "navigate" ||
     url.pathname.endsWith("/") ||
     url.pathname.endsWith("/index.html") ||
     url.pathname.endsWith("/astro-engine.js") ||
@@ -50,33 +61,49 @@ self.addEventListener("fetch", event => {
 
   if (isAppShell) {
     event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache =>
-              cache.put(request, copy)
-            );
-          }
-          return response;
-        })
-        .catch(() => caches.match(request))
-    );
-  } else {
-    event.respondWith(
-      caches.match(request).then(cached => {
-        if (cached) return cached;
+      (async () => {
+        try {
+          const response = await fetch(request, {
+            cache: "no-store"
+          });
 
-        return fetch(request).then(response => {
           if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache =>
-              cache.put(request, copy)
-            );
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(request, response.clone());
           }
+
           return response;
-        });
-      })
+        } catch (error) {
+          return (
+            await caches.match(request) ||
+            await caches.match("./index.html") ||
+            Response.error()
+          );
+        }
+      })()
     );
+
+    return;
   }
+
+  event.respondWith(
+    (async () => {
+      const cached = await caches.match(request);
+
+      if (cached) return cached;
+
+      try {
+        const response = await fetch(request);
+
+        if (response && response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+
+        return response;
+      } catch (error) {
+        return Response.error();
+      }
+    })()
+  );
 });
