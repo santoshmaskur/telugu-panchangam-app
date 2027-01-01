@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102D58">
 <link rel="manifest" href="./manifest.json">
-<title>Sri Telugu Panchangam | Royal Edition V11.0 · Section Redesign</title>
+<title>Sri Telugu Panchangam | Royal Edition V11.1 · Section Colour Edition</title>
 
 <style>
 :root{
@@ -203,7 +203,7 @@ box-shadow:0 4px 13px #102D5810;transition:transform .15s
 @media(max-width:360px){.today-title{font-size:19px}.day{min-height:37px;font-size:11px}.card{padding:13px}.feature-button{padding:11px 6px}}
 
 
-/* V11.0 — premium section interiors only. Original navigation and swipe logic intentionally preserved. */
+/* V11.1 — premium section interiors and distinct outer colour environments. Original navigation and swipe logic intentionally preserved. */
 :root{
  --surface:#ffffff;--surface-soft:#f6f8fc;--ink:#172b49;--muted-ink:#71809a;
  --section-accent:#c6a15a;--section-accent-soft:#f4ead4;--section-deep:#102d58;
@@ -225,6 +225,26 @@ button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 button:active{transform:scale(.985)}
 .gold-btn{border-radius:14px;min-height:47px;box-shadow:0 7px 17px rgba(160,119,47,.18);letter-spacing:.1px}
 .feature-back{border-radius:13px;padding:10px 15px;font-weight:650;background:#f4f6fa;color:#314968;border:1px solid #e1e7ef}
+/* V11.1 — distinct full-section outer colour environments; navigation remains untouched. */
+#app{background:#f4f6fb;transition:background .35s ease}
+main{position:relative;isolation:isolate;transition:background .35s ease,box-shadow .35s ease;border-radius:0 0 26px 26px}
+body[data-section="home"] #app{background:#e8edf5}
+body[data-section="home"] main{background:linear-gradient(155deg,#e8edf7 0%,#dce5f2 52%,#edf0f6 100%)}
+body[data-section="location"] #app{background:#f0e5d6}
+body[data-section="location"] main{background:linear-gradient(155deg,#f4e9da 0%,#ead8bf 52%,#f7efe4 100%)}
+body[data-section="festivals"] #app{background:#dcece3}
+body[data-section="festivals"] main{background:linear-gradient(155deg,#e1f0e6 0%,#cfe5d8 52%,#eaf4ed 100%)}
+body[data-section="numerology"] #app{background:#e6e2f3}
+body[data-section="numerology"] main{background:linear-gradient(155deg,#ebe8f7 0%,#dcd7ee 52%,#f0eef8 100%)}
+body[data-section="astrology"] #app{background:#dedff1}
+body[data-section="astrology"] main{background:linear-gradient(155deg,#e5e5f5 0%,#d1d2eb 52%,#eeedf8 100%)}
+body[data-section="kundali"] #app{background:#f0e1dc}
+body[data-section="kundali"] main{background:linear-gradient(155deg,#f5e9e4 0%,#ead3ca 52%,#f8efeb 100%)}
+body[data-section="ai"] #app{background:#dce7f1}
+body[data-section="ai"] main{background:linear-gradient(155deg,#e5edf5 0%,#d2e0ed 52%,#edf3f8 100%)}
+body[data-section] main>.section.active{padding:2px 0 8px}
+@media(prefers-reduced-motion:reduce){#app,main{transition:none}}
+
 /* Home / calendar: editorial calendar panel and distinct daily-details surface */
 #home .card:first-child{background:linear-gradient(155deg,#fff 0%,#f8faff 100%)}
 #home .calendar-head{padding:12px 13px;border-radius:16px;background:#f1f5fb;border:1px solid #e5ebf4}
@@ -473,7 +493,7 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 <button data-section="kundali" onclick="showSection('kundali')"><span>💍</span><span data-i18n="navKundali">Marriage Kundali</span></button>
 <button data-section="ai" onclick="showSection('ai')"><span>✨</span><span data-i18n="navAI">AI Assistance</span></button>
 </nav>
-<footer>✦ Sri Telugu Panchangam · Royal Edition V11.0 · Section Redesign ✦</footer>
+<footer>✦ Sri Telugu Panchangam · Royal Edition V11.1 · Section Colour Edition ✦</footer>
 </div>
 
 <script>
@@ -695,6 +715,7 @@ function toggleLanguage(){setLanguage(lang==="te"?"en":"te")}
 const SECTION_ORDER=["home","location","festivals","numerology","astrology","kundali","ai"];
 function showSection(id){
 if(!SECTION_ORDER.includes(id))return;
+document.body.dataset.section=id;
 document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===id));
 document.querySelectorAll("#mainNav button").forEach(x=>{
 const active=x.dataset.section===id;
