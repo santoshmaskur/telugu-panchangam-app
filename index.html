@@ -6,8 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102D58">
 <link rel="manifest" href="./manifest.json">
-<link rel="modulepreload" href="./astro-engine.js">
-<title>Sri Telugu Panchangam | Royal Edition V9</title>
+<title>Sri Telugu Panchangam | Royal Edition V10</title>
 
 <style>
 :root{
@@ -115,6 +114,18 @@ select,input[type="date"]{width:100%;padding:12px;border:1px solid var(--border)
 .festival-date b{display:block;font-size:20px;color:var(--blue)}
 .festival-name{font-weight:bold;color:var(--blue);font-size:14px}
 .festival-meta{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.6}
+
+
+/* V10 Numerology remedies and section language control */
+.section-toolbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 12px}
+.section-language{width:auto;min-width:112px;margin:0;padding:7px 28px 7px 10px;border:1px solid #D5AD55;border-radius:18px;background:#fff;color:#102D58;font-size:12px;font-weight:700}
+.num-intro{background:linear-gradient(145deg,#fff,#F8F0DE);border:1px solid #E7D5AB;border-radius:13px;padding:14px;margin:12px 0}
+.num-intro h3{margin:0 0 6px;color:var(--blue);font-size:17px}.num-intro p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.num-field{margin:12px 0}.num-field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.num-field input{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--blue)}
+.num-result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.num-number-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.num-number{background:#F3F6FA;border:1px solid var(--border);border-radius:12px;padding:12px;min-width:0}.num-number b{display:block;color:#A77B2D;font-size:25px}.num-number strong{display:block;color:var(--blue);font-size:12px;margin:3px 0}.num-number p{font-size:11px;color:var(--muted);line-height:1.6;margin:5px 0 0}
+.num-gem-card{border:1px solid #E7D5AB;background:linear-gradient(145deg,#fff,#FBF6EA);border-radius:14px;padding:14px;margin:12px 0}.num-gem-top{display:flex;align-items:center;gap:12px}.num-gem-symbol{width:48px;height:48px;display:grid;place-items:center;flex:0 0 48px;border-radius:50%;background:#F4E7C8;color:#8A6425;font-size:23px}.num-gem-card h4{margin:0;color:var(--blue);font-size:15px}.num-gem-card .num-sub{font-size:11px;color:var(--muted);margin-top:4px}.num-gem-card p,.num-gem-card li{font-size:12px;line-height:1.75;color:#425570}.num-gem-card ul{padding-left:19px;margin:8px 0}.num-caution{background:#FFF6E8;border:1px solid #E8D4A9;border-radius:10px;padding:11px;color:#765D2D;font-size:11px;line-height:1.75;margin-top:12px}.num-disclaimer{font-size:11px;color:var(--muted);line-height:1.75;margin-top:12px}
+@media(max-width:390px){.num-number-grid{grid-template-columns:1fr}.num-gem-top{align-items:flex-start}}
 
 /* Royal bottom navigation */
 nav{
@@ -289,17 +300,18 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 </div>
 </section>
 
-<!-- V9 Advanced Numerology -->
+<!-- V10 Advanced Numerology -->
 <section id="numerology" class="section">
 <div class="card">
+<div class="section-toolbar"><label for="numerologyLanguage" class="field-label" style="margin:0">🌐</label><select id="numerologyLanguage" class="section-language" aria-label="Numerology language" onchange="setNumerologyLanguage(this.value)"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="mr">मराठी</option></select></div>
 <button class="feature-back" onclick="backHome()">← Back to Home</button>
-<h3 class="card-heading">🔢 Advanced Numerology</h3>
-<div class="v9-intro"><h3>Your numbers, explained clearly</h3><p>Explore your core birth-date and name numbers using the Pythagorean numerology method. This is a traditional belief system for reflection, not a scientific prediction.</p></div>
-<div class="v9-field"><label class="field-label" for="numerologyName">Full birth name (as commonly written)</label><input id="numerologyName" type="text" maxlength="80" autocomplete="name" placeholder="Enter your full name"></div>
-<div class="v9-field"><label class="field-label" for="numerologyDob">Date of birth</label><input type="date" id="numerologyDob"></div>
-<button class="gold-btn v9-action" onclick="calculateNumerology()">Calculate My Numbers</button>
-<div id="numerologyResult" class="v9-result" hidden></div>
-<p class="v9-note">Method: Pythagorean letter values (A=1 through I=9, repeating), with master numbers 11, 22 and 33 retained where applicable. Name spelling changes name-based results. Numerology interpretations are cultural/spiritual beliefs, not evidence-based forecasts or guarantees.</p>
+<h3 class="card-heading">🔢 <span id="numHeading">Advanced Numerology</span></h3>
+<div class="num-intro"><h3 id="numIntroTitle">Your numbers, with practical traditional guidance</h3><p id="numIntroText">Calculate your core numbers and explore traditional gemstone, colour and day associations. These are cultural beliefs for personal interest, not guaranteed outcomes.</p></div>
+<div class="num-field"><label id="numNameLabel" for="numerologyName">Full birth name (Latin/English spelling)</label><input id="numerologyName" type="text" maxlength="80" autocomplete="name" placeholder="Enter the name in English letters"></div>
+<div class="num-field"><label id="numDobLabel" for="numerologyDob">Date of birth</label><input type="date" id="numerologyDob"></div>
+<button class="gold-btn v9-action" id="numCalculateButton" onclick="calculateNumerology()">Calculate My Numbers</button>
+<div id="numerologyResult" class="v9-result" hidden aria-live="polite"></div>
+<p class="num-disclaimer" id="numMethodNote">Method: Pythagorean letter values (A=1 through I=9, repeating), retaining master numbers 11, 22 and 33 where applicable. Name-based calculations use Latin letters; enter a consistent English transliteration. Gemstone associations shown here follow one traditional Indian number–planet mapping and vary across traditions.</p>
 </div>
 </section>
 
@@ -364,7 +376,7 @@ style="display:block;width:100%;max-width:300px;margin:14px auto 0">⬇ Install 
 <button data-section="kundali" onclick="showSection('kundali')"><span>💍</span><span data-i18n="navKundali">Marriage Kundali</span></button>
 <button data-section="ai" onclick="showSection('ai')"><span>✨</span><span data-i18n="navAI">AI Assistance</span></button>
 </nav>
-<footer>✦ Sri Telugu Panchangam · Royal Edition V9 ✦</footer>
+<footer>✦ Sri Telugu Panchangam · Royal Edition V10 ✦</footer>
 </div>
 
 <script>
@@ -781,39 +793,48 @@ return `<div class="festival-item"><div class="festival-date"><b>${d.getDate()}<
 }).join("")+`<p class="info">${esc(t("festivalSource"))}</p>`;
 }
 
-/* V9 Pythagorean numerology */
-function reduceNumber(n){
- n=Math.abs(Math.round(Number(n)||0));
- while(n>9&&![11,22,33].includes(n)) n=String(n).split("").reduce((a,b)=>a+Number(b),0);
- return n;
-}
+/* V10 multilingual numerology and traditional gemstone guidance */
+const NUM_LANGS={
+ en:{heading:"Advanced Numerology",introTitle:"Your numbers, with practical traditional guidance",introText:"Calculate your core numbers and explore traditional gemstone, colour and day associations. These are cultural beliefs for personal interest, not guaranteed outcomes.",name:"Full birth name (Latin/English spelling)",namePh:"Enter the name in English letters",dob:"Date of birth",calc:"Calculate My Numbers",profile:"Your Pythagorean Numerology Profile",life:"Life Path",birthday:"Birthday",personal:"Personal Year",expression:"Expression / Destiny",soul:"Soul Urge",personality:"Personality",maturity:"Maturity",strength:"Traditional theme",challenge:"Reflection point",gemTitle:"Traditional gemstone association",planet:"Planetary association",benefits:"Traditional symbolic themes",use:"Traditional wearing customs",alternatives:"Alternative associations",caution:"Important precautions",day:"Traditional day",metal:"Traditional metal",finger:"Traditional finger",colour:"Traditional colours",gemDisclaimer:"Gemstones are not proven to change luck, health, relationships or finances. Expensive or potent stones such as blue sapphire, cat’s eye, hessonite, ruby, coral and yellow sapphire should not be prescribed from numerology alone. Consult a qualified practitioner if you follow this tradition; never replace medical, financial or professional advice.",method:"Method: Pythagorean letter values (A=1 through I=9, repeating), retaining master numbers 11, 22 and 33 where applicable. Name-based calculations use Latin letters; enter a consistent English transliteration. Gemstone associations shown here follow one traditional Indian number–planet mapping and vary across traditions.",badDate:"Please select a valid date of birth.",badName:"For name-based numbers, enter the name using English/Latin letters. Date-based numbers can still be calculated without a name.",dateLabel:"Date of birth",addName:"Add your name in English letters to calculate the four name-based numbers.",
+ meanings:{1:["Initiative and independence","Reflect on patience and collaboration."],2:["Cooperation and diplomacy","Reflect on confidence and clear boundaries."],3:["Creativity and communication","Reflect on focus and follow-through."],4:["Structure and persistence","Reflect on flexibility."],5:["Adaptability and curiosity","Reflect on consistency."],6:["Care and responsibility","Reflect on healthy boundaries."],7:["Reflection and learning","Reflect on connection and action."],8:["Organisation and ambition","Reflect on balance and fairness."],9:["Compassion and broad perspective","Reflect on sustainable giving."],11:["Inspiration and sensitivity","Ground ideas in practical routines."],22:["Long-range planning and building","Break large goals into manageable steps."],33:["Service and compassionate guidance","Keep healthy boundaries."]}},
+ te:{heading:"అధునాతన సంఖ్యాశాస్త్రం",introTitle:"మీ సంఖ్యలు – సంప్రదాయ మార్గదర్శకంతో",introText:"మీ ప్రధాన సంఖ్యలను లెక్కించి, సంప్రదాయ రత్నాలు, రంగులు, రోజుల అనుబంధాలను తెలుసుకోండి. ఇవి వ్యక్తిగత ఆసక్తి కోసం మాత్రమే; హామీ ఫలితాలు కావు.",name:"పూర్తి పేరు (ఆంగ్ల అక్షరాల్లో)",namePh:"పేరును ఆంగ్ల అక్షరాల్లో నమోదు చేయండి",dob:"పుట్టిన తేదీ",calc:"నా సంఖ్యలను లెక్కించండి",profile:"మీ పైథాగరియన్ సంఖ్యాశాస్త్ర వివరాలు",life:"జీవిత మార్గ సంఖ్య",birthday:"పుట్టిన రోజు సంఖ్య",personal:"వ్యక్తిగత సంవత్సరం",expression:"వ్యక్తీకరణ / విధి సంఖ్య",soul:"ఆత్మ కోరిక సంఖ్య",personality:"వ్యక్తిత్వ సంఖ్య",maturity:"పరిపక్వత సంఖ్య",strength:"సంప్రదాయ లక్షణం",challenge:"ఆత్మపరిశీలన అంశం",gemTitle:"సంప్రదాయ రత్న అనుబంధం",planet:"గ్రహ అనుబంధం",benefits:"సంప్రదాయ సంకేతార్థాలు",use:"ధరించే సంప్రదాయ పద్ధతులు",alternatives:"ప్రత్యామ్నాయ అనుబంధాలు",caution:"ముఖ్య జాగ్రత్తలు",day:"సంప్రదాయ రోజు",metal:"సంప్రదాయ లోహం",finger:"సంప్రదాయ వేలు",colour:"సంప్రదాయ రంగులు",gemDisclaimer:"రత్నాలు అదృష్టం, ఆరోగ్యం, సంబంధాలు లేదా ఆర్థిక పరిస్థితిని మార్చుతాయని శాస్త్రీయ ఆధారం లేదు. నీలమణి, వైడూర్యం, గోమేధికం, కెంపు, పగడం, పుష్యరాగం వంటి రత్నాలను సంఖ్య ఆధారంగా మాత్రమే ధరించమని సూచించరాదు. వైద్య లేదా ఆర్థిక సలహాకు బదులుగా వీటిని ఉపయోగించవద్దు.",method:"విధానం: పైథాగరియన్ అక్షర విలువలు (A=1 నుంచి I=9 వరకు పునరావృతం); 11, 22, 33 మాస్టర్ సంఖ్యలను సాధ్యమైన చోట అలాగే ఉంచుతాం. పేరు ఆధారిత లెక్కలకు లాటిన్/ఆంగ్ల అక్షరాలు అవసరం. రత్న అనుబంధాలు ఒక భారతీయ సంప్రదాయ సంఖ్య–గ్రహ పద్ధతిని అనుసరిస్తాయి; సంప్రదాయాలవారీగా మారవచ్చు.",badDate:"దయచేసి సరైన పుట్టిన తేదీని ఎంచుకోండి.",badName:"పేరు ఆధారిత సంఖ్యల కోసం పేరును ఆంగ్ల అక్షరాల్లో నమోదు చేయండి. పేరు లేకుండానే పుట్టిన తేదీ ఆధారిత సంఖ్యలు లెక్కించవచ్చు.",dateLabel:"పుట్టిన తేదీ",addName:"పేరు ఆధారిత నాలుగు సంఖ్యల కోసం మీ పేరును ఆంగ్ల అక్షరాల్లో నమోదు చేయండి.",
+ meanings:{1:["స్వతంత్ర ఆలోచన, ముందడుగు","ఓర్పు, సహకారంపై ఆలోచించండి."],2:["సహకారం, దౌత్యం","ఆత్మవిశ్వాసం, స్పష్టమైన హద్దులపై ఆలోచించండి."],3:["సృజనాత్మకత, సంభాషణ","ఏకాగ్రత, పనిని పూర్తిచేయడంపై దృష్టి పెట్టండి."],4:["క్రమశిక్షణ, పట్టుదల","మార్పులకు అనుగుణంగా ఉండండి."],5:["అనుకూలత, ఆసక్తి","స్థిరత్వాన్ని పెంపొందించండి."],6:["బాధ్యత, పరిరక్షణ","వ్యక్తిగత హద్దులను కాపాడండి."],7:["ఆలోచన, అభ్యాసం","ఇతరులతో అనుసంధానం పెంచండి."],8:["నిర్వహణ, లక్ష్యసాధన","సమతుల్యత, న్యాయంపై దృష్టి పెట్టండి."],9:["కరుణ, విశాల దృక్పథం","సుస్థిరంగా సహాయం చేయండి."],11:["ప్రేరణ, సున్నితత్వం","ఆలోచనలను ఆచరణలో పెట్టండి."],22:["దీర్ఘకాల ప్రణాళిక","పెద్ద లక్ష్యాలను చిన్న దశలుగా విభజించండి."],33:["సేవ, మార్గదర్శనం","ఆరోగ్యకరమైన హద్దులు ఉంచండి."]}},
+ hi:{heading:"उन्नत अंक ज्योतिष",introTitle:"आपके अंक और पारंपरिक मार्गदर्शन",introText:"अपने मुख्य अंकों की गणना करें और पारंपरिक रत्न, रंग तथा दिनों से जुड़े अर्थ जानें। ये सांस्कृतिक मान्यताएँ हैं, निश्चित परिणाम नहीं।",name:"पूरा जन्म नाम (अंग्रेज़ी अक्षरों में)",namePh:"नाम अंग्रेज़ी अक्षरों में लिखें",dob:"जन्म तिथि",calc:"मेरे अंक गणना करें",profile:"आपकी पाइथागोरियन अंक ज्योतिष प्रोफ़ाइल",life:"जीवन पथ",birthday:"जन्म दिवस",personal:"व्यक्तिगत वर्ष",expression:"अभिव्यक्ति / भाग्य अंक",soul:"आत्मिक इच्छा",personality:"व्यक्तित्व अंक",maturity:"परिपक्वता अंक",strength:"पारंपरिक विषय",challenge:"आत्मचिंतन बिंदु",gemTitle:"पारंपरिक रत्न संबंध",planet:"ग्रह संबंध",benefits:"पारंपरिक प्रतीकात्मक अर्थ",use:"पारंपरिक धारण विधि",alternatives:"वैकल्पिक संबंध",caution:"महत्वपूर्ण सावधानियाँ",day:"पारंपरिक दिन",metal:"पारंपरिक धातु",finger:"पारंपरिक उंगली",colour:"पारंपरिक रंग",gemDisclaimer:"रत्नों से भाग्य, स्वास्थ्य, संबंध या आर्थिक स्थिति बदलने का वैज्ञानिक प्रमाण नहीं है। नीलम, लहसुनिया, गोमेद, माणिक, मूंगा और पुखराज जैसे रत्न केवल अंक के आधार पर न पहनें। इन्हें चिकित्सा या वित्तीय सलाह का विकल्प न मानें।",method:"विधि: पाइथागोरियन अक्षर मान (A=1 से I=9, फिर दोहराव); जहाँ लागू हो 11, 22 और 33 मास्टर अंक रखे जाते हैं। नाम की गणना के लिए लैटिन/अंग्रेज़ी अक्षर उपयोग करें। रत्न संबंध एक पारंपरिक भारतीय अंक–ग्रह पद्धति पर आधारित हैं और परंपराओं में भिन्न हो सकते हैं।",badDate:"कृपया जन्म की सही तिथि चुनें।",badName:"नाम आधारित अंकों के लिए नाम अंग्रेज़ी अक्षरों में लिखें। नाम के बिना जन्मतिथि आधारित अंक निकाले जा सकते हैं।",dateLabel:"जन्म तिथि",addName:"नाम आधारित चार अंक निकालने के लिए अपना नाम अंग्रेज़ी अक्षरों में लिखें।",meanings:{1:["पहल और स्वतंत्रता","धैर्य और सहयोग पर विचार करें।"],2:["सहयोग और कूटनीति","आत्मविश्वास और स्पष्ट सीमाओं पर विचार करें।"],3:["रचनात्मकता और संवाद","एकाग्रता बनाए रखें।"],4:["अनुशासन और दृढ़ता","लचीलेपन पर ध्यान दें।"],5:["अनुकूलन और जिज्ञासा","निरंतरता बनाए रखें।"],6:["देखभाल और जिम्मेदारी","स्वस्थ सीमाएँ रखें।"],7:["चिंतन और सीखना","दूसरों से जुड़ाव बनाए रखें।"],8:["प्रबंधन और महत्वाकांक्षा","संतुलन और निष्पक्षता रखें।"],9:["करुणा और व्यापक दृष्टि","अपनी ऊर्जा का संतुलित उपयोग करें।"],11:["प्रेरणा और संवेदनशीलता","विचारों को व्यवहार में लाएँ।"],22:["दीर्घकालीन निर्माण","बड़े लक्ष्य छोटे चरणों में बाँटें।"],33:["सेवा और करुणामय मार्गदर्शन","स्वस्थ सीमाएँ बनाए रखें।"]}},
+ ta:{heading:"மேம்பட்ட எண் கணிதம்",introTitle:"உங்கள் எண்களும் பாரம்பரிய வழிகாட்டுதலும்",introText:"முக்கிய எண்களைக் கணக்கிட்டு, பாரம்பரிய ரத்தினம், நிறம், நாள் தொடர்புகளை அறியுங்கள். இவை பண்பாட்டு நம்பிக்கைகள்; உறுதியான பலன்கள் அல்ல.",name:"முழுப் பிறப்புப் பெயர் (ஆங்கில எழுத்துகளில்)",namePh:"பெயரை ஆங்கில எழுத்துகளில் உள்ளிடவும்",dob:"பிறந்த தேதி",calc:"என் எண்களைக் கணக்கிடு",profile:"உங்கள் பைதகோரிய எண் கணித விவரம்",life:"வாழ்க்கைப் பாதை",birthday:"பிறந்த நாள்",personal:"தனிப்பட்ட ஆண்டு",expression:"வெளிப்பாடு / விதி எண்",soul:"உள்ளார்ந்த விருப்பம்",personality:"ஆளுமை எண்",maturity:"முதிர்ச்சி எண்",strength:"பாரம்பரிய கருப்பொருள்",challenge:"சுயபரிசீலனை",gemTitle:"பாரம்பரிய ரத்தினத் தொடர்பு",planet:"கிரகத் தொடர்பு",benefits:"பாரம்பரிய குறியீட்டு அர்த்தங்கள்",use:"பாரம்பரியமாக அணியும் முறை",alternatives:"மாற்றுத் தொடர்புகள்",caution:"முக்கிய எச்சரிக்கைகள்",day:"பாரம்பரிய நாள்",metal:"பாரம்பரிய உலோகம்",finger:"பாரம்பரிய விரல்",colour:"பாரம்பரிய நிறங்கள்",gemDisclaimer:"ரத்தினங்கள் அதிர்ஷ்டம், உடல்நலம், உறவுகள் அல்லது பணநிலையை மாற்றும் என்பதற்கு அறிவியல் ஆதாரம் இல்லை. நீலம், வைடூரியம், கோமேதகம், மாணிக்கம், பவளம், புஷ்பராகம் போன்றவற்றை எண் மட்டும் கொண்டு அணிய வேண்டாம். மருத்துவ அல்லது நிதி ஆலோசனைக்கு மாற்றாக இதைப் பயன்படுத்த வேண்டாம்.",method:"முறை: பைதகோரிய எழுத்து மதிப்புகள் (A=1 முதல் I=9 வரை மீண்டும்); பொருந்தும் இடங்களில் 11, 22, 33 முதன்மை எண்களாக வைக்கப்படும். பெயர் கணக்கீட்டிற்கு லத்தீன்/ஆங்கில எழுத்துகளைப் பயன்படுத்தவும். ரத்தினத் தொடர்புகள் ஒரு இந்திய பாரம்பரிய எண்–கிரக முறையைப் பின்பற்றுகின்றன; மரபுகளுக்கு ஏற்ப மாறலாம்.",badDate:"சரியான பிறந்த தேதியைத் தேர்ந்தெடுக்கவும்.",badName:"பெயர் சார்ந்த எண்களுக்கு ஆங்கில எழுத்துகளில் பெயரை உள்ளிடவும். பெயர் இல்லாமலும் பிறந்த தேதி சார்ந்த எண்களைக் கணக்கிடலாம்.",dateLabel:"பிறந்த தேதி",addName:"பெயர் சார்ந்த நான்கு எண்களைக் கணக்கிட ஆங்கில எழுத்துகளில் பெயரை உள்ளிடவும்.",meanings:{1:["முன்முயற்சி மற்றும் சுயநிலை","பொறுமை மற்றும் ஒத்துழைப்பைப் பரிசீலிக்கவும்."],2:["ஒத்துழைப்பு மற்றும் நய diplomacy","தன்னம்பிக்கை மற்றும் எல்லைகளைப் பரிசீலிக்கவும்."],3:["படைப்பாற்றல் மற்றும் தொடர்பு","கவனத்தை நிலைநிறுத்தவும்."],4:["ஒழுங்கு மற்றும் விடாமுயற்சி","நெகிழ்வுத்தன்மையை வளர்க்கவும்."],5:["மாற்றத்திறன் மற்றும் ஆர்வம்","தொடர்ச்சியைப் பேணவும்."],6:["அக்கறை மற்றும் பொறுப்பு","ஆரோக்கியமான எல்லைகளைப் பேணவும்."],7:["சிந்தனை மற்றும் கற்றல்","மற்றவர்களுடன் தொடர்பைப் பேணவும்."],8:["நிர்வாகம் மற்றும் இலக்கு","சமநிலை மற்றும் நியாயத்தைப் பேணவும்."],9:["கருணை மற்றும் பரந்த பார்வை","உதவியில் சமநிலையைப் பேணவும்."],11:["உத்வேகம் மற்றும் உணர்திறன்","கருத்துகளைச் செயல்படுத்தவும்."],22:["நீண்டகாலத் திட்டமிடல்","பெரிய இலக்குகளைச் சிறு படிகளாக்கவும்."],33:["சேவை மற்றும் கருணை வழிகாட்டுதல்","ஆரோக்கியமான எல்லைகளைப் பேணவும்."]}},
+ mr:{heading:"प्रगत अंकशास्त्र",introTitle:"तुमचे अंक आणि पारंपरिक मार्गदर्शन",introText:"मुख्य अंक मोजा आणि पारंपरिक रत्न, रंग व दिवस यांच्याशी संबंधित अर्थ जाणून घ्या. या सांस्कृतिक श्रद्धा आहेत; हमखास परिणाम नाहीत.",name:"पूर्ण जन्मनाव (इंग्रजी अक्षरांत)",namePh:"नाव इंग्रजी अक्षरांत लिहा",dob:"जन्मतारीख",calc:"माझे अंक मोजा",profile:"तुमची पायथागोरियन अंकशास्त्र माहिती",life:"जीवनमार्ग",birthday:"जन्मदिनांक अंक",personal:"वैयक्तिक वर्ष",expression:"अभिव्यक्ती / भाग्य अंक",soul:"आत्मिक इच्छा",personality:"व्यक्तिमत्त्व अंक",maturity:"परिपक्वता अंक",strength:"पारंपरिक विषय",challenge:"आत्मपरीक्षणाचा मुद्दा",gemTitle:"पारंपरिक रत्न संबंध",planet:"ग्रह संबंध",benefits:"पारंपरिक प्रतीकात्मक अर्थ",use:"पारंपरिक धारण पद्धत",alternatives:"पर्यायी संबंध",caution:"महत्त्वाच्या सूचना",day:"पारंपरिक वार",metal:"पारंपरिक धातू",finger:"पारंपरिक बोट",colour:"पारंपरिक रंग",gemDisclaimer:"रत्नांमुळे नशीब, आरोग्य, नाती किंवा आर्थिक स्थिती बदलते याचा वैज्ञानिक पुरावा नाही. नीलम, वैडूर्य, गोमेद, माणिक, प्रवाळ आणि पुष्कराज यांसारखी रत्ने केवळ अंकावरून धारण करू नयेत. वैद्यकीय किंवा आर्थिक सल्ल्याऐवजी यांचा वापर करू नका.",method:"पद्धत: पायथागोरियन अक्षरमूल्ये (A=1 ते I=9, पुन्हा क्रम); लागू ठिकाणी 11, 22 आणि 33 मास्टर अंक ठेवले जातात. नावाच्या गणनेसाठी लॅटिन/इंग्रजी अक्षरे वापरा. रत्न संबंध एका पारंपरिक भारतीय अंक–ग्रह पद्धतीवर आधारित आहेत आणि परंपरेनुसार बदलू शकतात.",badDate:"कृपया योग्य जन्मतारीख निवडा.",badName:"नावावर आधारित अंकांसाठी नाव इंग्रजी अक्षरांत लिहा. नावाशिवाय जन्मतारखेवर आधारित अंक मोजता येतात.",dateLabel:"जन्मतारीख",addName:"नावावर आधारित चार अंक मोजण्यासाठी नाव इंग्रजी अक्षरांत लिहा.",meanings:{1:["पुढाकार आणि स्वावलंबन","संयम आणि सहकार्याचा विचार करा."],2:["सहकार्य आणि मुत्सद्देगिरी","आत्मविश्वास आणि स्पष्ट मर्यादा ठेवा."],3:["सर्जनशीलता आणि संवाद","एकाग्रता वाढवा."],4:["शिस्त आणि चिकाटी","लवचिकतेचा विचार करा."],5:["अनुकूलता आणि जिज्ञासा","सातत्य राखा."],6:["काळजी आणि जबाबदारी","निरोगी मर्यादा ठेवा."],7:["चिंतन आणि शिकणे","इतरांशी जोडलेले राहा."],8:["व्यवस्थापन आणि महत्त्वाकांक्षा","समतोल आणि न्याय राखा."],9:["करुणा आणि व्यापक दृष्टी","मदत करताना समतोल ठेवा."],11:["प्रेरणा आणि संवेदनशीलता","कल्पना कृतीत आणा."],22:["दीर्घकालीन नियोजन","मोठी उद्दिष्टे छोट्या टप्प्यांत विभागा."],33:["सेवा आणि करुणामय मार्गदर्शन","निरोगी मर्यादा ठेवा."]}}
+};
+const GEM_GUIDE={
+ 1:{stone:"Ruby (Manik)",planet:"Sun",alt:"Red garnet; use colour symbolism rather than a substitute gem",day:"Sunday",metal:"Gold (traditional) ",finger:"Ring finger (traditional customs vary)",colours:"Gold, saffron, warm red",theme:"Leadership, confidence and initiative",wear:"Some traditions describe a ring or pendant. No universal weight, setting or wearing rule applies."},
+ 2:{stone:"Pearl (Moti)",planet:"Moon",alt:"Moonstone or a white shell/pearl-coloured accessory as a symbolic option",day:"Monday",metal:"Silver",finger:"Little finger (some traditions) or pendant",colours:"White, cream, silver",theme:"Calmness, receptivity and emotional reflection",wear:"Traditionally worn as a ring or pendant; customs differ by lineage."},
+ 3:{stone:"Yellow Sapphire (Pukhraj)",planet:"Jupiter",alt:"Yellow citrine or yellow topaz as a lower-cost colour association, not an equivalent",day:"Thursday",metal:"Gold",finger:"Index finger (traditional) or pendant",colours:"Yellow, saffron",theme:"Learning, wisdom and growth",wear:"Traditional descriptions mention a ring or pendant; verify suitability and authenticity."},
+ 4:{stone:"Hessonite (Gomed)",planet:"Rahu",alt:"Smoky quartz as a symbolic colour alternative",day:"Saturday (in some traditions)",metal:"Silver or mixed metals (traditions vary)",finger:"Middle finger (some traditions) or pendant",colours:"Smoky brown, grey",theme:"Grounding, unconventional thinking and focus",wear:"Rahu-related gemstone rules vary considerably; do not self-prescribe hessonite."},
+ 5:{stone:"Emerald (Panna)",planet:"Mercury",alt:"Green onyx or peridot as a symbolic colour alternative",day:"Wednesday",metal:"Gold or silver (traditions vary)",finger:"Little finger (traditional) or pendant",colours:"Green",theme:"Communication, learning and adaptability",wear:"Traditionally described as a ring or pendant; check stone quality and personal suitability."},
+ 6:{stone:"Diamond (Heera)",planet:"Venus",alt:"White sapphire or opal in some traditions; not guaranteed equivalents",day:"Friday",metal:"Silver, white gold or platinum",finger:"Middle or ring finger (customs vary) or pendant",colours:"White, pastel shades, rose",theme:"Harmony, beauty and relationships",wear:"Diamond is costly; do not buy or wear it expecting financial or relationship outcomes."},
+ 7:{stone:"Cat’s Eye (Lehsunia)",planet:"Ketu",alt:"Labradorite as a symbolic visual alternative",day:"Tuesday or Thursday (traditions vary)",metal:"Silver (some traditions)",finger:"Middle finger (some traditions) or pendant",colours:"Grey, smoky, muted green",theme:"Introspection, detachment and spiritual inquiry",wear:"Ketu-related gemstone rules vary; cat’s eye should not be self-prescribed."},
+ 8:{stone:"Blue Sapphire (Neelam)",planet:"Saturn",alt:"Iolite or a blue-coloured accessory as a symbolic option, not an equivalent",day:"Saturday",metal:"Silver, white gold or steel (customs vary)",finger:"Middle finger (traditional) or pendant",colours:"Navy blue, indigo, charcoal",theme:"Discipline, patience and responsibility",wear:"Blue sapphire is traditionally treated with particular caution. Do not self-prescribe or spend heavily based on a number."},
+ 9:{stone:"Red Coral (Moonga)",planet:"Mars",alt:"Carnelian or red jasper as a symbolic colour alternative",day:"Tuesday",metal:"Gold or copper (traditions vary)",finger:"Ring finger (traditional) or pendant",colours:"Red, coral, rust",theme:"Courage, energy and decisive action",wear:"Traditionally described as a ring or pendant; avoid assuming it changes health, conflict or success."}
+};
+let numerologyLanguage=localStorage.getItem("panchang-num-lang")||"en";
+function nT(key){return (NUM_LANGS[numerologyLanguage]||NUM_LANGS.en)[key]||NUM_LANGS.en[key]||key}
+function setNumerologyLanguage(code){if(!NUM_LANGS[code])code="en";numerologyLanguage=code;localStorage.setItem("panchang-num-lang",code);applyNumerologyLanguage();if(!document.getElementById("numerologyResult").hidden)calculateNumerology(true)}
+function applyNumerologyLanguage(){const d=NUM_LANGS[numerologyLanguage];const map={numHeading:d.heading,numIntroTitle:d.introTitle,numIntroText:d.introText,numNameLabel:d.name,numDobLabel:d.dob,numCalculateButton:d.calc,numMethodNote:d.method};for(const [id,v] of Object.entries(map)){const el=document.getElementById(id);if(el)el.textContent=v}document.getElementById("numerologyName").placeholder=d.namePh;document.getElementById("numerologyLanguage").value=numerologyLanguage;document.getElementById("numerologyName").setAttribute("aria-label",d.name);document.getElementById("numerologyDob").setAttribute("aria-label",d.dob)}
+function reduceNumber(n){n=Math.abs(Math.round(Number(n)||0));while(n>9&&![11,22,33].includes(n))n=String(n).split("").reduce((a,b)=>a+Number(b),0);return n}
 function pythagoreanValue(ch){const c=ch.toUpperCase().charCodeAt(0);return c>=65&&c<=90?((c-65)%9)+1:0}
-function nameNumber(name,kind){
- const letters=(name.toUpperCase().match(/[A-Z]/g)||[]);
- const vowels=letters.filter(c=>"AEIOU".includes(c));
- const chosen=kind==="soul"?vowels:kind==="personality"?letters.filter(c=>!"AEIOU".includes(c)):letters;
- return reduceNumber(chosen.reduce((sum,c)=>sum+pythagoreanValue(c),0));
+function nameNumber(name,kind){const letters=(name.toUpperCase().match(/[A-Z]/g)||[]);const vowels=letters.filter(c=>"AEIOU".includes(c));const chosen=kind==="soul"?vowels:kind==="personality"?letters.filter(c=>!"AEIOU".includes(c)):letters;return reduceNumber(chosen.reduce((sum,c)=>sum+pythagoreanValue(c),0))}
+function calculateNumerology(repaint=false){
+ const value=document.getElementById("numerologyDob").value,name=document.getElementById("numerologyName").value.trim(),box=document.getElementById("numerologyResult"),d=NUM_LANGS[numerologyLanguage]||NUM_LANGS.en;
+ if(!value){alert(d.badDate);return}
+ const [y,m,day]=value.split("-").map(Number),birth=new Date(y,m-1,day);
+ if(birth>new Date()||y<1900||birth.getFullYear()!==y||birth.getMonth()!==m-1||birth.getDate()!==day){alert(d.badDate);return}
+ if(name&&!/[A-Za-z]/.test(name)){alert(d.badName);return}
+ const life=reduceNumber(reduceNumber(m)+reduceNumber(day)+reduceNumber(y)),birthday=reduceNumber(day),universalYear=reduceNumber(String(new Date().getFullYear()).split("").reduce((a,b)=>a+Number(b),0)),personalYear=reduceNumber(reduceNumber(m)+reduceNumber(day)+universalYear);
+ const expression=name?nameNumber(name,"expression"):null,soul=name?nameNumber(name,"soul"):null,personality=name?nameNumber(name,"personality"):null,maturity=name?reduceNumber(life+expression):null;
+ const card=(label,n)=>{const meaning=d.meanings[n]||d.meanings[reduceNumber(n)]||["Personal reflection","Use this as a reflection prompt."];return `<div class="num-number"><b>${n}</b><strong>${esc(label)}</strong><p>${esc(meaning[0])}</p></div>`};
+ let root=reduceNumber(life);while(root>9)root=String(root).split("").reduce((a,b)=>a+Number(b),0);const g=GEM_GUIDE[root];
+ const gem=`<div class="num-gem-card"><div class="num-gem-top"><div class="num-gem-symbol">✧</div><div><h4>${esc(d.gemTitle)} · ${esc(root)}</h4><div class="num-sub">${esc(d.planet)} · ${esc(g.planet)} | ${esc(g.stone)}</div></div></div><p><strong>${esc(d.benefits)}:</strong> ${esc(g.theme)}.</p><ul><li><strong>${esc(d.alternatives)}:</strong> ${esc(g.alt)}.</li><li><strong>${esc(d.day)}:</strong> ${esc(g.day)}.</li><li><strong>${esc(d.metal)}:</strong> ${esc(g.metal)}.</li><li><strong>${esc(d.finger)}:</strong> ${esc(g.finger)}.</li><li><strong>${esc(d.colour)}:</strong> ${esc(g.colours)}.</li><li><strong>${esc(d.use)}:</strong> ${esc(g.wear)}</li></ul><div class="num-caution"><strong>${esc(d.caution)}:</strong> ${esc(d.gemDisclaimer)}</div></div>`;
+ box.hidden=false;box.innerHTML=`<div class="num-result-head"><h3>${esc(d.profile)}</h3><span class="today-label">${esc(value)}</span></div><div class="num-number-grid">${card(d.life,life)}${card(d.birthday,birthday)}${card(d.personal+" · "+new Date().getFullYear(),personalYear)}${name?card(d.expression,expression)+card(d.soul,soul)+card(d.personality,personality)+card(d.maturity,maturity):""}</div><h4>${esc(d.strength)} · ${life}</h4><p>${esc((d.meanings[life]||d.meanings[root])[0])}</p><h4>${esc(d.challenge)}</h4><p>${esc((d.meanings[life]||d.meanings[root])[1])}</p>${gem}${name?"":`<p class="info">${esc(d.addName)}</p>`}<p class="num-disclaimer">${esc(d.gemDisclaimer)}</p>`;
 }
-function calculateNumerology(){
- const value=document.getElementById("numerologyDob").value;
- const name=document.getElementById("numerologyName").value.trim();
- const box=document.getElementById("numerologyResult");
- if(!value){alert("Please select your date of birth.");return}
- const [y,m,d]=value.split("-").map(Number),birth=new Date(y,m-1,d);
- if(birth>new Date()||y<1900||birth.getFullYear()!==y||birth.getMonth()!==m-1||birth.getDate()!==d){alert("Please enter a valid date of birth.");return}
- const life=reduceNumber(reduceNumber(m)+reduceNumber(d)+reduceNumber(y));
- const birthday=reduceNumber(d);
- const universalYear=reduceNumber(String(new Date().getFullYear()).split("").reduce((a,b)=>a+Number(b),0));
- const personalYear=reduceNumber(reduceNumber(m)+reduceNumber(d)+universalYear);
- const expression=name?nameNumber(name,"expression"):null;
- const soul=name?nameNumber(name,"soul"):null;
- const personality=name?nameNumber(name,"personality"):null;
- const maturity=name?reduceNumber(life+expression):null;
- const meanings={1:["Initiative and independence","Watch for impatience or acting alone."],2:["Cooperation and diplomacy","Watch for over-sensitivity or hesitation."],3:["Creativity and communication","Watch for scattered focus."],4:["Structure and persistence","Watch for rigidity."],5:["Adaptability and curiosity","Watch for restlessness."],6:["Care and responsibility","Watch for taking on too much."],7:["Reflection and learning","Watch for isolation or over-analysis."],8:["Organisation and ambition","Watch for excessive control or material focus."],9:["Compassion and broad perspective","Watch for over-giving or difficulty letting go."],11:["Inspiration and heightened sensitivity","Ground ideas with practical routines."],22:["Long-range planning and building","Break large goals into manageable steps."],33:["Service and compassionate guidance","Keep healthy boundaries."]};
- const card=(label,n)=>`<div class="v9-number"><b>${n}</b><span>${label}</span><p>${(meanings[n]||["Personal reflection","Use this as a prompt for self-reflection."])[0]}</p></div>`;
- box.hidden=false;
- box.innerHTML=`<h3>Your Pythagorean Numerology Profile</h3><p><strong>Date of birth:</strong> ${esc(value)}</p><div class="v9-number-grid">${card("Life Path",life)}${card("Birthday",birthday)}${card("Personal Year · "+new Date().getFullYear(),personalYear)}${name?card("Expression / Destiny",expression)+card("Soul Urge",soul)+card("Personality",personality)+card("Maturity",maturity):""}</div><h4>Reflection prompts</h4><p><strong>Life Path ${life}:</strong> ${(meanings[life]||[])[0]||"A personal reflection number."} ${(meanings[life]||[])[1]||""}</p>${name?`<p><strong>Expression ${expression}:</strong> ${(meanings[expression]||[])[0]||"A name-based reflection number."}</p><p><strong>Soul Urge ${soul}:</strong> traditionally associated with inner motivations.</p><p><strong>Personality ${personality}:</strong> traditionally associated with outward expression.</p><p><strong>Maturity ${maturity}:</strong> calculated from Life Path + Expression.</p>`:"<p>Add your full birth name to calculate Expression, Soul Urge, Personality and Maturity numbers.</p>"}<p class="v9-note">These interpretations are traditional numerology themes, not fixed personality facts or predictions.</p>`;
-}
+applyNumerologyLanguage();
 
 /* Refresh app and check for a new service worker */
 async function refreshApp(){
@@ -932,9 +953,98 @@ main.addEventListener("touchcancel",()=>{startTarget=null},{passive:true});
 init();
 </script>
 
-<script type="module" src="./astro-engine.js"></script>
-
-
+<script type="module">
+/* V9 Vedic astrology engine. MIT-licensed open-ephemeris; timezone lookup uses MIT tz-lookup. */
+let eph=null, tzLookup=null, selectedBirthPlace=null, lastGeoRequest=0;
+const zodiac=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+const nakshatras=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
+const nakLords=["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"];
+const dashaYears={Ketu:7,Venus:20,Sun:6,Moon:10,Mars:7,Rahu:18,Jupiter:16,Saturn:19,Mercury:17};
+const planets=[ ["Sun","SE_SUN"],["Moon","SE_MOON"],["Mars","SE_MARS"],["Mercury","SE_MERCURY"],["Jupiter","SE_JUPITER"],["Venus","SE_VENUS"],["Saturn","SE_SATURN"],["Rahu","SE_TRUE_NODE"] ];
+const byId=id=>document.getElementById(id);
+function escV(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadAstroEngine(){
+ if(eph&&tzLookup)return;
+ const [e,t]=await Promise.all([import("https://esm.sh/open-ephemeris@0.1.0?bundle"),import("https://esm.sh/@photostructure/tz-lookup@11.8.0?bundle")]);
+ eph=e.default||e;tzLookup=t.default||t.tzLookup||t;
+ if(typeof eph.calc_ut!=="function"||typeof eph.houses_ex2!=="function")throw new Error("The astronomy engine did not load correctly.");
+}
+window.searchBirthPlace=async function(){
+ const q=byId("astroBirthPlaceQuery").value.trim(),status=byId("birthPlaceStatus"),results=byId("birthPlaceResults");
+ if(q.length<2){status.textContent="Enter at least two characters for the birthplace.";return}
+ status.textContent="Searching worldwide locations…";results.innerHTML="";selectedBirthPlace=null;byId("selectedBirthPlace").hidden=true;
+ try{
+  const cacheKey="birthplace-v9:"+q.toLowerCase();let found=null;
+  try{found=JSON.parse(localStorage.getItem(cacheKey)||"null")}catch{}
+  if(!found||!Array.isArray(found)||!found.length){const wait=Math.max(0,1100-(Date.now()-lastGeoRequest));if(wait)await new Promise(r=>setTimeout(r,wait));lastGeoRequest=Date.now();
+   const url="https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&q="+encodeURIComponent(q);
+   const response=await fetch(url,{headers:{Accept:"application/json"}});if(!response.ok)throw new Error("Location search is temporarily unavailable ("+response.status+").");found=await response.json();try{localStorage.setItem(cacheKey,JSON.stringify(found))}catch{}
+  }
+  if(!found.length){status.textContent="No matching places found. Try adding the country name.";return}
+  status.textContent="Choose the exact birthplace from the results:";
+  results.innerHTML=found.map((p,i)=>`<button type="button" class="v9-place-option" data-place-index="${i}">${escV([p.name,p.address?.state,p.address?.country].filter(Boolean).join(", "))}<br><small>${Number(p.lat).toFixed(4)}, ${Number(p.lon).toFixed(4)}</small></button>`).join("");
+  [...results.querySelectorAll("button")].forEach((b,i)=>b.addEventListener("click",()=>selectBirthPlace(found[i])));
+ }catch(err){status.textContent=err.message||"Could not search for that place. Please try again."}
+};
+function selectBirthPlace(p){
+ try{const lat=Number(p.lat),lon=Number(p.lon);if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error();
+ const timezone=tzLookup(lat,lon);selectedBirthPlace={name:[p.name,p.address?.state,p.address?.country].filter(Boolean).join(", "),lat,lon,timezone};
+ const zoneSelect=byId("astroTimeZone");const zones=typeof Intl.supportedValuesOf==="function"?Intl.supportedValuesOf("timeZone"):[];zoneSelect.innerHTML="";
+ if(!zones.includes(timezone))zones.unshift(timezone);if(!zones.includes("UTC"))zones.unshift("UTC");
+ zoneSelect.innerHTML=zones.map(z=>`<option value="${escV(z)}">${escV(z)}</option>`).join("");zoneSelect.value=timezone;
+ zoneSelect.onchange=()=>{selectedBirthPlace.timezone=zoneSelect.value;byId("selectedBirthPlace").textContent="Selected: "+selectedBirthPlace.name+" · Time zone: "+selectedBirthPlace.timezone;};
+ byId("birthTimeZoneWrap").hidden=false;
+ byId("selectedBirthPlace").hidden=false;byId("selectedBirthPlace").textContent="Selected: "+selectedBirthPlace.name+" · Suggested time zone: "+timezone;
+ byId("birthPlaceStatus").textContent="Birthplace selected. Please verify the suggested time zone, especially for older birth dates or locations near a time-zone border.";
+ }catch{byId("birthPlaceStatus").textContent="Could not determine the time zone for this location. Please choose another matching place."}
+}
+function localBirthToUtc(date,time,zone){
+ const [y,m,d]=date.split("-").map(Number),[hh,mm]=time.split(":").map(Number);const target=Date.UTC(y,m-1,d,hh,mm);let guess=target;
+ const fmt=new Intl.DateTimeFormat("en-GB",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+ for(let i=0;i<5;i++){const parts=Object.fromEntries(fmt.formatToParts(new Date(guess)).filter(x=>x.type!=="literal").map(x=>[x.type,Number(x.value)]));const represented=Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute);const delta=target-represented;if(delta===0)break;guess+=delta;}
+ const matches=[];
+ for(let delta=-3*60;delta<=3*60;delta+=15){const candidate=guess+delta*60000;const parts=Object.fromEntries(fmt.formatToParts(new Date(candidate)).filter(x=>x.type!=="literal").map(x=>[x.type,Number(x.value)]));if(parts.year===y&&parts.month===m&&parts.day===d&&parts.hour===hh&&parts.minute===mm)matches.push(candidate);}
+ if(matches.length===0)throw new Error("This local birth time does not exist in the selected time zone because of a daylight-saving clock change. Please verify the time zone and recorded time.");
+ if(matches.length>1)throw new Error("This local birth time occurred twice because clocks changed. Please verify the recorded time and select the correct time zone before calculating.");
+ return new Date(matches[0]);
+}
+function signOf(lon){return zodiac[Math.floor(((lon%360)+360)%360/30)]}
+function fmtDeg(lon){let v=((lon%360)+360)%360;const deg=Math.floor(v%30),min=Math.floor((v%1)*60);return `${deg}° ${String(min).padStart(2,"0")}′ ${signOf(v)}`}
+function addYears(date,years){return new Date(date.getTime()+years*365.2425*86400000)}
+function buildDasha(moonLon,birthDate){
+ const width=360/27,idx=Math.floor(moonLon/width),fraction=(moonLon-idx*width)/width,lord=nakLords[idx%9],elapsed=(1-fraction)*dashaYears[lord],remaining=fraction*dashaYears[lord];
+ let start=addYears(birthDate,-elapsed),currentStart=start,sequence=[],cursor=0;
+ while(cursor<12){const mdLord=nakLords[(idx+cursor)%9],mdYears=dashaYears[mdLord],mdEnd=addYears(currentStart,mdYears);let adStart=currentStart;
+  for(let j=0;j<9;j++){const adLord=nakLords[(idx+cursor+j)%9],adYears=mdYears*dashaYears[adLord]/120,adEnd=addYears(adStart,adYears);sequence.push({md:mdLord,ad:adLord,start:adStart,end:adEnd});adStart=adEnd;}
+  currentStart=mdEnd;cursor++;
+ }
+ const now=new Date(),active=sequence.find(x=>now>=x.start&&now<x.end);
+ return {nakshatra:nakshatras[idx],lord,remaining,active,sequence};
+}
+window.calculateVedicAstrology=async function(){
+ const date=byId("astroBirthDate").value,time=byId("astroBirthTime").value,box=byId("astrologyResult");
+ if(!date||!time){alert("Please enter both birth date and local birth time.");return}
+ if(!selectedBirthPlace){alert("Please search for and select your exact birthplace first.");return}
+ const [yy,mm,dd]=date.split("-").map(Number),birthCheck=new Date(yy,mm-1,dd);if(yy<1800||birthCheck.getFullYear()!==yy||birthCheck.getMonth()!==mm-1||birthCheck.getDate()!==dd||birthCheck>new Date()){alert("Please enter a valid birth date.");return}
+ box.hidden=false;box.innerHTML="<p>Preparing the astronomy engine and calculating your chart…</p>";
+ try{
+  await loadAstroEngine();const utc=localBirthToUtc(date,time,selectedBirthPlace.timezone);
+  const C=eph.constants;const jdResult=eph.utc_to_jd(utc.getUTCFullYear(),utc.getUTCMonth()+1,utc.getUTCDate(),utc.getUTCHours(),utc.getUTCMinutes(),utc.getUTCSeconds(),C.SE_GREG_CAL);const jd=jdResult.data[1];
+  eph.set_sid_mode(C.SE_SIDM_LAHIRI,0,0);const flags=C.SEFLG_SIDEREAL|C.SEFLG_SPEED;
+  const calc=(id)=>{const r=eph.calc_ut(jd,C[id],flags);if(!r||r.error||!r.data)throw new Error(r?.error||"Planet calculation failed: "+id);return {longitude:((r.data[0]%360)+360)%360,speed:r.data[3]||0}};
+  const positions=planets.map(([name,id])=>({name,...calc(id)}));const rahu=positions.find(x=>x.name==="Rahu");positions.push({name:"Ketu",longitude:(rahu.longitude+180)%360,speed:rahu.speed});
+  const moon=positions.find(x=>x.name==="Moon"),nakWidth=360/27,nakIndex=Math.floor(moon.longitude/nakWidth),nakPada=Math.floor((moon.longitude%nakWidth)/(nakWidth/4))+1;
+  const h=eph.houses_ex2(jd,C.SEFLG_SIDEREAL,selectedBirthPlace.lat,selectedBirthPlace.lon,"W");if(!h||!h.data||!h.data.points)throw new Error("Ascendant calculation failed.");const asc=((h.data.points[0]%360)+360)%360,ascSign=Math.floor(asc/30);
+  const dasha=buildDasha(moon.longitude,utc);const houseSigns=Array.from({length:12},(_,i)=>zodiac[(ascSign+i)%12]);
+  const southLayout=[{sign:11,row:1,col:1},{sign:0,row:1,col:2},{sign:1,row:1,col:3},{sign:2,row:1,col:4},{sign:3,row:2,col:4},{sign:4,row:3,col:4},{sign:5,row:4,col:4},{sign:6,row:4,col:3},{sign:7,row:4,col:2},{sign:8,row:4,col:1},{sign:9,row:3,col:1},{sign:10,row:2,col:1}];
+  const houseCards=southLayout.map(pos=>{const sign=zodiac[pos.sign],houseNo=(pos.sign-ascSign+12)%12+1,residents=positions.filter(p=>Math.floor(p.longitude/30)===pos.sign).map(p=>p.name+(p.speed<0?" ℞":""));return `<div class="v9-house" style="grid-row:${pos.row};grid-column:${pos.col}"><strong>House ${houseNo}</strong>${sign}<small>${residents.length?escV(residents.join(", ")):"—"}</small></div>`}).join("")+`<div class="v9-chart-center" style="grid-row:2 / 4;grid-column:2 / 4"><strong>RASHI CHART</strong><small>${escV(signOf(asc))} Lagna</small><small>Lahiri · Whole Sign</small></div>`;
+  const planetRows=positions.map(p=>`<tr><td>${p.name}</td><td>${fmtDeg(p.longitude)}</td><td>${p.speed<0?"Retrograde":"Direct"}</td><td>${(Math.floor(p.longitude/30)-ascSign+12)%12+1}</td></tr>`).join("");
+  const dashaText=dasha.active?`${dasha.active.md} Mahadasha · ${dasha.active.ad} Antardasha`:`Birth Mahadasha: ${dasha.lord} · balance at birth: ${dasha.remaining.toFixed(2)} years`;
+  const dateFmt=new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeZone:"UTC"}).format(utc);
+  box.innerHTML=`<h3>Your Vedic Birth Chart</h3><p><strong>${escV(selectedBirthPlace.name)}</strong><br>Local birth time: ${escV(date)} ${escV(time)} (${escV(selectedBirthPlace.timezone)})<br>UTC used: ${utc.toISOString().replace("T"," ").slice(0,16)} · ${dateFmt}</p><div class="v9-number-grid"><div class="v9-number"><b>${signOf(asc)}</b><span>Lagna / Ascendant</span><p>${fmtDeg(asc)}</p></div><div class="v9-number"><b>${signOf(moon.longitude)}</b><span>Chandra Rashi</span><p>${fmtDeg(moon.longitude)}</p></div><div class="v9-number"><b>${dasha.nakshatra}</b><span>Janma Nakshatra · Pada ${nakPada}</span><p>Lord: ${dasha.lord}</p></div><div class="v9-number"><b>${dasha.lord}</b><span>Birth Mahadasha</span><p>${dasha.remaining.toFixed(2)} years balance</p></div></div><h4>South Indian Rashi Chart · Whole Sign</h4><div class="v9-chart">${houseCards}</div><h4>Planetary Positions · Lahiri Sidereal</h4><table class="v9-table"><thead><tr><th>Planet</th><th>Position</th><th>Motion</th><th>House</th></tr></thead><tbody>${planetRows}</tbody></table><h4>Vimshottari Dasha</h4><p><strong>${dashaText}</strong></p>${dasha.active?`<p>Current period: ${dasha.active.start.toLocaleDateString("en-IN")} – ${dasha.active.end.toLocaleDateString("en-IN")}</p>`:""}<p class="v9-note">Calculation settings: Lahiri Ayanamsa · Sidereal zodiac · Whole Sign Houses. Positions are calculated from UTC using the selected birthplace's IANA time zone. Dasha dates use the conventional 365.2425-day year. Verify birth time and place carefully; a few minutes can change the Ascendant near sign boundaries.</p>`;
+ }catch(err){console.error("Vedic chart error:",err);box.innerHTML=`<div class="v9-warn"><strong>Chart calculation could not be completed.</strong><br>${escV(err.message||"Please check your birth details and internet connection, then try again.")}<br><br>The app will not display estimated or fabricated chart values.</div>`}
+};
+</script>
 
 </body>
 </html>
