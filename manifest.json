@@ -1,8 +1,9 @@
+
 {
   "id": "./",
-  "name": "SHRI VEDA - Indian Calendar",
+  "name": "SHRI VEDA – Hindu Calendar",
   "short_name": "SHRI VEDA",
-  "description": "SHRI VEDA - Indian Calendar. India's Timeless Wisdom, Every Day.",
+  "description": "SHRI VEDA – Hindu Calendar. India's Timeless Wisdom, Every Day.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
