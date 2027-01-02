@@ -1,7 +1,7 @@
 
 /* SHRI VEDA - Hindu Calendar */
 
-const CACHE_NAME = "shri-veda-hindu-calendar-v14";
+const CACHE_NAME = "shri-veda-hindu-calendar-v15";
 
 const APP_SHELL = [
   "./",
