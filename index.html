@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102D58">
 <meta name="description" content="SHRI VEDA – Hindu Calendar. India's Timeless Wisdom, Every Day.">
 <link rel="manifest" href="./manifest.json">
@@ -136,7 +136,7 @@ select,input[type="date"]{width:100%;padding:12px;border:1px solid var(--border)
 .num-gem-card{border:1px solid #E7D5AB;background:linear-gradient(145deg,#fff,#FBF6EA);border-radius:14px;padding:14px;margin:12px 0}.num-gem-top{display:flex;align-items:center;gap:12px}.num-gem-symbol{width:48px;height:48px;display:grid;place-items:center;flex:0 0 48px;border-radius:50%;background:#F4E7C8;color:#8A6425;font-size:23px}.num-gem-card h4{margin:0;color:var(--blue);font-size:15px}.num-gem-card .num-sub{font-size:11px;color:var(--muted);margin-top:4px}.num-gem-card p,.num-gem-card li{font-size:12px;line-height:1.75;color:#425570}.num-gem-card ul{padding-left:19px;margin:8px 0}.num-caution{background:#FFF6E8;border:1px solid #E8D4A9;border-radius:10px;padding:11px;color:#765D2D;font-size:11px;line-height:1.75;margin-top:12px}.num-disclaimer{font-size:11px;color:var(--muted);line-height:1.75;margin-top:12px}
 @media(max-width:390px){.num-number-grid{grid-template-columns:1fr}.num-gem-top{align-items:flex-start}}
 
-/* Royal bottom navigation */
+/* Royal bottom navigation — safe spacing for Android gesture and 3-button navigation */
 nav{
 position:fixed;z-index:10;bottom:0;left:0;right:0;
 display:flex;align-items:stretch;justify-content:flex-start;gap:6px;
@@ -144,7 +144,8 @@ overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;
 -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
 background:linear-gradient(110deg,#081B38,#102D58);
 border-top:2px solid var(--gold);
-padding:8px 7px calc(8px + env(safe-area-inset-bottom));
+/* Keep a visible cushion even on devices that report a zero safe-area inset. */
+padding:8px 7px max(16px, calc(env(safe-area-inset-bottom, 0px) + 10px));
 box-shadow:0 -5px 20px #102D5825
 }
 nav::-webkit-scrollbar{display:none}
